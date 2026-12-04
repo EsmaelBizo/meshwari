@@ -28,6 +28,19 @@ const TOPIC_TO_API = {
   OTHER: 'OTHER',
 };
 
+const API_TOPIC_KEY_MAP = {
+  BOOKING: 'bookingQuestion',
+  PAYMENT: 'pricingBilling',
+  ACCOUNT: 'accountProfile',
+  OTHER: 'other',
+};
+
+const TICKET_STATUS_KEY_MAP = {
+  OPEN: 'open',
+  ANSWERED: 'answered',
+  CLOSED: 'closed',
+};
+
 /**
  * Contact support card connected to POST /support-tickets and GET /support-tickets.
  */
@@ -246,7 +259,12 @@ export function ContactSupportSection({ messageInputRef }) {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-md bg-[var(--color-primary-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--color-primary-text)]">
-                        {item.topic}
+                        {t(
+                          `customer.contactSupport.topics.${
+                            API_TOPIC_KEY_MAP[String(item.topic || 'OTHER').toUpperCase()] || 'other'
+                          }`,
+                          { defaultValue: item.topic }
+                        )}
                       </span>
                       <Badge
                         intent={
@@ -256,7 +274,12 @@ export function ContactSupportSection({ messageInputRef }) {
                         }
                         size="sm"
                       >
-                        {item.status}
+                        {t(
+                          `common:status.${
+                            TICKET_STATUS_KEY_MAP[String(item.status || 'OPEN').toUpperCase()] || 'open'
+                          }`,
+                          { defaultValue: item.status }
+                        )}
                       </Badge>
                       {item.createdAt && (
                         <span className="text-[11px] text-[var(--color-text-subtle)]">

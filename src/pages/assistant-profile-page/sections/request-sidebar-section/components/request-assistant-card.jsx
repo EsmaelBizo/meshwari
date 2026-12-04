@@ -26,7 +26,9 @@ export function RequestAssistantCard({
       })
     : '—';
   const rateUnit = assistant.liveProfile
-    ? assistant.startingRate?.unit || ''
+    ? t(`common:units.${assistant.startingRate?.unit || 'hour'}`, {
+        defaultValue: assistant.startingRate?.unit || '',
+      })
     : t('assistantProfile.mockData.rateUnit', {
         defaultValue: assistant.startingRate?.unit,
       });
@@ -47,7 +49,11 @@ export function RequestAssistantCard({
       icon: Clock,
       label: t('assistantProfile.sidebar.availability'),
       value: assistant.liveProfile
-        ? assistant.availability?.value || '—'
+        ? assistant.availabilityKey
+          ? t(`findAssistants.availabilityLabels.${assistant.availabilityKey}`, {
+              defaultValue: assistant.availability?.value || '—',
+            })
+          : assistant.availability?.value || '—'
         : t('assistantProfile.mockData.availabilityValue', {
             defaultValue: assistant.availability?.value,
           }),

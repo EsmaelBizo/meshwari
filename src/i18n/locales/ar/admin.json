@@ -76,7 +76,21 @@
     "sampleBadge": "بيانات تجريبية · بانتظار واجهة الخادم",
     "sampleRecords": "{{count}} سجل تجريبي",
     "sampleEntries": "{{count}} قيد تجريبي",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "breadcrumbAria": "مسار التنقل",
+    "selectAllVisible": "تحديد جميع الطلبات الظاهرة"
+  },
+  "roles": {
+    "CLIENT": "عميل",
+    "ASSISTANT": "مساعد",
+    "ADMIN": "مدير",
+    "USER": "مستخدم"
+  },
+  "supportTopics": {
+    "BOOKING": "حجز",
+    "PAYMENT": "دفع",
+    "ACCOUNT": "حساب",
+    "OTHER": "أخرى"
   },
   "overview": {
     "breadcrumb": "النظرة التنفيذية",
@@ -90,6 +104,7 @@
     "subtitle": "الطلب عبر المناطق ومعدلات الإنجاز وتفصيل عمولات المنصة.",
     "syncCycle": "دورة المزامنة:",
     "justUpdated": "مباشر",
+    "matchingEtaDefault": "دقيقتان",
     "kpis": {
       "totalRequests": "إجمالي طلبات الخدمة",
       "totalRequestsFoot": "حجم الفترة المحددة",

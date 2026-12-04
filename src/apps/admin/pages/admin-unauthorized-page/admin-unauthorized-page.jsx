@@ -49,7 +49,11 @@ export function AdminUnauthorizedPage() {
             {t('unauthorized.title')}
           </h1>
           <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-            {t('unauthorized.description', { role: user?.role || 'USER' })}
+            {t('unauthorized.description', {
+              role: t(`roles.${user?.role || 'USER'}`, {
+                defaultValue: user?.role || 'USER',
+              }),
+            })}
           </p>
 
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">

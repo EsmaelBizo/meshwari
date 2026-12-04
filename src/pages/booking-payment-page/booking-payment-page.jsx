@@ -21,6 +21,18 @@ function parseTaskId(bookingId) {
   return /^\d+$/.test(cleaned) ? Number(cleaned) : null;
 }
 
+const TASK_STATUS_KEY_MAP = {
+  PENDING: 'pending',
+  ACCEPTED: 'accepted',
+  ON_THE_WAY: 'onTheWay',
+  IN_PROGRESS: 'inProgress',
+  PENDING_CLIENT_REVIEW: 'pendingClientReview',
+  AWAITING_PAYMENT: 'awaitingPayment',
+  COMPLETED: 'completed',
+  CANCELLED: 'cancelled',
+  REJECTED: 'rejected',
+};
+
 function getInitials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'MS';
@@ -96,7 +108,9 @@ export function BookingPaymentPage({
         currency: 'USD',
         taskId: task.id,
         bookingReference: `MW-${task.id}`,
-        statusKey: `common:status.${String(task.status || 'completed').toLowerCase()}`,
+        statusKey: `common:status.${
+          TASK_STATUS_KEY_MAP[String(task.status || 'COMPLETED').toUpperCase()] || 'completed'
+        }`,
         totalAmount: totalUnits,
         hourlyRate: hourlyRateUnits,
         hours,

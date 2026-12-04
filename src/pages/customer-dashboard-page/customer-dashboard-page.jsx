@@ -16,16 +16,17 @@ import ErrandHeroSection from './sections/errand-hero-section/errand-hero-sectio
 import ErrandDraftModal from './sections/errand-planner-section/components/errand-draft-modal';
 import ErrandPlannerSection from './sections/errand-planner-section/errand-planner-section';
 
-function mapDashboardAssistant(item) {
+function mapDashboardAssistant(item, fallbackName = '') {
   const user = item?.user || item || {};
-  const name =
+  const rawName =
     (typeof item?.fullName === 'string' && item.fullName.trim()) ||
     (typeof user?.fullName === 'string' && user.fullName.trim()) ||
     [user.firstName || item?.firstName, user.lastName || item?.lastName]
       .filter((part) => typeof part === 'string' && part.trim())
       .join(' ') ||
     item?.name ||
-    'Assistant';
+    '';
+  const name = rawName || fallbackName;
   const services = Array.isArray(item?.services) ? item.services : [];
   const serviceRate = services.find((service) => Number.isFinite(Number(service?.hourlyRate)))
     ?.hourlyRate;
@@ -37,12 +38,14 @@ function mapDashboardAssistant(item) {
   const rating =
     ratingCount > 0 && Number.isFinite(Number(ratingRaw)) ? Number(ratingRaw) : null;
   const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase();
+    ? name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0])
+        .join('')
+        .toUpperCase()
+    : 'A';
   const specialty = services
     .map((s) => s?.category?.name || s?.name || '')
     .filter(Boolean)
@@ -57,7 +60,7 @@ function mapDashboardAssistant(item) {
     hourlyRate: Number.isFinite(hourlyCents) ? centsToUnits(hourlyCents) : null,
     area: item.workArea || item.city || '',
     specialty: specialty || item.workArea || item.city || '',
-    availabilityLabel: item.isAvailable ? 'Available' : 'Unavailable',
+    isAvailable: Boolean(item.isAvailable ?? true),
     bio: item.bio || '',
   };
 }
@@ -75,8 +78,9 @@ export function CustomerDashboardPage({
 
   const assistants = useMemo(() => {
     const liveItems = assistantsQuery.data?.items || [];
-    return liveItems.map(mapDashboardAssistant);
-  }, [assistantsQuery.data]);
+    const fallbackName = t('common:roles.assistant');
+    return liveItems.map((item) => mapDashboardAssistant(item, fallbackName));
+  }, [assistantsQuery.data, t]);
 
   const resolvedProfile = useMemo(() => {
     const source = profileQuery.data || user || {};

@@ -57,7 +57,8 @@ function buildSmoothPath(points) {
 }
 
 export function OverviewPage() {
-  const { t } = useTranslation('admin');
+  const { t, i18n } = useTranslation(['admin', 'common']);
+  const language = i18n.resolvedLanguage || i18n.language;
   const { setHeaderConfig } = useAdminHeader();
 
   const [timeframe, setTimeframe] = useState('30d');
@@ -97,8 +98,14 @@ export function OverviewPage() {
       ];
 
   const filteredRequests = useMemo(
-    () => (requestsQuery.data?.items || []).map((item) => mapAdminRequestRow(item)),
-    [requestsQuery.data]
+    () =>
+      (requestsQuery.data?.items || []).map((item) =>
+        mapAdminRequestRow(item, language, {
+          customer: t('roles.CLIENT'),
+          errand: t('common:taskFallbackTitle', { id: item.id }),
+        })
+      ),
+    [requestsQuery.data, language, t]
   );
 
   const serverTotal = requestsQuery.data?.total ?? filteredRequests.length;
@@ -122,12 +129,12 @@ export function OverviewPage() {
         r.service,
         r.customer,
         r.location,
-        r.captain || 'Matching',
+        r.captain || t('statuses.matching'),
         r.value,
         r.status,
       ])
     );
-  }, [filteredRequests, timeframe]);
+  }, [filteredRequests, timeframe, t]);
 
   useEffect(() => {
     setHeaderConfig({
@@ -607,7 +614,7 @@ export function OverviewPage() {
                         statusKey={row.status === 'completed' ? 'delivered' : row.status}
                         customLabel={
                           row.status === 'matching'
-                            ? `${t('statuses.matching')} (${row.matchingEta || '2 mins'})`
+                            ? `${t('statuses.matching')} (${row.matchingEta || t('overview.matchingEtaDefault')})`
                             : row.status === 'awaitingConfirmation'
                               ? t('statuses.awaitingDropoff')
                               : undefined

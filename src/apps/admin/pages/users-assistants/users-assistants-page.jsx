@@ -150,12 +150,15 @@ export function UsersAssistantsPage() {
   };
 
   const currentList = useMemo(() => {
-    const base = (accountsQuery.data?.items || []).map(mapAdminAccountRow);
+    const fallbackName = t('admin:roles.USER');
+    const base = (accountsQuery.data?.items || []).map((item) =>
+      mapAdminAccountRow(item, fallbackName)
+    );
     return base.map((item) => ({
       ...item,
       ...(directoryOverrides[item.id] || {}),
     }));
-  }, [accountsQuery.data, directoryOverrides]);
+  }, [accountsQuery.data, directoryOverrides, t]);
 
   const filteredUsers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -809,7 +812,9 @@ export function UsersAssistantsPage() {
               <p className="text-[11px] text-[var(--color-text-muted)]">
                 {t('admin:users.detail.role')}
               </p>
-              <p className="mt-0.5 font-semibold">{detailUser.role}</p>
+              <p className="mt-0.5 font-semibold">
+                {t(`admin:roles.${detailUser.role}`, { defaultValue: detailUser.role })}
+              </p>
             </div>
             <div className="rounded-xl bg-[var(--color-background-secondary)] p-3">
               <p className="text-[11px] text-[var(--color-text-muted)]">

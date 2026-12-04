@@ -11,29 +11,62 @@ import { useMyWallet } from '../../../hooks/wallet/use-wallet';
 import { getPersonDisplayName } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatDate, formatTime } from '../../../i18n/formatters';
 
-function mapOfferFromTask(task, lang) {
-  const clientName = getPersonDisplayName(task?.client, '');
+const TASK_STATUS_KEY_MAP = {
+  PENDING: 'pending',
+  ACCEPTED: 'accepted',
+  ON_THE_WAY: 'onTheWay',
+  IN_PROGRESS: 'inProgress',
+  PENDING_CLIENT_REVIEW: 'pendingClientReview',
+  AWAITING_PAYMENT: 'awaitingPayment',
+  COMPLETED: 'completed',
+  CANCELLED: 'cancelled',
+  REJECTED: 'rejected',
+};
+
+function mapOfferFromTask(task, lang, t) {
+  const clientName = getPersonDisplayName(task?.client, '') || t('common:roles.client');
   const catName = String(task.category?.name || '').toLowerCase();
-  const iconType = catName.includes('pickup') || catName.includes('deliver')
-    ? 'pickup'
-    : 'shopping';
+  const iconType =
+    catName.includes('pharm') || catName.includes('med')
+      ? 'pharmacy'
+      : catName.includes('pickup') || catName.includes('deliver') || catName.includes('package')
+        ? 'package'
+        : 'shopping';
+  const hours = Number(task.hours || 1);
+  const hourlyCents = Number(task.hourlyRate || 0);
+  const payout = centsToUnits(task.totalPrice || hours * hourlyCents);
+  const schedule = task.scheduledAt
+    ? `${formatDate(task.scheduledAt, { language: lang })} · ${formatTime(task.scheduledAt, { language: lang })}`
+    : '—';
+  const duration = `${hours} ${hours === 1 ? t('common:units.hour') : t('common:units.hours')}`;
+  const statusKey = TASK_STATUS_KEY_MAP[String(task.status || 'PENDING').toUpperCase()] || 'pending';
 
   return {
     id: task.id,
-    title: task.category?.name || task.description || `Task #${task.id}`,
+    title: task.category?.name || task.description || t('common:taskFallbackTitle', { id: task.id }),
     description: task.description || '',
     category: task.category?.name || '',
+    categoryTone: 'teal',
     iconType,
     clientName,
+    customerName: clientName,
     address: task.address || '',
     preferredStore: task.preferredStore || '',
-    hours: Number(task.hours || 1),
-    hourlyRate: centsToUnits(task.hourlyRate || 0),
-    estimatedEarnings: centsToUnits(task.totalPrice || (task.hours || 1) * (task.hourlyRate || 0)),
+    pickupLocation: task.pickupAddress || task.preferredStore || '—',
+    dropoffLocation: task.address || '—',
+    distance: task.preferredStore || task.address || '—',
+    flexibility: t(`common:status.${statusKey}`),
+    itemsSummary: task.description || '—',
+    notes: '',
+    hours,
+    duration,
+    hourlyRate: centsToUnits(hourlyCents),
+    estimatedEarnings: payout,
+    payout,
+    estimatedTip: 0,
     estimatedBudget: centsToUnits(task.estimatedBudget || 0),
-    scheduledAt: task.scheduledAt
-      ? `${formatDate(task.scheduledAt, { language: lang })} · ${formatTime(task.scheduledAt, { language: lang })}`
-      : '',
+    scheduledAt: schedule,
+    schedule,
     status: task.status,
     raw: task,
   };
@@ -70,8 +103,8 @@ export function useAssistantDashboard() {
     profileQuery.data?.assistantProfile?.isAvailable ?? true;
 
   const offers = useMemo(
-    () => (pendingQuery.data?.items || []).map((task) => mapOfferFromTask(task, lang)),
-    [pendingQuery.data, lang]
+    () => (pendingQuery.data?.items || []).map((task) => mapOfferFromTask(task, lang, t)),
+    [pendingQuery.data, lang, t]
   );
 
   const filteredOffers = useMemo(() => {
@@ -106,11 +139,16 @@ export function useAssistantDashboard() {
     }
   }
 
-  async function handleDeclineOffer(offerId, reason = 'Not available at this time.') {
+  async function handleDeclineOffer(offerId, reason) {
     const target = offers.find((o) => o.id === offerId);
     if (!target || rejectMutation.isPending) return;
+    const declineReason =
+      reason ||
+      t('bookingTracking.liveStatus.rejected', {
+        defaultValue: 'Not available at this time.',
+      });
     try {
-      await rejectMutation.mutateAsync({ taskId: offerId, reason });
+      await rejectMutation.mutateAsync({ taskId: offerId, reason: declineReason });
       setFeedbackState({
         type: 'neutral',
         offerId: target.id,

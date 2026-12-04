@@ -84,7 +84,8 @@
       "n3Title": "دفعة الأرباح القادمة ({{amount}}) مجدولة ليوم 1 ديسمبر",
       "n3Time": "منذ 3 ساعات"
     },
-    "viewAll": "عرض كل الإشعارات"
+    "viewAll": "عرض كل الإشعارات",
+    "empty": "لا توجد إشعارات بعد"
   },
   "legal": {
     "privacy": "الخصوصية",
@@ -127,24 +128,59 @@
     "tryAgain": "حاول مجدداً",
     "done": "تم",
     "loading": "جارٍ التحميل...",
-    "optional": "اختياري"
+    "optional": "اختياري",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "retry": "إعادة المحاولة"
+  },
+  "states": {
+    "loading": "جارٍ التحميل..."
+  },
+  "roles": {
+    "assistant": "مساعد",
+    "client": "عميل",
+    "admin": "مدير",
+    "user": "مستخدم"
+  },
+  "units": {
+    "hour": "ساعة",
+    "hours": "ساعات"
+  },
+  "taskFallbackTitle": "مهمة رقم #{{id}}",
+  "experienceLevels": {
+    "JUST_STARTING": "في البداية",
+    "BEGINNER": "مبتدئ",
+    "SOME_EXPERIENCE": "خبرة متوسطة",
+    "INTERMEDIATE": "خبرة متوسطة",
+    "EXPERIENCED": "ذو خبرة",
+    "VERY_EXPERIENCED": "خبرة عالية"
   },
   "status": {
     "pending": "قيد الانتظار",
+    "accepted": "مقبول",
+    "onTheWay": "في الطريق",
     "confirmed": "مؤكد",
     "inProgress": "قيد التنفيذ",
+    "pendingClientReview": "بانتظار مراجعة العميل",
+    "awaitingPayment": "بانتظار الدفع",
     "completed": "مكتمل",
     "cancelled": "ملغى",
+    "rejected": "مرفوض",
     "underReview": "قيد المراجعة",
     "approved": "مقبول",
     "verified": "موثّق",
     "available": "متاح",
+    "unavailable": "غير متاح",
     "busy": "مشغول",
     "offline": "غير متصل",
     "online": "متصل",
     "paid": "مدفوع",
     "scheduled": "مجدول",
-    "processing": "قيد المعالجة"
+    "processing": "قيد المعالجة",
+    "open": "مفتوحة",
+    "answered": "تمت الإجابة",
+    "closed": "مغلقة",
+    "notAssigned": "غير معيّن"
   },
   "days": {
     "mon": "إثنين",

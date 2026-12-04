@@ -95,7 +95,10 @@
         "prevAssistantAria": "View previous available assistant",
         "nextAssistantAria": "View next available assistant",
         "specialtyTasks": "{{specialty}} · {{count}} tasks",
-        "readyRatio": "{{current}} / {{total}} ready"
+        "readyRatio": "{{current}} / {{total}} ready",
+        "noAssistants": "No verified assistants are currently online.",
+        "verifiedAvailable": "Verified · Ready in",
+        "verifiedReady": "Verified & available today"
       },
       "assistants": {
         "asst-kareem": {
@@ -263,7 +266,29 @@
     },
     "page": {
       "title": "Your assistant is working on your task",
-      "subtitle": "Your assistant has started working on your request. You can follow the latest updates here."
+      "subtitle": "Your assistant has started working on your request. You can follow the latest updates here.",
+      "selectBooking": "Active booking",
+      "emptyTitle": "No bookings yet",
+      "emptySubtitle": "When you create a task request, live progress tracking will appear here."
+    },
+    "actions": {
+      "heading": "Expenses & booking actions",
+      "approveCompletion": "Approve completion",
+      "proceedToPayment": "Proceed to payment",
+      "defaultCancelReason": "Cancelled by customer",
+      "cancelBooking": "Cancel request",
+      "reviewExpensesFirst": "Please approve or reject all pending expenses before approving task completion."
+    },
+    "liveStatus": {
+      "pending": "Waiting for your assistant to review and accept this request.",
+      "accepted": "Your assistant accepted this request and will head out soon.",
+      "onTheWay": "Your assistant is on the way.",
+      "inProgress": "Your assistant is actively working on this task.",
+      "pendingReview": "Task marked complete. Review any logged expenses and approve completion.",
+      "awaitingPayment": "Completion approved! Please submit your Sham Cash transfer proof.",
+      "completed": "This booking and payment are verified and complete.",
+      "cancelled": "This booking was cancelled.",
+      "rejected": "This request was declined by the assistant."
     },
     "progress": {
       "heading": "Task progress",
@@ -378,6 +403,7 @@
           "pickupDropoff": "Pickup & drop-off"
         },
         "badge": "Selected assistant",
+        "verifiedBadge": "Verified assistant",
         "ratedAria": "Rated {{rating}} out of 5",
         "tasksCount": "({{count}} tasks)",
         "bio": "Careful with details and keeps you updated at every step.",
@@ -1077,7 +1103,15 @@
   "bookingPayment": {
     "page": {
       "title": "Complete your payment",
-      "subtitle": "Your task is complete. Transfer the amount via Sham Cash and upload your transfer receipt below."
+      "subtitle": "Your task is complete. Transfer the amount via Sham Cash and upload your transfer receipt below.",
+      "emptyTitle": "Booking not found",
+      "emptySubtitle": "Select a booking awaiting payment from My Bookings."
+    },
+    "actions": {
+      "backToBookings": "Back to My Bookings",
+      "viewConfirmation": "View payment confirmation",
+      "payLater": "Pay later",
+      "submitProof": "Submit payment proof"
     },
     "amountDue": {
       "title": "Amount due",
@@ -1198,8 +1232,12 @@
     },
     "submission": {
       "shamCashTitle": "Payment proof submitted",
+      "shamCashSubtitle": "Your Sham Cash transfer proof has been submitted and is pending review.",
       "cashTitle": "Cash handoff recorded",
       "bookingSubmittedAt": "Booking {{ref}} · Submitted at {{time}}",
+      "bookingRefLabel": "Booking reference",
+      "submittedAtLabel": "Submitted at",
+      "pendingReviewBadge": "Pending review",
       "pendingDemoBadge": "Pending verification · Demo",
       "methodLabel": "Payment method",
       "shamCashMethodValue": "Sham Cash (Wallet transfer)",
@@ -1211,6 +1249,7 @@
       "demoNoticeTitle": "Demo preview notice:",
       "demoNoticeBody": "This is a frontend demonstration. No real payment or backend verification has been processed yet.",
       "editDetails": "Edit payment details",
+      "editSubmission": "Edit submission",
       "viewConfirmation": "View payment confirmation",
       "returnBookings": "Return to bookings"
     },
@@ -1335,6 +1374,9 @@
       "unreadPill": "{{count}} unread",
       "markAllRead": "Mark all as read",
       "markAllReadAria": "Mark all notifications as read"
+    },
+    "feedback": {
+      "allMarkedRead": "All notifications marked as read."
     },
     "toolbar": {
       "cardTitle": "All notifications",

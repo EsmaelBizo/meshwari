@@ -37,7 +37,8 @@ const UI_STATUS_TO_BACKEND = {
 };
 
 export function RequestsBookingPage() {
-  const { t } = useTranslation('admin');
+  const { t, i18n } = useTranslation(['admin', 'common']);
+  const language = i18n.resolvedLanguage || i18n.language;
   const { setHeaderConfig } = useAdminHeader();
 
   const [search, setSearch] = useState('');
@@ -61,8 +62,14 @@ export function RequestsBookingPage() {
   });
 
   const allMappedRequests = useMemo(
-    () => (requestsQuery.data?.items || []).map((item) => mapAdminRequestRow(item)),
-    [requestsQuery.data]
+    () =>
+      (requestsQuery.data?.items || []).map((item) =>
+        mapAdminRequestRow(item, language, {
+          customer: t('roles.CLIENT'),
+          errand: t('common:taskFallbackTitle', { id: item.id }),
+        })
+      ),
+    [requestsQuery.data, language, t]
   );
 
   const categoryOptions = useMemo(
@@ -90,12 +97,12 @@ export function RequestsBookingPage() {
         r.customer,
         r.location,
         r.service,
-        r.captain || 'Not assigned',
+        r.captain || t('requests.queue.notAssigned'),
         r.value.toFixed(2),
         r.status,
       ])
     );
-  }, [filteredRequests]);
+  }, [filteredRequests, t]);
 
   useEffect(() => {
     setHeaderConfig({
@@ -322,7 +329,7 @@ export function RequestsBookingPage() {
                   <th className="w-10 px-4 py-3 text-start">
                     <input
                       type="checkbox"
-                      aria-label="Select all visible requests"
+                      aria-label={t('common.selectAllVisible')}
                       checked={paged.length > 0 && paged.every((r) => selectedIds.has(r.id))}
                       onChange={toggleAllVisible}
                       className="h-3.5 w-3.5 rounded border-[var(--color-border)] accent-[var(--color-primary)] cursor-pointer"

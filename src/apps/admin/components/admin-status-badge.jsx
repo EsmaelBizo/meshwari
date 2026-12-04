@@ -99,10 +99,30 @@ const STATUS_STYLE_MAP = {
   },
 };
 
+const STATUS_ALIAS_MAP = {
+  PENDING: 'pending',
+  APPROVED: 'verified',
+  VERIFIED: 'verified',
+  REJECTED: 'rejected',
+  PAID: 'paid',
+  ACTIVE: 'active',
+  SUSPENDED: 'suspended',
+  BANNED: 'suspended',
+  BLOCKED: 'suspended',
+  ACCEPTED: 'inProgress',
+  ON_THE_WAY: 'inProgress',
+  IN_PROGRESS: 'inProgress',
+  PENDING_CLIENT_REVIEW: 'awaitingConfirmation',
+  AWAITING_PAYMENT: 'awaitingConfirmation',
+  COMPLETED: 'completed',
+  CANCELLED: 'cancelled',
+};
+
 export function AdminStatusBadge({ statusKey, customLabel, showDot = true }) {
   const { t } = useTranslation('admin');
-  const style = STATUS_STYLE_MAP[statusKey] || STATUS_STYLE_MAP.delivered;
-  const label = customLabel || t(`statuses.${statusKey}`, { defaultValue: statusKey });
+  const normalizedKey = STATUS_ALIAS_MAP[String(statusKey || '').toUpperCase()] || statusKey;
+  const style = STATUS_STYLE_MAP[normalizedKey] || STATUS_STYLE_MAP.delivered;
+  const label = customLabel || t(`statuses.${normalizedKey}`, { defaultValue: normalizedKey });
 
   return (
     <span

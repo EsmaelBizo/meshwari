@@ -164,9 +164,11 @@ export function FinanceQualityPage() {
   const mappedTxns = useMemo(
     () =>
       (financeTxnsQuery.data?.items || []).map((tx) =>
-        mapAdminTransactionRow(tx, language)
+        mapAdminTransactionRow(tx, language, {
+          assistant: t('admin:roles.ASSISTANT'),
+        })
       ),
-    [financeTxnsQuery.data, language]
+    [financeTxnsQuery.data, language, t]
   );
 
   const filteredTxns = useMemo(() => {

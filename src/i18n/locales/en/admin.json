@@ -76,7 +76,21 @@
     "sampleBadge": "Sample data · Backend API pending",
     "sampleRecords": "{{count}} sample records",
     "sampleEntries": "{{count}} sample entries",
-    "close": "Close"
+    "close": "Close",
+    "breadcrumbAria": "Breadcrumb",
+    "selectAllVisible": "Select all visible requests"
+  },
+  "roles": {
+    "CLIENT": "Customer",
+    "ASSISTANT": "Assistant",
+    "ADMIN": "Admin",
+    "USER": "User"
+  },
+  "supportTopics": {
+    "BOOKING": "Booking",
+    "PAYMENT": "Payment",
+    "ACCOUNT": "Account",
+    "OTHER": "Other"
   },
   "overview": {
     "breadcrumb": "Executive Overview",
@@ -90,6 +104,7 @@
     "subtitle": "Cross-regional demand, fulfillment rates, and platform commission breakdown.",
     "syncCycle": "Sync Cycle:",
     "justUpdated": "Live",
+    "matchingEtaDefault": "2 mins",
     "kpis": {
       "totalRequests": "Total Order Requests",
       "totalRequestsFoot": "Selected period volume",

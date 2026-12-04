@@ -90,7 +90,7 @@ function AdminLayoutShell() {
 
   const initials = getUserInitials(user?.fullName || 'Admin');
   const displayName = user?.fullName || t('brand.console');
-  const displaySub = user?.phone || 'ADMIN';
+  const displaySub = user?.phone || t('roles.ADMIN');
 
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-[var(--color-surface)] px-4 py-5">
@@ -255,7 +255,7 @@ function AdminLayoutShell() {
                 <Menu className="h-4 w-4" aria-hidden="true" />
               </button>
 
-              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs sm:text-sm min-w-0">
+              <nav aria-label={t('common.breadcrumbAria')} className="flex items-center gap-1.5 text-xs sm:text-sm min-w-0">
                 <span className="truncate text-[var(--color-text-muted)]">
                   {t('brand.cloud')}
                 </span>

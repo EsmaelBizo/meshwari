@@ -126,7 +126,7 @@ function readAssistantMetrics(item) {
   };
 }
 
-function mapAssistantCard(item) {
+function mapAssistantCard(item, fallbackName = '') {
   const user = item?.user || item || {};
   const fullName =
     (typeof item?.fullName === 'string' && item.fullName.trim()) ||
@@ -136,15 +136,17 @@ function mapAssistantCard(item) {
       .join(' ') ||
     item?.name ||
     '';
-  const name = fullName || 'Assistant';
+  const name = fullName || fallbackName;
   const metrics = readAssistantMetrics(item);
   const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('')
-    .toUpperCase();
+    ? name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0])
+        .join('')
+        .toUpperCase()
+    : 'A';
 
   const serviceRows = Array.isArray(item.services) ? item.services : [];
   const extraServices = Array.isArray(item.extraServices) ? item.extraServices : [];
@@ -181,7 +183,8 @@ function mapAssistantCard(item) {
     specialty: tags[0]?.label || '',
     workArea: item.workArea || item.city || '',
     availableToday: Boolean(item.isAvailable),
-    availabilityLabel: item.isAvailable ? 'Available' : 'Unavailable',
+    availabilityKey: item.isAvailable ? 'available' : 'unavailable',
+    availabilityLabel: '',
     isAvailable: Boolean(item.isAvailable ?? true),
     verified: Boolean(item.isVerified ?? true),
     bio: item.bio || '',
@@ -194,8 +197,8 @@ function mapAssistantCard(item) {
   };
 }
 
-function mapAssistantProfilePage(data, reviewItems = []) {
-  const card = mapAssistantCard(data);
+function mapAssistantProfilePage(data, reviewItems = [], fallbackName = '') {
+  const card = mapAssistantCard(data, fallbackName);
   const serviceRows = Array.isArray(data?.services) ? data.services : [];
   const services = serviceRows.map((service, index) => ({
     id: String(service?.id ?? service?.category?.id ?? index),
@@ -231,6 +234,7 @@ function mapAssistantProfilePage(data, reviewItems = []) {
     ...card,
     liveProfile: true,
     firstName,
+    experienceLevelCode: data?.experienceLevel || '',
     experienceLevel: String(data?.experienceLevel || '').replaceAll('_', ' '),
     specialtySummary: card.specialty,
     completedTasks: card.completedJobs,
@@ -354,13 +358,17 @@ function CustomerDashboardRoute() {
 
 function FindAssistantsRoute() {
   const navigate = useNavigate();
+  const { t } = useTranslation(['services', 'common']);
   const [selectedForService, setSelectedForService] = useState(null);
   const assistantsQuery = useBrowseAssistants({ limit: 50 });
   const categoriesQuery = useActiveCategories();
 
   const liveAssistants = useMemo(
-    () => (assistantsQuery.data?.items || []).map(mapAssistantCard),
-    [assistantsQuery.data]
+    () =>
+      (assistantsQuery.data?.items || []).map((item) =>
+        mapAssistantCard(item, t('common:roles.assistant'))
+      ),
+    [assistantsQuery.data, t]
   );
 
   const liveServices = useMemo(
@@ -397,7 +405,10 @@ function FindAssistantsRoute() {
                 id: selectedForService.id,
                 name: selectedForService.name,
                 initials: selectedForService.initials,
-                availability: selectedForService.availabilityLabel,
+                isAvailable: selectedForService.isAvailable,
+                availability: selectedForService.availabilityKey
+                  ? t(`services:findAssistants.availabilityLabels.${selectedForService.availabilityKey}`)
+                  : '',
               }
             : undefined
         }
@@ -431,8 +442,12 @@ function AssistantProfileRoute() {
   const resolvedAssistant = useMemo(() => {
     const data = profileQuery.data;
     if (!data) return null;
-    return mapAssistantProfilePage(data, reviewsQuery.data?.items || []);
-  }, [profileQuery.data, reviewsQuery.data]);
+    return mapAssistantProfilePage(
+      data,
+      reviewsQuery.data?.items || [],
+      t('common:roles.assistant')
+    );
+  }, [profileQuery.data, reviewsQuery.data, t]);
 
   const liveServices = useMemo(
     () =>
@@ -446,8 +461,8 @@ function AssistantProfileRoute() {
 
   if (profileQuery.isLoading) {
     return (
-      <div className="msw-container py-16 text-center text-sm text-[var(--color-text-muted)]">
-        Loading...
+      <div className="flex min-h-[50vh] items-center justify-center p-8">
+        <MascotLoader isLoading size="large" message={t('common:states.loading')} />
       </div>
     );
   }

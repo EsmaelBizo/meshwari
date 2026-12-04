@@ -84,7 +84,8 @@
       "n3Title": "Next payout batch ({{amount}}) scheduled for Dec 1",
       "n3Time": "3h ago"
     },
-    "viewAll": "View all notifications"
+    "viewAll": "View all notifications",
+    "empty": "No notifications yet"
   },
   "legal": {
     "privacy": "Privacy",
@@ -127,24 +128,59 @@
     "tryAgain": "Try again",
     "done": "Done",
     "loading": "Loading...",
-    "optional": "Optional"
+    "optional": "Optional",
+    "approve": "Approve",
+    "reject": "Reject",
+    "retry": "Retry"
+  },
+  "states": {
+    "loading": "Loading..."
+  },
+  "roles": {
+    "assistant": "Assistant",
+    "client": "Customer",
+    "admin": "Admin",
+    "user": "User"
+  },
+  "units": {
+    "hour": "hour",
+    "hours": "hours"
+  },
+  "taskFallbackTitle": "Task #{{id}}",
+  "experienceLevels": {
+    "JUST_STARTING": "Just starting out",
+    "BEGINNER": "Beginner",
+    "SOME_EXPERIENCE": "Some experience",
+    "INTERMEDIATE": "Intermediate",
+    "EXPERIENCED": "Experienced",
+    "VERY_EXPERIENCED": "Very experienced"
   },
   "status": {
     "pending": "Pending",
+    "accepted": "Accepted",
+    "onTheWay": "On the Way",
     "confirmed": "Confirmed",
     "inProgress": "In Progress",
+    "pendingClientReview": "Pending Review",
+    "awaitingPayment": "Awaiting Payment",
     "completed": "Completed",
     "cancelled": "Cancelled",
+    "rejected": "Rejected",
     "underReview": "Under Review",
     "approved": "Approved",
     "verified": "Verified",
     "available": "Available",
+    "unavailable": "Unavailable",
     "busy": "Busy",
     "offline": "Offline",
     "online": "Online",
     "paid": "Paid",
     "scheduled": "Scheduled",
-    "processing": "Processing"
+    "processing": "Processing",
+    "open": "Open",
+    "answered": "Answered",
+    "closed": "Closed",
+    "notAssigned": "Not assigned"
   },
   "days": {
     "mon": "Mon",

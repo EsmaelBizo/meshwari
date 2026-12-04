@@ -38,16 +38,24 @@ export function EarningsSettlementsPage() {
 
   const settlements = useMemo(() => {
     const items = settlementsQuery.data?.items || [];
-    return items.map((item) => ({
-      id: String(item.id),
-      reference: `STL-${item.id}`,
-      date: item.createdAt ? formatDate(item.createdAt, { language: lang }) : '',
-      amount: centsToUnits(item.amount ?? 0),
-      status: String(item.status || 'PENDING').toLowerCase(),
-      method: item.method || 'Sham Cash',
-      raw: item,
-    }));
-  }, [settlementsQuery.data, lang]);
+    return items.map((item) => {
+      const amountUnits = centsToUnits(item.amount ?? 0);
+      return {
+        id: String(item.id),
+        reference: `STL-${item.id}`,
+        isoDate: item.createdAt || '',
+        date: item.createdAt ? formatDate(item.createdAt, { language: lang }) : '—',
+        amount: amountUnits,
+        completedTasksCount: Number(item.completedTasksCount ?? item.tasksCount ?? 0),
+        taskPayments: centsToUnits(item.taskPayments ?? item.amount ?? 0),
+        approvedExpenses: centsToUnits(item.approvedExpenses ?? 0),
+        adjustments: centsToUnits(item.adjustments ?? 0),
+        status: String(item.status || 'PENDING').toLowerCase(),
+        method: item.method || t('bookingPayment.methods.shamCash.title'),
+        raw: item,
+      };
+    });
+  }, [settlementsQuery.data, lang, t]);
 
   const summary = useMemo(() => {
     const balanceCents = Number(walletQuery.data?.balance ?? 0);
@@ -75,10 +83,18 @@ export function EarningsSettlementsPage() {
       .filter((tx) => tx.type === 'COMMISSION')
       .reduce((sum, tx) => sum + Math.abs(Number(tx.amount ?? 0)), 0);
 
+    const taskPayments = centsToUnits(grossCents);
+    const adjustments = -centsToUnits(commissionCents);
+    const total = centsToUnits(Math.max(0, grossCents - commissionCents));
+
     return {
-      grossEarnings: centsToUnits(grossCents),
+      taskPayments,
+      approvedExpenses: 0,
+      adjustments,
+      total,
+      grossEarnings: taskPayments,
       platformFee: centsToUnits(commissionCents),
-      netEarnings: centsToUnits(Math.max(0, grossCents - commissionCents)),
+      netEarnings: total,
     };
   }, [transactionsQuery.data]);
 

@@ -29,12 +29,13 @@ export function mapTaskStatusToAdminBadge(status) {
   }
 }
 
-export function mapAdminRequestRow(task, lang = 'en') {
+export function mapAdminRequestRow(task, lang = 'en', labels = {}) {
   const customerName =
-    getPersonDisplayName(task.client, '') || task.clientName || 'Customer';
+    getPersonDisplayName(task.client, '') || task.clientName || labels.customer || '';
   const assistantName =
     getPersonDisplayName(task.assistant, '') || task.assistantName || null;
-  const serviceName = task.category?.name || task.serviceName || 'Errand';
+  const serviceName =
+    task.category?.name || task.serviceName || labels.errand || `#${task.id}`;
 
   return {
     id: `MW-${task.id}`,
@@ -59,8 +60,8 @@ export function mapAdminRequestRow(task, lang = 'en') {
   };
 }
 
-export function mapAdminAccountRow(account) {
-  const fullName = getPersonDisplayName(account, 'User');
+export function mapAdminAccountRow(account, fallbackName = '') {
+  const fullName = getPersonDisplayName(account, fallbackName);
   const ap = account.assistantProfile || {};
   const rawStatus = String(account.userStatus || account.status || 'ACTIVE').toUpperCase();
   const status =
@@ -93,7 +94,7 @@ export function mapAdminAccountRow(account) {
   };
 }
 
-export function mapAdminTransactionRow(tx, lang = 'en') {
+export function mapAdminTransactionRow(tx, lang = 'en', labels = {}) {
   const amountCents = Number(tx.amount ?? 0);
   const amountUnits = centsToUnits(Math.abs(amountCents));
   const typeRaw = String(tx.type || 'EARNING').toUpperCase();
@@ -101,7 +102,8 @@ export function mapAdminTransactionRow(tx, lang = 'en') {
     getPersonDisplayName(tx.user, '') ||
     getPersonDisplayName(tx.wallet?.user, '') ||
     tx.assistantName ||
-    'Assistant';
+    labels.assistant ||
+    '';
 
   const partyLabel = tx.clientName || userName;
 

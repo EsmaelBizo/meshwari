@@ -44,10 +44,12 @@ export function AssistantPreviewCard({
     );
   }
 
-  const name = assistant.name;
+  const name = assistant.name || t('common:roles.assistant', { defaultValue: 'Assistant' });
   const badgeLabel =
     assistant.availabilityLabel ||
-    t('common:status.available', { defaultValue: 'Available' });
+    (assistant.isAvailable === false
+      ? t('common:status.unavailable', { defaultValue: 'Unavailable' })
+      : t('common:status.available', { defaultValue: 'Available' }));
   const specialty = assistant.specialty || assistant.area || '';
   const statusNote = assistant.area
     ? `${t('customerDashboard.planner.assistantCard.verifiedAvailable', {

@@ -136,11 +136,13 @@ export function AssistantProfileModal({ isOpen, onClose, assistant }) {
                 className="h-4 w-4 fill-[#E5A91D] text-[#E5A91D]"
                 aria-hidden="true"
               />
-              {formatNumber(assistant.rating, {
-                language,
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 1,
-              })}
+              {assistant.rating != null
+                ? formatNumber(assistant.rating, {
+                    language,
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })
+                : '—'}
             </p>
           </div>
           <div className="rounded-xl border border-[var(--color-divider)] bg-[var(--color-background)] p-3.5">

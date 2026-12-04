@@ -41,7 +41,11 @@ export function ProfileOverviewSection({
   };
 
   const experienceLevel = assistant.liveProfile
-    ? assistant.experienceLevel || '—'
+    ? assistant.experienceLevelCode
+      ? t(`common:experienceLevels.${assistant.experienceLevelCode}`, {
+          defaultValue: assistant.experienceLevel || '—',
+        })
+      : assistant.experienceLevel || '—'
     : t('assistantProfile.mockData.experienceLevel', {
         defaultValue: assistant.experienceLevel,
       });

@@ -161,7 +161,8 @@
       "completedJobs": "{{count}} مهمة منجزة",
       "startingFrom": "يبدأ من",
       "perTask": "/ مهمة",
-      "viewProfile": "عرض الملف الشخصي"
+      "viewProfile": "عرض الملف الشخصي",
+      "newBadge": "جديد"
     },
     "empty": {
       "title": "لم يتم العثور على مساعدين مطابقين",
@@ -193,6 +194,8 @@
       "selectAssistant": "اختيار المساعد"
     },
     "availabilityLabels": {
+      "available": "متاح",
+      "unavailable": "غير متاح",
       "available_today": "متاح اليوم",
       "ask_assistant": "التوفر القادم: تواصل مع المساعد",
       "tomorrow": "التوفر القادم: غداً"

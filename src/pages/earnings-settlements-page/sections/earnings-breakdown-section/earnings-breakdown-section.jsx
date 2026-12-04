@@ -23,13 +23,14 @@ export function EarningsBreakdownSection({
       }
     : defaultBreakdown;
 
-  const formattedSelectedDate = isSingleSettlement
-    ? formatDate(selectedSettlement.isoDate, {
-        language,
-        month: 'short',
-        day: 'numeric',
-      })
-    : '';
+  const formattedSelectedDate =
+    isSingleSettlement && selectedSettlement.isoDate
+      ? formatDate(selectedSettlement.isoDate, {
+          language,
+          month: 'short',
+          day: 'numeric',
+        })
+      : selectedSettlement?.date || '';
 
   return (
     <aside

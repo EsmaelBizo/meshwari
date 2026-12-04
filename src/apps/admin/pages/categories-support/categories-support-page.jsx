@@ -418,7 +418,9 @@ export function CategoriesSupportPage() {
                       </td>
                       <td className="px-4 py-3.5">
                         <Badge intent="neutral" size="sm">
-                          {ticket.topic || 'OTHER'}
+                          {t(`admin:supportTopics.${ticket.topic || 'OTHER'}`, {
+                            defaultValue: ticket.topic || 'OTHER',
+                          })}
                         </Badge>
                       </td>
                       <td className="max-w-xs px-4 py-3.5 text-[var(--color-text-secondary)]">

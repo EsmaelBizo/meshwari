@@ -7,11 +7,13 @@ export function SettlementRow({ settlement, isSelected, onSelect }) {
   const { i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
 
-  const formattedDate = formatDate(settlement.isoDate, {
-    language,
-    month: 'short',
-    day: 'numeric',
-  });
+  const formattedDate = settlement.isoDate
+    ? formatDate(settlement.isoDate, {
+        language,
+        month: 'short',
+        day: 'numeric',
+      })
+    : settlement.date || '—';
 
   return (
     <tr

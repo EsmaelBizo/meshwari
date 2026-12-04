@@ -33,6 +33,18 @@ const STATUS_STEP_MAP = {
   CANCELLED: 1,
 };
 
+const TASK_STATUS_KEY_MAP = {
+  PENDING: 'pending',
+  ACCEPTED: 'accepted',
+  ON_THE_WAY: 'onTheWay',
+  IN_PROGRESS: 'inProgress',
+  PENDING_CLIENT_REVIEW: 'pendingClientReview',
+  AWAITING_PAYMENT: 'awaitingPayment',
+  COMPLETED: 'completed',
+  CANCELLED: 'cancelled',
+  REJECTED: 'rejected',
+};
+
 function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
   if (!task) return null;
   const assistantUser = task.assistant || {};
@@ -62,9 +74,13 @@ function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
     .filter(Boolean);
 
   const currentStep = STATUS_STEP_MAP[task.status] || 1;
-  const statusHeadline = t(`common:status.${String(task.status || '').toLowerCase()}`, {
-    defaultValue: String(task.status || '').replaceAll('_', ' '),
-  });
+  const normalizedStatus = String(task.status || 'PENDING').toUpperCase();
+  const statusHeadline = t(
+    `common:status.${TASK_STATUS_KEY_MAP[normalizedStatus] || 'pending'}`,
+    {
+      defaultValue: String(task.status || '').replaceAll('_', ' '),
+    }
+  );
 
   const statusSubtextMap = {
     PENDING: t('bookingTracking.liveStatus.pending', {
@@ -101,7 +117,7 @@ function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
     reference: `MW-${task.id}`,
     status: task.status,
     serviceCategory: task.category?.name || '',
-    title: task.category?.name || task.description || `Task #${task.id}`,
+    title: task.category?.name || task.description || t('common:taskFallbackTitle', { id: task.id }),
     description: task.description || '',
     createdAt: task.createdAt || scheduledDate,
     currentStep,

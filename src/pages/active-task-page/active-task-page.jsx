@@ -17,6 +17,7 @@ import {
   useUpdateTaskStep,
 } from '../../hooks/tasks/use-tasks';
 import { formatCurrency, formatDate, formatTime } from '../../i18n/formatters';
+import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import { useAuthStore } from '../../store/auth-store';
 import MascotLoader from '../../components/shared/mascot-loader/mascot-loader';
 import AssistantTopNav from './components/assistant-top-nav';
@@ -40,7 +41,7 @@ const API_STATUS_TO_UI = {
   COMPLETED: 'completed',
 };
 
-function mapTaskFromApi(apiTask, lang) {
+function mapTaskFromApi(apiTask, lang, t) {
   if (!apiTask) return null;
   const clientName = getPersonDisplayName(apiTask.client, '');
   const scheduledLabel = apiTask.scheduledAt
@@ -53,7 +54,7 @@ function mapTaskFromApi(apiTask, lang) {
   return {
     id: apiTask.id,
     code: `MW-${apiTask.id}`,
-    title: apiTask.category?.name || apiTask.description || `Task #${apiTask.id}`,
+    title: apiTask.category?.name || apiTask.description || t('common:taskFallbackTitle', { id: apiTask.id }),
     clientName,
     slotLabel: scheduledLabel,
     status: API_STATUS_TO_UI[apiTask.status] || 'in_progress',
@@ -134,8 +135,8 @@ export function ActiveTaskPage({
   const baseTask = useMemo(() => {
     if (initialTask) return initialTask;
     const raw = taskDetailQuery.data || activeApiTaskSummary;
-    return mapTaskFromApi(raw, language);
-  }, [initialTask, taskDetailQuery.data, activeApiTaskSummary, language]);
+    return mapTaskFromApi(raw, language, t);
+  }, [initialTask, taskDetailQuery.data, activeApiTaskSummary, language, t]);
 
   const task = useMemo(() => {
     if (!baseTask) return null;
@@ -230,7 +231,9 @@ export function ActiveTaskPage({
         } else if (status === 'in_progress') {
           await startTaskMutation.mutateAsync(liveTaskId);
         } else if (status === 'completed') {
-          await completeTaskMutation.mutateAsync({ report: note || 'Task completed' });
+          await completeTaskMutation.mutateAsync({
+            report: note || t('activeTask.statuses.completed.label'),
+          });
         }
       } catch {
         setIsStatusModalOpen(false);
@@ -267,7 +270,7 @@ export function ActiveTaskPage({
     if (shouldFetchLive && liveTaskId) {
       try {
         await completeTaskMutation.mutateAsync({
-          report: record.proofNote || 'Completed task',
+          report: record.proofNote || t('activeTask.statuses.completed.label'),
         });
       } catch {
         setIsCompletionModalOpen(false);
@@ -306,7 +309,9 @@ export function ActiveTaskPage({
   const taskTitle = task?.title || '';
   const clientName = task?.clientName || '';
   const slotLabel = task
-    ? t('activeTask.mock.slotLabel', { defaultValue: task.slotLabel })
+    ? task.apiStatus
+      ? task.slotLabel
+      : t('activeTask.mock.slotLabel', { defaultValue: task.slotLabel })
     : '';
 
   return (
@@ -380,7 +385,7 @@ export function ActiveTaskPage({
             <p className="mt-2 text-sm text-[var(--color-text-muted)]">
               {typeof error === 'string'
                 ? error
-                : t('activeTask.states.errorFallback')}
+                : getLocalizedApiErrorMessage(error, t) || t('activeTask.states.errorFallback')}
             </p>
             {(onRetry || shouldFetchLive) && (
               <div className="mt-6">

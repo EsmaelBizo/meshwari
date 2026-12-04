@@ -293,7 +293,9 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                                 </div>
                                 <div className="flex items-center gap-2">
                                   <Badge intent={statusIntent} size="sm">
-                                    {exp.status}
+                                    {t(`common:status.${String(exp.status || 'PENDING').toLowerCase()}`, {
+                                      defaultValue: exp.status,
+                                    })}
                                   </Badge>
                                   {exp.status === 'PENDING' && (
                                     <>

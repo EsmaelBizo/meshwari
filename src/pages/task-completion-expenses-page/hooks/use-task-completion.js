@@ -80,7 +80,10 @@ export function useTaskCompletion() {
     return {
       id: activeTask.id,
       taskCode: `MW-${activeTask.id}`,
-      title: activeTask.category?.name || activeTask.description || `Task #${activeTask.id}`,
+      title:
+        activeTask.category?.name ||
+        activeTask.description ||
+        t('common:taskFallbackTitle', { id: activeTask.id }),
       clientName,
       address: activeTask.address || '—',
       scheduledDate: activeTask.scheduledAt
@@ -90,7 +93,7 @@ export function useTaskCompletion() {
       hours: Number(activeTask.hours ?? 1),
       status: String(activeTask.status || 'IN_PROGRESS').toLowerCase(),
     };
-  }, [activeTask, language]);
+  }, [activeTask, language, t]);
 
   const taskStatus = taskSummary?.status || 'none';
   const isSubmitted = taskStatus === 'pending_client_review' || Boolean(submittedDate);
@@ -295,7 +298,7 @@ export function useTaskCompletion() {
     try {
       await uploadProofsMutation.mutateAsync([proofPhoto.file]);
       await completeTaskMutation.mutateAsync({
-        report: notes.trim() || 'Task completed.',
+        report: notes.trim() || t('activeTask.statuses.completed.label'),
       });
       setSubmittedDate(new Date());
       setIsReviewModalOpen(false);
@@ -303,7 +306,7 @@ export function useTaskCompletion() {
     } catch {
       setSubmissionErrorState({ key: 'submitFailed', count: 0 });
     }
-  }, [completeTaskMutation, notes, proofPhoto, taskId, uploadProofsMutation]);
+  }, [completeTaskMutation, notes, proofPhoto, t, taskId, uploadProofsMutation]);
 
   const reopenForEditing = useCallback(() => {
     setSubmissionErrorState(null);

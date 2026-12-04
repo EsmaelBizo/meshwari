@@ -95,7 +95,10 @@
         "prevAssistantAria": "عرض المساعد المتاح السابق",
         "nextAssistantAria": "عرض المساعد المتاح التالي",
         "specialtyTasks": "{{specialty}} · {{count}} مهمة",
-        "readyRatio": "{{current}} / {{total}} جاهز"
+        "readyRatio": "{{current}} / {{total}} جاهز",
+        "noAssistants": "لا يوجد مساعدون موثّقون متصلون حالياً.",
+        "verifiedAvailable": "موثّق · متاح في",
+        "verifiedReady": "موثّق ومتاح اليوم"
       },
       "assistants": {
         "asst-kareem": {
@@ -263,7 +266,29 @@
     },
     "page": {
       "title": "مساعدك يعمل على مهمتك الآن",
-      "subtitle": "بدأ المساعد العمل على طلبك. يمكنك متابعة أحدث التحديثات هنا."
+      "subtitle": "بدأ المساعد العمل على طلبك. يمكنك متابعة أحدث التحديثات هنا.",
+      "selectBooking": "الحجز النشط",
+      "emptyTitle": "لا توجد حجوزات بعد",
+      "emptySubtitle": "عند إنشاء طلب مهمة، سيظهر التتبع المباشر للتقدّم هنا."
+    },
+    "actions": {
+      "heading": "المصاريف وإجراءات الحجز",
+      "approveCompletion": "اعتماد الإنجاز",
+      "proceedToPayment": "المتابعة إلى الدفع",
+      "defaultCancelReason": "أُلغي من قِبل العميل",
+      "cancelBooking": "إلغاء الطلب",
+      "reviewExpensesFirst": "يرجى قبول أو رفض جميع المصاريف المعلقة قبل اعتماد إنجاز المهمة."
+    },
+    "liveStatus": {
+      "pending": "بانتظار مراجعة المساعد وقبول هذا الطلب.",
+      "accepted": "قبل المساعد هذا الطلب وسيتجه إليك قريباً.",
+      "onTheWay": "المساعد في الطريق.",
+      "inProgress": "المساعد يعمل على تنفيذ هذه المهمة الآن.",
+      "pendingReview": "تم تحديد المهمة كمكتملة. راجع أي مصاريف مسجلة واعتمد الإنجاز.",
+      "awaitingPayment": "تم اعتماد الإنجاز! يرجى إرسال إثبات التحويل عبر شام كاش.",
+      "completed": "تم التحقق من هذا الحجز والدفع واكتمل بنجاح.",
+      "cancelled": "تم إلغاء هذا الحجز.",
+      "rejected": "تم رفض هذا الطلب من قِبل المساعد."
     },
     "progress": {
       "heading": "تقدّم المهمة",
@@ -378,6 +403,7 @@
           "pickupDropoff": "الاستلام والتسليم"
         },
         "badge": "المساعد المختار",
+        "verifiedBadge": "مساعد موثّق",
         "ratedAria": "التقييم {{rating}} من 5",
         "tasksCount": "({{count}} مهمة)",
         "bio": "دقيقة في التفاصيل وتبقيك على اطلاع في كل خطوة.",
@@ -1077,7 +1103,15 @@
   "bookingPayment": {
     "page": {
       "title": "إتمام الدفع",
-      "subtitle": "اكتملت مهمتك بنجاح. حوّل المبلغ عبر شام كاش وارفع إيصال التحويل أدناه."
+      "subtitle": "اكتملت مهمتك بنجاح. حوّل المبلغ عبر شام كاش وارفع إيصال التحويل أدناه.",
+      "emptyTitle": "الحجز غير موجود",
+      "emptySubtitle": "اختر حجزاً بانتظار الدفع من صفحة حجوزاتي."
+    },
+    "actions": {
+      "backToBookings": "العودة إلى حجوزاتي",
+      "viewConfirmation": "عرض تأكيد الدفع",
+      "payLater": "الدفع لاحقاً",
+      "submitProof": "إرسال إثبات الدفع"
     },
     "amountDue": {
       "title": "المبلغ المستحق",
@@ -1198,8 +1232,12 @@
     },
     "submission": {
       "shamCashTitle": "تم إرسال إثبات الدفع",
+      "shamCashSubtitle": "تم إرسال إثبات التحويل عبر شام كاش وهو قيد المراجعة الآن.",
       "cashTitle": "تم تسجيل التسليم النقدي",
       "bookingSubmittedAt": "الحجز {{ref}} · أُرسل في {{time}}",
+      "bookingRefLabel": "مرجع الحجز",
+      "submittedAtLabel": "وقت الإرسال",
+      "pendingReviewBadge": "قيد المراجعة",
       "pendingDemoBadge": "قيد التحقق · تجريبي",
       "methodLabel": "طريقة الدفع",
       "shamCashMethodValue": "شام كاش (تحويل محفظة)",
@@ -1211,6 +1249,7 @@
       "demoNoticeTitle": "ملاحظة المعاينة التجريبية:",
       "demoNoticeBody": "هذا عرض توضيحي للواجهة الأمامية. لم تتم معالجة أي دفع فعلي أو تحقق عبر الخادم بعد.",
       "editDetails": "تعديل بيانات الدفع",
+      "editSubmission": "تعديل الإرسال",
       "viewConfirmation": "عرض تأكيد الدفع",
       "returnBookings": "العودة إلى الحجوزات"
     },
@@ -1335,6 +1374,9 @@
       "unreadPill": "{{count}} غير مقروء",
       "markAllRead": "تحديد الكل كمقروء",
       "markAllReadAria": "تحديد جميع الإشعارات كمقروءة"
+    },
+    "feedback": {
+      "allMarkedRead": "تم تحديد جميع الإشعارات كمقروءة."
     },
     "toolbar": {
       "cardTitle": "جميع الإشعارات",

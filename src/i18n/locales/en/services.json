@@ -161,7 +161,8 @@
       "completedJobs": "{{count}} completed jobs",
       "startingFrom": "Starting from",
       "perTask": "/ task",
-      "viewProfile": "View profile"
+      "viewProfile": "View profile",
+      "newBadge": "New"
     },
     "empty": {
       "title": "No matching assistants found",
@@ -193,6 +194,8 @@
       "selectAssistant": "Select assistant"
     },
     "availabilityLabels": {
+      "available": "Available",
+      "unavailable": "Unavailable",
       "available_today": "Available today",
       "ask_assistant": "Next availability: ask assistant",
       "tomorrow": "Next availability: Tomorrow"
