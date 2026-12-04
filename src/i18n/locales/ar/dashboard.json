@@ -1,0 +1,1544 @@
+{
+  "customerDashboard": {
+    "header": {
+      "navAria": "تنقل العميل",
+      "mobileNavAria": "تنقل العميل عبر الهاتف",
+      "openMenuAria": "فتح قائمة التنقل",
+      "closeMenuAria": "إغلاق قائمة التنقل",
+      "nav": {
+        "home": "الرئيسية",
+        "services": "الخدمات",
+        "bookings": "حجوزاتي",
+        "support": "الدعم"
+      },
+      "notifications": {
+        "title": "الإشعارات",
+        "dialogAria": "أحدث الإشعارات",
+        "buttonAriaUnread": "الإشعارات ({{count}} غير مقروء)",
+        "buttonAriaEmpty": "الإشعارات (لا توجد إشعارات غير مقروءة)",
+        "newCount": "{{count}} جديد",
+        "markAllRead": "تحديد الكل كمقروء",
+        "emptyTitle": "أنت على اطلاع بكل جديد",
+        "emptyDescription": "ستظهر تحديثات المشاوير وإثباتات الإنجاز هنا.",
+        "unreadAria": "غير مقروء",
+        "items": {
+          "notif-1": {
+            "title": "تم رفع إثبات مصوّر",
+            "message": "قام كريم م. برفع صور الإيصال والتسليم لمشوار الصيدلية الخاص بك.",
+            "timeAgo": "منذ 8 دقائق"
+          },
+          "notif-2": {
+            "title": "مساعد متاح بالقرب منك",
+            "message": "يتوفر حالياً 3 مساعدين موثّقين بالهوية وجاهزين في حيّك.",
+            "timeAgo": "منذ 32 دقيقة"
+          },
+          "notif-3": {
+            "title": "ملخص الحجز جاهز",
+            "message": "ملخص مشوار تسوّق البقالة لمدة ساعتين جاهز للمراجعة.",
+            "timeAgo": "منذ ساعتين"
+          }
+        }
+      },
+      "profileMenu": {
+        "triggerAria": "قائمة الحساب لـ {{name}}",
+        "menuAria": "خيارات حساب العميل",
+        "neighborhoodErrands": "{{neighborhood}} · {{count}} مشوار",
+        "myBookings": "حجوزاتي",
+        "profilePreferences": "الملف الشخصي والتفضيلات",
+        "helpSupport": "المساعدة والدعم",
+        "signOutPreview": "تسجيل الخروج (يُربط عند التكامل)"
+      },
+      "profile": {
+        "displayName": "سارة م.",
+        "fullName": "سارة منصور",
+        "neighborhood": "حي الشهباء"
+      }
+    },
+    "hero": {
+      "titlePrefix": "مساعدك الشخصي،",
+      "titleHighlight": "عند الطلب.",
+      "subtitle": "فوّض مهامك اليومية ووفّر وقتك. احجز مساعداً موثوقاً بالساعة (1–4 ساعات) للتسوّق والاستلام والمشاوير متعددة التوقفات مع إثبات إنجاز موثّق.",
+      "searchFormAria": "بدء طلب مشوار",
+      "searchInputLabel": "صف المشوار أو المهمة التي تحتاج مساعدة فيها اليوم",
+      "searchPlaceholder": "ما المشوار أو المهمة التي يمكننا إنجازها اليوم؟",
+      "clearAria": "مسح وصف المشوار",
+      "submitAria": "خطّط لهذا المشوار",
+      "planButton": "خطّط",
+      "validationError": "أدخل وصفاً مختصراً للمشوار أو اختر أحد القوالب الجاهزة أدناه.",
+      "presetsGroupAria": "قوالب المشاوير الشائعة",
+      "presets": {
+        "market-pharmacy": {
+          "label": "مشوار السوق والصيدلية",
+          "prompt": "استلام وصفة طبية من صيدلية الشفاء وشراء منتجات طازجة من السوق المحلي",
+          "category": "التسوّق والصيدلية"
+        },
+        "urgent-pickup": {
+          "label": "استلام وتسليم عاجل",
+          "prompt": "استلام مستندات موقّعة من مكتب وسط المدينة وتسليمها إلى عنوان المنزل",
+          "category": "الاستلام والتسليم"
+        },
+        "grocery-shopping": {
+          "label": "تسوّق قائمة البقالة",
+          "prompt": "تسوّق قائمة البقالة الأسبوعية من السوبرماركت مع توثيق الإيصال بالصور والتسليم عند الباب",
+          "category": "تسوّق البقالة"
+        }
+      }
+    },
+    "planner": {
+      "headingLine1": "فوّض مشاويرك",
+      "headingLine2": "اليومية،",
+      "headingHighlight1": "واستعد",
+      "headingHighlight2": "ساعات يومك.",
+      "assistantCard": {
+        "articleAria": "المساعد المقترح {{name}}",
+        "idVerifiedAria": "موثّق بالهوية",
+        "prevAssistantAria": "عرض المساعد المتاح السابق",
+        "nextAssistantAria": "عرض المساعد المتاح التالي",
+        "specialtyTasks": "{{specialty}} · {{count}} مهمة",
+        "readyRatio": "{{current}} / {{total}} جاهز"
+      },
+      "assistants": {
+        "asst-kareem": {
+          "name": "كريم م.",
+          "badgeLabel": "مساعد موثّق بالهوية",
+          "specialty": "مشاوير السوق والصيدلية",
+          "statusNote": "جاهز بإثبات مصوّر وملخص",
+          "responseTime": "يرد عادةً خلال ~5 دقائق"
+        },
+        "asst-lina": {
+          "name": "لينا ح.",
+          "badgeLabel": "مساعدة موثّقة بالهوية",
+          "specialty": "الاستلام العاجل ومشاوير المستندات",
+          "statusNote": "جاهزة بتحديث مباشر وإثبات",
+          "responseTime": "ترد عادةً خلال ~4 دقائق"
+        },
+        "asst-tariq": {
+          "name": "طارق س.",
+          "badgeLabel": "مساعد موثّق بالهوية",
+          "specialty": "تسوّق البقالة متعدد التوقفات",
+          "statusNote": "جاهز بإثبات إيصال مفصّل",
+          "responseTime": "يرد عادةً خلال ~7 دقائق"
+        }
+      },
+      "liveWindow": {
+        "eyebrow": "مؤقت الجلسة بالساعة",
+        "title": "نافذة المشوار المباشرة",
+        "clockAria": "ساعة تناظرية تُبرز نافذة مشوار لمدة {{hours}} ساعات",
+        "windowLabel": "النافذة:",
+        "windowSummary": "{{windowTitle}} · {{maxStops}}",
+        "selectDuration": "اختر مدة الحجز",
+        "estRange": "تقديرياً {{start}} – {{end}}",
+        "reviewDraftCta": "مراجعة مسودة المشوار"
+      },
+      "durations": {
+        "1": {
+          "label": "1 ساعة",
+          "windowTitle": "ساعة واحدة",
+          "maxStops": "حتى توقفين",
+          "summaryNote": "مثالية للاستلام العاجل المفرد أو مشاوير الصيدلية السريعة."
+        },
+        "2": {
+          "label": "2 ساعتان",
+          "windowTitle": "ساعتان",
+          "maxStops": "حتى 3 توقفات",
+          "summaryNote": "الأفضل لمشاوير السوق والصيدلية والحي مجتمعة."
+        },
+        "3": {
+          "label": "3 ساعات",
+          "windowTitle": "3 ساعات",
+          "maxStops": "حتى 4 توقفات",
+          "summaryNote": "ممتازة لقوائم البقالة الكاملة والمشاوير المنزلية متعددة التوقفات."
+        },
+        "4": {
+          "label": "4 ساعات",
+          "windowTitle": "4 ساعات",
+          "maxStops": "حتى 5 توقفات",
+          "summaryNote": "نافذة ممتدة لنصف يوم للمشاوير المعقدة متعددة التوقفات."
+        }
+      },
+      "draftModal": {
+        "badge": "المسودة جاهزة",
+        "title": "ملخص طلب المشوار",
+        "closeAria": "إغلاق ملخص المشوار",
+        "taskDescriptionLabel": "وصف المهمة",
+        "defaultQuery": "طلب مشوار مخصص بالساعة",
+        "bookingWindowLabel": "نافذة الحجز",
+        "preferredAssistantLabel": "المساعد المفضّل",
+        "categoryLabel": "الفئة",
+        "previewNotice": "معاينة واجهة محلية: لم يتم إرسال أي حجز إلى الخادم. عند تكامل التطبيق، ستنتقل هذه المسودة إلى صفحة إنشاء الطلب.",
+        "editDetails": "تعديل التفاصيل",
+        "continueToRequest": "المتابعة إلى الطلب",
+        "done": "تم"
+      }
+    },
+    "footer": {
+      "description": "شريكك الموثوق للمهام اليومية. احصل على المساعدة في التسوّق والاستلام والتسليم بكل بساطة ووضوح.",
+      "copyright": "© {{year}} مشواري. جميع الحقوق محفوظة.",
+      "social": {
+        "facebook": "مشواري على فيسبوك",
+        "instagram": "مشواري على إنستغرام",
+        "linkedin": "مشواري على لينكدإن"
+      },
+      "columns": {
+        "explore": {
+          "title": "استكشف",
+          "services": "الخدمات",
+          "howItWorks": "كيف يعمل",
+          "trustSafety": "الثقة والأمان",
+          "becomeAssistant": "انضم كمساعد"
+        },
+        "services": {
+          "title": "الخدمات",
+          "shoppingAssistance": "المساعدة في التسوّق",
+          "pickupDropoff": "الاستلام والتسليم",
+          "requestAssistant": "اطلب مساعداً"
+        },
+        "join": {
+          "title": "انضم إلى مشواري",
+          "customerLogin": "تسجيل دخول العميل",
+          "createCustomerAccount": "إنشاء حساب عميل",
+          "becomeAssistant": "انضم كمساعد",
+          "assistantLogin": "تسجيل دخول المساعد"
+        },
+        "support": {
+          "title": "الدعم والشؤون القانونية",
+          "helpCenter": "مركز المساعدة",
+          "faq": "الأسئلة الشائعة",
+          "contactUs": "تواصل معنا",
+          "termsOfUse": "شروط الاستخدام",
+          "privacyPolicy": "سياسة الخصوصية"
+        }
+      },
+      "legal": {
+        "accessibility": "إمكانية الوصول",
+        "safetyGuidelines": "إرشادات الأمان",
+        "privacy": "الخصوصية",
+        "terms": "الشروط والأحكام"
+      }
+    }
+  },
+  "bookingTracking": {
+    "header": {
+      "navAria": "تنقل العميل",
+      "mobileNavAria": "التنقل عبر الهاتف",
+      "openMenuAria": "فتح قائمة التنقل",
+      "closeMenuAria": "إغلاق قائمة التنقل",
+      "nav": {
+        "home": "الرئيسية",
+        "services": "الخدمات",
+        "bookings": "حجوزاتي",
+        "support": "الدعم"
+      },
+      "notificationsAria": "الإشعارات",
+      "notificationsAriaUnread": "الإشعارات، {{count}} غير مقروء",
+      "recentNotificationsAria": "أحدث الإشعارات",
+      "notificationsTitle": "الإشعارات",
+      "markAllRead": "تحديد الكل كمقروء",
+      "accountMenuAria": "قائمة الحساب لـ {{name}}",
+      "accountRole": "حساب {{role}}",
+      "customerDashboard": "لوحة تحكم العميل",
+      "contactSupport": "التواصل مع الدعم",
+      "profile": {
+        "displayName": "سارة م.",
+        "fullName": "سارة منصور",
+        "role": "عميل"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "بدأت مايا مهمتك",
+          "description": "المساعدة في التسوّق (MW-4821) قيد التنفيذ الآن.",
+          "time": "3:16 م · اليوم"
+        },
+        "notif-2": {
+          "title": "تم تأكيد الحجز",
+          "description": "قبلت مايا كولينز طلب المساعدة في التسوّق الخاص بك.",
+          "time": "1:45 م · اليوم"
+        },
+        "notif-3": {
+          "title": "تم حفظ ميزانية المشتريات",
+          "description": "تم حفظ ميزانية مشتريات تقديرية بقيمة {{amount}} للسوق المحلي.",
+          "time": "29 نوفمبر 2026"
+        }
+      }
+    },
+    "page": {
+      "title": "مساعدك يعمل على مهمتك الآن",
+      "subtitle": "بدأ المساعد العمل على طلبك. يمكنك متابعة أحدث التحديثات هنا."
+    },
+    "progress": {
+      "heading": "تقدّم المهمة",
+      "subtitle": "نبقي كل خطوة واضحة مع تقدّم حجزك.",
+      "stepCounter": "الخطوة {{current}} من {{total}}",
+      "stepsAria": "خطوات تقدّم الحجز",
+      "steps": {
+        "confirmed": {
+          "label": "تم تأكيد الحجز",
+          "description": "قبل المساعد وتم التأكيد من قِبلك"
+        },
+        "in_progress": {
+          "label": "المهمة قيد التنفيذ",
+          "description": "بدأ المساعد بالعمل"
+        },
+        "completed": {
+          "label": "اكتملت المهمة",
+          "description": "بانتظار تحديث الإنجاز"
+        },
+        "payment_review": {
+          "label": "الدفع والمراجعة",
+          "description": "بعد إنجاز المهمة"
+        }
+      },
+      "statusHeadline": "بدأت مايا مهمتك",
+      "statusSubtext": "حدّد المساعد حالة المهمة كقيد التنفيذ.",
+      "statusTimestamp": "3:16 م · اليوم",
+      "nextStepTitle": "ما الخطوة التالية؟",
+      "nextStepDescription": "سيُنجز المساعد المهمة ويُرسل تحديث الإنجاز. ستتمكن من مراجعة الإنجاز قبل إتمام الدفع."
+    },
+    "details": {
+      "heading": "تفاصيل المهمة",
+      "subtitle": "احتفظ بالمعلومات الأساسية في متناول يدك أثناء تنفيذ المهمة.",
+      "serviceCategory": "المساعدة في التسوّق",
+      "taskTitle": "مشوار بقالة من السوق المحلي",
+      "createdLabel": "أُنشئ في {{date}}",
+      "cards": {
+        "scheduled": {
+          "label": "موعد التنفيذ",
+          "subtext": "الوقت المفضّل · {{time}}"
+        },
+        "duration": {
+          "label": "المدة المتوقعة",
+          "value": "ساعتان",
+          "subtext": "المدة المخططة"
+        },
+        "address": {
+          "label": "عنوان التسليم",
+          "value": "24 شارع القيقب، وسط المدينة",
+          "subtext": "مكان تسليم مشترياتك"
+        },
+        "store": {
+          "label": "المتجر / التفضيل",
+          "value": "السوق المحلي",
+          "subtext": "المتجر المفضّل"
+        }
+      },
+      "shoppingListTitle": "قائمة التسوّق",
+      "itemCount_one": "عنصر واحد ({{count}})",
+      "itemCount_other": "{{count}} عناصر",
+      "shoppingItems": {
+        "item-1": "حليب كامل الدسم",
+        "item-2": "توت طازج",
+        "item-3": "شوفان كامل",
+        "item-4": "خبز الحبوب الكاملة"
+      },
+      "taskNotesTitle": "ملاحظات المهمة",
+      "defaultNotes": "يرجى اختيار التوت الناضج وإبلاغي في حال عدم توفر أي صنف.",
+      "editNotesAria": "تعديل ملاحظات المهمة",
+      "edit": "تعديل",
+      "updateNotesLabel": "تحديث ملاحظات المهمة",
+      "cancel": "إلغاء",
+      "saveNote": "حفظ الملاحظة"
+    },
+    "updates": {
+      "heading": "أحدث التحديثات",
+      "subtitle": "التحديثات المشتركة لهذا الحجز.",
+      "lastChecked": "(آخر تحقق: {{time}})",
+      "justNow": "الآن",
+      "checking": "جارٍ التحقق...",
+      "checkButton": "التحقق من التحديثات",
+      "feedbackNew": "وصل تحديث جديد من {{name}}.",
+      "feedbackUpToDate": "أنت على اطلاع بآخر التحديثات. لا توجد تحديثات أحدث حالياً.",
+      "listAria": "سجل تحديثات الحجز",
+      "entries": {
+        "upd-1": {
+          "title": "بدأت المهمة",
+          "description": "حدّد المساعد حالة المهمة كقيد التنفيذ.",
+          "timestamp": "3:16 م · اليوم"
+        },
+        "upd-2": {
+          "title": "الوصول إلى السوق المحلي",
+          "description": "سجّلت مايا وصولها إلى السوق المحلي وبدأت بانتقاء مشترياتك.",
+          "timestamp": "3:28 م · اليوم"
+        },
+        "upd-3": {
+          "title": "تم جمع الأصناف والتوجّه للدفع",
+          "description": "تم العثور على جميع أصناف البقالة الأربعة طازجة، بما فيها التوت الناضج.",
+          "timestamp": "3:44 م · اليوم"
+        }
+      }
+    },
+    "sidebar": {
+      "ariaLabel": "ملخص المساعد والحجز",
+      "assistant": {
+        "heading": "مساعدك",
+        "subtitle": "الشخص الذي يتولى تنفيذ طلبك.",
+        "name": "مايا كولينز",
+        "area": "وسط المدينة",
+        "specialties": {
+          "shopping": "التسوّق",
+          "pickupDropoff": "الاستلام والتسليم"
+        },
+        "badge": "المساعد المختار",
+        "ratedAria": "التقييم {{rating}} من 5",
+        "tasksCount": "({{count}} مهمة)",
+        "bio": "دقيقة في التفاصيل وتبقيك على اطلاع في كل خطوة.",
+        "viewProfile": "عرض ملف المساعد",
+        "responseTime": "ترد عادةً خلال 10 دقائق",
+        "languages": {
+          "english": "الإنجليزية",
+          "arabic": "العربية"
+        }
+      },
+      "summary": {
+        "heading": "ملخص الحجز",
+        "subtitle": "التفاصيل المؤكدة وتقدير التكلفة.",
+        "bookingReference": "مرجع الحجز",
+        "copyReferenceAria": "نسخ مرجع الحجز {{reference}}",
+        "copiedReferenceAria": "تم نسخ مرجع الحجز",
+        "copiedTitle": "تم النسخ!",
+        "copyTitle": "نسخ المرجع",
+        "service": "الخدمة",
+        "scheduledDate": "التاريخ المجدول",
+        "time": "الوقت",
+        "agreedServiceFee": "رسوم الخدمة المتفق عليها",
+        "purchaseBudget": "ميزانية المشتريات (تقديرية)",
+        "separationTitle": "فصل المبالغ بوضوح",
+        "separationNote": "ميزانية المشتريات مخصصة لشراء الأصناف وليست رسوماً أو إجمالياً نهائياً. قد تختلف التكلفة الفعلية وسيُظهر الإيصال المبلغ المصروف بدقة."
+      },
+      "support": {
+        "heading": "هل تحتاج مساعدة في هذه المهمة؟",
+        "description": "إذا بدا شيء ما غير صحيح أو احتجت إلى مساعدة، تواصل مع فريق دعم مشواري.",
+        "contactSupport": "التواصل مع الدعم"
+      }
+    },
+    "assistantModal": {
+      "closeAria": "إغلاق ملف المساعد",
+      "verifiedAssistant": "مساعد موثّق",
+      "rating": "التقييم",
+      "completedTasks": "المهام المكتملة",
+      "about": "نبذة",
+      "specialties": "التخصصات",
+      "done": "تم"
+    },
+    "supportModal": {
+      "title": "التواصل مع دعم مشواري",
+      "bookingReference": "مرجع الحجز:",
+      "closeAria": "إغلاق نافذة الدعم",
+      "submittedTitle": "تم إعداد رسالة الدعم",
+      "submittedDescription": "في التطبيق المتصل، سيُحال طلبك الخاص بالحجز {{reference}} إلى فريق دعم مشواري.",
+      "backToTracking": "العودة إلى تتبع المهمة",
+      "categoryLabel": "بماذا تحتاج المساعدة؟",
+      "detailsLabel": "التفاصيل",
+      "detailsPlaceholder": "أخبرنا بما حدث أو ما تود منّا التحقق منه...",
+      "validationError": "يرجى كتابة وصف مختصر ليتمكن فريق الدعم من مساعدتك.",
+      "cancel": "إلغاء",
+      "sendToSupport": "إرسال إلى الدعم",
+      "categories": {
+        "delay": "المهمة متأخرة عن الموعد",
+        "items": "استفسار حول أصناف التسوّق أو الميزانية",
+        "assistant": "تعذّر الوصول إلى المساعد",
+        "address": "أحتاج لتوضيح عنوان التسليم",
+        "other": "مشكلة أخرى في هذا الحجز"
+      }
+    }
+  },
+  "assistantDashboard": {
+    "header": {
+      "navAria": "تنقل المساعد",
+      "mobileNavAria": "تنقل المساعد عبر الهاتف",
+      "openMenuAria": "فتح قائمة التنقل",
+      "closeMenuAria": "إغلاق قائمة التنقل",
+      "notificationsAria": "الإشعارات ({{count}} غير مقروء)",
+      "recentNotificationsAria": "أحدث الإشعارات",
+      "notificationsTitle": "الإشعارات",
+      "markAllRead": "تحديد الكل كمقروء",
+      "nav": {
+        "dashboard": "لوحة التحكم",
+        "active-tasks": "المهام النشطة",
+        "completion-expenses": "الإنجاز والمصاريف",
+        "earnings": "الأرباح"
+      },
+      "profile": {
+        "firstName": "سارة",
+        "displayName": "سارة م.",
+        "serviceArea": "وسط المدينة والمنطقة الوسطى"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "عرض جديد عالي التوافق بالقرب منك",
+          "description": "تسوّق البقالة الأسبوعي (على بُعد 2.4 ميل) يناسب جدولك.",
+          "time": "منذ 4 دقائق"
+        },
+        "notif-2": {
+          "title": "تم جدولة تحويل أرباح",
+          "description": "مبلغ {{amount}} من 5 مشاوير موثّقة مجدول لتحويل يوم الجمعة.",
+          "time": "منذ ساعة"
+        },
+        "notif-3": {
+          "title": "تقييم 5 نجوم من عميل",
+          "description": "«كانت سارة متواصلة بشكل رائع وسلّمت كل شيء طازجاً.»",
+          "time": "منذ 3 ساعات"
+        }
+      }
+    },
+    "greeting": {
+      "title": "صباح الخير، {{name}}.",
+      "subtitle": "نظرة واضحة على عروضك الجديدة ومهامك النشطة والأرباح وأحدث التحديثات.",
+      "openActiveTask": "فتح المهمة النشطة",
+      "dismissAria": "إغلاق الرسالة",
+      "acceptedBanner": "تم قبول العرض «{{title}}» محلياً وإضافته إلى عدد مهامك النشطة.",
+      "declinedBanner": "تم رفض العرض «{{title}}» وإزالته من قائمتك."
+    },
+    "kpi": {
+      "ariaLabel": "نظرة عامة على الأداء",
+      "newOffers": {
+        "label": "عروض جديدة",
+        "subtext": "بانتظار ردك"
+      },
+      "activeTasks": {
+        "label": "المهام النشطة",
+        "subtext": "قيد التنفيذ حالياً"
+      },
+      "totalEarnings": {
+        "label": "إجمالي الأرباح",
+        "subtext": "{{amount}} تحويل أرباح قيد الانتظار"
+      },
+      "completed": {
+        "label": "المكتملة",
+        "subtext": "مشاوير موثّقة"
+      }
+    },
+    "offers": {
+      "heading": "العروض المتاحة",
+      "matchCount_one": "عرض واحد ({{count}}) يطابق تفضيلاتك الحالية.",
+      "matchCount_other": "{{count}} عروض تطابق تفضيلاتك الحالية.",
+      "filterGroupAria": "تصفية العروض حسب الفئة",
+      "listAria": "عروض المشاوير المتاحة",
+      "filters": {
+        "all": "الكل",
+        "shopping": "بقالة",
+        "package": "طرود",
+        "pharmacy": "صيدلية"
+      },
+      "emptyTitle": "لا توجد عروض في هذا العرض",
+      "emptyDescription": "لقد أجبت على جميع العروض المطابقة أو قمت بتصفيتها. أعد تعيين قائمة المعاينة لعرض العروض مجدداً.",
+      "resetDemo": "إعادة تعيين عروض المعاينة",
+      "items": {
+        "offer-1": {
+          "title": "تسوّق البقالة الأسبوعي",
+          "category": "أفضل تطابق",
+          "schedule": "اليوم، 2:30 م",
+          "duration": "حوالي 60 دقيقة",
+          "distance": "على بُعد 2.4 ميل",
+          "flexibility": "مدة مرنة",
+          "customerName": "نادية ك.",
+          "pickupLocation": "سوق فريش ماركت العضوي، 412 شارع الأرز",
+          "dropoffLocation": "شقق أوكريدج، الشقة 5B",
+          "itemsSummary": "14 صنف بقالة (خضار وفواكه، ألبان، أساسيات المنزل)",
+          "notes": "يرجى التحقق من تواريخ الصلاحية للألبان، وترك الأكياس لدى الاستقبال عند عدم الرد."
+        },
+        "offer-2": {
+          "title": "استلام وتسليم طرد",
+          "category": "استلام وتسليم",
+          "schedule": "غداً، 10:00 ص",
+          "duration": "حوالي 35 دقيقة",
+          "distance": "على بُعد 1.8 ميل",
+          "flexibility": "نافذة ثابتة",
+          "customerName": "طارق ح.",
+          "pickupLocation": "مركز بريد المدينة، 88 شارع السوق",
+          "dropoffLocation": "شقق هاربورفيو، 19 جادة المارينا",
+          "itemsSummary": "طردان متوسطان في صناديق (أقل من 15 رطلاً إجمالاً)",
+          "notes": "سيُشارك رمز الاستلام في محادثة المهمة فور القبول."
+        },
+        "offer-3": {
+          "title": "مشوار وصفة طبية من الصيدلية",
+          "category": "مشوار سريع",
+          "schedule": "غداً، 1:15 م",
+          "duration": "حوالي 25 دقيقة",
+          "distance": "على بُعد 1.1 ميل",
+          "flexibility": "نافذة ذات أولوية",
+          "customerName": "ليلى س.",
+          "pickupLocation": "صيدلية غرين ليف، 205 شارع الصنوبر",
+          "dropoffLocation": "مساكن إلموود، 74 شارع إلم",
+          "itemsSummary": "حقيبة وصفة طبية مختومة واحدة (مدفوعة مسبقاً)",
+          "notes": "التسليم مباشرة عند الباب؛ سيفتح لك العميل الباب."
+        }
+      }
+    },
+    "offerDetail": {
+      "ariaLabel": "تفاصيل العرض",
+      "emptyTitle": "اختر عرضاً لاستعراض تفاصيله",
+      "emptyDescription": "اختر أي مشوار متاح من القائمة لمراجعة تعليمات الاستلام والأرباح التقديرية.",
+      "customer": "العميل",
+      "schedule": "الموعد",
+      "route": "المسار",
+      "pickup": "الاستلام:",
+      "dropoff": "التسليم:",
+      "errandNotes": "ملاحظات المشوار",
+      "guaranteedBasePay": "الأجر الأساسي المضمون",
+      "estimatedTip": "إكرامية تقديرية +{{amount}}",
+      "decline": "رفض",
+      "acceptOffer": "قبول العرض"
+    },
+    "availability": {
+      "heading": "توفّر المساعد",
+      "online": "متصل ويستقبل العروض",
+      "offline": "غير متصل — متوقف مؤقتاً",
+      "acceptingTitle": "استقبال مشاوير جديدة",
+      "acceptingDescription": "أوقف التبديل في أي وقت لإيقاف إشعارات العروض الواردة مؤقتاً.",
+      "toggleAria": "تبديل استقبال المشاوير الجديدة",
+      "ratingBadge": "التقييم {{rating}} ★"
+    }
+  },
+  "activeTask": {
+    "nav": {
+      "navAria": "تنقل المساعد",
+      "mobileNavAria": "تنقل المساعد عبر الهاتف",
+      "openMenuAria": "فتح قائمة التنقل",
+      "closeMenuAria": "إغلاق قائمة التنقل",
+      "notificationsAriaUnread": "الإشعارات، {{count}} غير مقروء",
+      "notificationsAriaEmpty": "الإشعارات، لا توجد رسائل غير مقروءة",
+      "recentNotificationsAria": "أحدث الإشعارات",
+      "notificationsTitle": "الإشعارات",
+      "markAllRead": "تحديد الكل كمقروء",
+      "profileMenuAria": "قائمة ملف المساعد لـ {{name}}",
+      "assistantProfile": "ملف المساعد",
+      "items": {
+        "dashboard": "لوحة التحكم",
+        "active-tasks": "المهام النشطة",
+        "completion-expenses": "الإنجاز والمصاريف",
+        "earnings": "الأرباح"
+      },
+      "profile": {
+        "name": "سارة م.",
+        "role": "مساعد موثّق"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "أكد العميل نافذة التسليم",
+          "description": "أشارت لينا ك. إلى أن مكتب الاستقبال مفتوح حتى الساعة 12:00 ظهراً.",
+          "timeAgo": "منذ 6 دقائق"
+        },
+        "notif-2": {
+          "title": "بدأت المهمة #TSK-1008",
+          "description": "مؤقت الوقت المنقضي نشط. تذكّر إرسال الإثبات فور التسليم.",
+          "timeAgo": "منذ 42 دقيقة"
+        },
+        "notif-3": {
+          "title": "تذكير بسياسة المصاريف",
+          "description": "احتفظ بالإيصالات الورقية أو الرقمية لأي مصاريف مشوار قابلة للاسترداد.",
+          "timeAgo": "منذ ساعة"
+        }
+      }
+    },
+    "states": {
+      "dismissAria": "إغلاق الإشعار",
+      "loadingAria": "جارٍ تحميل المهمة النشطة",
+      "errorTitle": "تعذّر تحميل المهمة النشطة",
+      "errorFallback": "حدث خطأ ما أثناء استرداد هذه المهمة.",
+      "tryAgain": "حاول مجدداً",
+      "emptyTitle": "لا توجد مهمة نشطة حالياً",
+      "emptyDescription": "اقبل مشواراً متاحاً من لوحة تحكم المساعد لبدء تتبّع الخطوات والتقدّم هنا.",
+      "standaloneNavToast": "معاينة مستقلة: سيتصل التنقل إلى بقية أقسام المساعد عند تكامل التخطيط والتوجيه.",
+      "statusUpdatedToast": "تم تحديث الحالة إلى «{{status}}» (معاينة محلية).",
+      "completionSavedToast": "تم تسجيل إثبات الإنجاز وتفاصيل المصاريف محلياً. لم يُرسل أي طلب للخادم."
+    },
+    "header": {
+      "ariaLabel": "نظرة عامة على المهمة النشطة",
+      "activeTask": "مهمة نشطة",
+      "completedTask": "مهمة مكتملة",
+      "timerPaused": "المؤقت متوقف مؤقتاً",
+      "clientLabel": "العميل:",
+      "elapsedTime": "الوقت المنقضي",
+      "pause": "إيقاف مؤقت",
+      "resume": "استئناف",
+      "pauseAria": "إيقاف مؤقت الوقت المنقضي",
+      "resumeAria": "استئناف مؤقت الوقت المنقضي"
+    },
+    "execution": {
+      "taskIdLabel": "معرّف المهمة",
+      "scheduled": "الموعد",
+      "estimatedTime": "الوقت التقديري",
+      "taskPayment": "أجر المهمة",
+      "taskSteps": "خطوات المهمة",
+      "taskStepsDescription": "اتبع التسلسل وحدّد كل خطوة كمكتملة أثناء تقدّمك.",
+      "stepsCompleted": "اكتمل {{completed}} من {{total}}",
+      "markCompleteAria": "تحديد كمكتمل: الخطوة {{number}}، {{title}}",
+      "markIncompleteAria": "إلغاء الإكمال: الخطوة {{number}}، {{title}}",
+      "currentStep": "الخطوة الحالية",
+      "done": "تم",
+      "markComplete": "تحديد كمكتمل",
+      "executionProgress": "تقدّم التنفيذ",
+      "progressAria": "تقدّم تنفيذ المهمة",
+      "viewCompletionExpenses": "عرض الإنجاز والمصاريف",
+      "completionExpenses": "الإنجاز والمصاريف",
+      "updateTaskStatus": "تحديث حالة المهمة"
+    },
+    "instructions": {
+      "heading": "تعليمات المهمة",
+      "subtitle": "راجع هذه التفاصيل قبل المتابعة.",
+      "pickupLocation": "موقع الاستلام",
+      "dropoffLocation": "موقع التسليم",
+      "copy": "نسخ",
+      "copied": "تم النسخ",
+      "copyPickupAria": "نسخ عنوان الاستلام",
+      "copyDropoffAria": "نسخ عنوان التسليم",
+      "specialInstructions": "تعليمات خاصة",
+      "privacyTitle": "احترام خصوصية العميل",
+      "privacyDescription": "استخدم تفاصيل المهمة لإنجاز هذا الطلب فقط. لا تشارك المعلومات الشخصية أو محتوى المستندات خارج نطاق المهمة.",
+      "recentUpdates": "أحدث التحديثات"
+    },
+    "statuses": {
+      "accepted": {
+        "label": "مقبولة",
+        "description": "تم قبول المهمة وجارٍ الاستعداد للبدء."
+      },
+      "en_route_pickup": {
+        "label": "في الطريق للاستلام",
+        "description": "التوجّه إلى موقع الاستلام لاستلام الغرض."
+      },
+      "in_progress": {
+        "label": "قيد التنفيذ",
+        "description": "جارٍ تنفيذ المهمة المسندة فعلياً."
+      },
+      "at_dropoff": {
+        "label": "عند موقع التسليم",
+        "description": "تم الوصول إلى موقع المستلم لتسليم الغرض."
+      },
+      "completed": {
+        "label": "مكتملة",
+        "description": "تم تسليم المهمة وإرسال الإثبات."
+      }
+    },
+    "statusModal": {
+      "title": "تحديث حالة المهمة",
+      "subtitle": "اختر المرحلة الحالية لهذه المهمة. تُحفظ التحديثات محلياً في هذه المعاينة المستقلة.",
+      "closeAria": "إغلاق نافذة تحديث الحالة",
+      "taskStage": "مرحلة المهمة",
+      "progressNoteLabel": "ملاحظة التقدّم (اختياري)",
+      "progressNotePlaceholder": "أضف تحديثاً موجزاً لسجل النشاط (مثلاً: الوصول إلى الاستقبال)...",
+      "cancel": "إلغاء",
+      "saveStatus": "حفظ الحالة"
+    },
+    "completionModal": {
+      "title": "الإنجاز والمصاريف",
+      "subtitle": "سجّل إثبات التسليم وأي مصاريف مشوار مؤهلة للمهمة {{code}}.",
+      "closeAria": "إغلاق نافذة الإنجاز والمصاريف",
+      "proofNoteLabel": "ملاحظة تأكيد التسليم",
+      "proofNotePlaceholder": "أكّد اسم المستلم ووقت التسليم (مثلاً: تم التسليم للأستاذ طارق ح. الساعة 11:05 ص)...",
+      "proofFileLabel": "صورة الإثبات أو الإيصال (اختياري)",
+      "attachFile": "إرفاق ملف",
+      "changeFile": "تغيير الملف",
+      "noFileSelected": "لم يُختر أي ملف (معاينة محلية فقط)",
+      "eligibleExpenses": "المصاريف المؤهلة",
+      "addExpense": "إضافة مصروف",
+      "noExpensesHint": "لم تُضف مصاريف قابلة للاسترداد. استخدم «إضافة مصروف» إذا دفعت رسوم موقف أو طوابع أو توصيل.",
+      "expenseDescPlaceholder": "بند المصروف (مثلاً: رسوم موقف)",
+      "expenseDescAria": "وصف المصروف {{index}}",
+      "expenseAmountAria": "مبلغ المصروف {{index}}",
+      "removeExpenseAria": "إزالة المصروف {{index}}",
+      "baseTaskPayment": "أجر المهمة الأساسي",
+      "reimbursableExpenses": "المصاريف القابلة للاسترداد",
+      "estimatedPayout": "تحويل الأرباح التقديري (معاينة)",
+      "cancel": "إلغاء",
+      "saveCompletion": "حفظ تفاصيل الإنجاز",
+      "errorProofRequired": "يرجى إدخال ملاحظة موجزة لتأكيد التسليم أو الإنجاز.",
+      "errorInvalidExpense": "يجب أن يتضمن كل مصروف مضاف وصفاً ومبلغاً صحيحاً أكبر من 0."
+    },
+    "log": {
+      "completedStep": "مكتملة: {{title}}",
+      "reopenedStep": "أُعيد فتحها: {{title}}",
+      "statusSet": "تم تعيين الحالة إلى {{status}}",
+      "completionSaved": "تم حفظ إثبات الإنجاز والمصاريف",
+      "completionNoteWithExpenses": "{{note}} (المصاريف: {{amount}})"
+    },
+    "mock": {
+      "title": "تسليم مستند ذو أولوية",
+      "category": "تسليم مستند",
+      "clientName": "لينا ك.",
+      "slotLabel": "فترة 45 دقيقة",
+      "scheduledTime": "اليوم، 10:30 ص",
+      "estimatedTime": "25 دقيقة",
+      "pickupLabel": "نقطة الاستلام",
+      "pickupAddress": "مركز الروضة للأعمال، الجناح 4B",
+      "pickupNote": "اطلب الظرف المختوم من مكتب الاستقبال في الطابق الأرضي.",
+      "dropoffLabel": "موقع المستلم",
+      "dropoffAddress": "مكتب المالكي للمحاماة والتوثيق، الطابق الثاني",
+      "dropoffNote": "سلّمه مباشرة للأستاذ طارق ح. واحصل على توقيع أو تأكيد مصوّر.",
+      "specialInstructions": "حافظ على الظرف مختوماً وبعيداً عن الرطوبة. أكّد التسليم مباشرة مع المستلم المسمّى قبل إغلاق المهمة.",
+      "steps": {
+        "review-details": {
+          "title": "مراجعة تفاصيل المهمة",
+          "description": "تأكيد التعليمات والعناوين وجدول التسليم."
+        },
+        "start-mission": {
+          "title": "بدء المهمة واستلام المستند",
+          "description": "استلم الظرف المختوم من نقطة الاستلام."
+        },
+        "complete-dropoff": {
+          "title": "إتمام التسليم",
+          "description": "سلّم الغرض بأمان للمستلم وفق التعليمات المقدّمة."
+        },
+        "submit-proof": {
+          "title": "إرسال الإثبات والمصاريف",
+          "description": "أرفق إثبات الإنجاز وأي تفاصيل مصاريف مؤهلة."
+        }
+      },
+      "activityLog": {
+        "log-1": {
+          "label": "تم تعيين الحالة إلى قيد التنفيذ",
+          "note": "تم استلام الظرف المختوم من الاستقبال والتوجّه إلى المستلم.",
+          "timestamp": "10:42 ص"
+        },
+        "log-2": {
+          "label": "تمت مراجعة تفاصيل المهمة",
+          "note": "تم تأكيد تعليمات الاستلام والتسليم.",
+          "timestamp": "10:31 ص"
+        }
+      }
+    }
+  },
+  "taskCompletion": {
+    "header": {
+      "navAria": "تنقل مساحة عمل المساعد",
+      "mobileNavAria": "تنقل المساعد عبر الهاتف",
+      "openMenuAria": "فتح قائمة مساحة العمل",
+      "closeMenuAria": "إغلاق قائمة مساحة العمل",
+      "notificationsAria": "الإشعارات",
+      "notificationsAriaUnread": "الإشعارات، {{count}} غير مقروء",
+      "recentNotificationsAria": "أحدث الإشعارات",
+      "notificationsTitle": "الإشعارات",
+      "markAllRead": "تحديد الكل كمقروء",
+      "profileMenuAria": "قائمة ملف المساعد لـ {{name}}",
+      "profileSummaryAria": "ملخص ملف المساعد",
+      "profilePending": "ملف المساعد (قيد الربط)",
+      "nav": {
+        "dashboard": "لوحة التحكم",
+        "active-tasks": "المهام النشطة",
+        "completion-expenses": "الإنجاز والمصاريف",
+        "earnings": "الأرباح"
+      },
+      "profile": {
+        "shortName": "سارة م.",
+        "fullName": "سارة منصور",
+        "role": "مساعد موثّق"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "ملاحظة عميل حول #MSW-204",
+          "message": "يرجى ترك كيس البقالة لدى بواب المبنى في حال عدم الرد.",
+          "time": "منذ 12 دقيقة"
+        },
+        "notif-2": {
+          "title": "تذكير بالإيصال",
+          "message": "أرفق صوراً واضحة لجميع إيصالات الصيدلية والبقالة قبل الإرسال.",
+          "time": "منذ 34 دقيقة"
+        },
+        "notif-3": {
+          "title": "تم تحديث جدول تحويل الأرباح",
+          "message": "تُدرج المصاريف المعتمدة ضمن تسوية يوم الجمعة القادمة.",
+          "time": "منذ ساعتين"
+        }
+      }
+    },
+    "page": {
+      "title": "الإنجاز والمصاريف",
+      "subtitle": "أكّد الخطوات، وأرفق الإثبات، وسجّل المصاريف مع الإيصالات، ثم أرسل للمراجعة."
+    },
+    "banner": {
+      "ariaLabel": "نظرة عامة على حالة المهمة",
+      "taskPrefix": "المهمة",
+      "statusInProgress": "قيد التنفيذ",
+      "statusPendingReview": "بانتظار مراجعة العميل",
+      "submittedDesc": "تم إرسال المعاينة المحلية. في النسخة الفعلية، سيراجع العميل الإثبات والمصاريف قبل الإنجاز النهائي.",
+      "submittedDescWithTime": "تم إرسال المعاينة المحلية الساعة {{time}}. في النسخة الفعلية، سيراجع العميل الإثبات والمصاريف قبل الإنجاز النهائي.",
+      "inProgressDesc": "يؤدي إرسال الإثبات إلى تغيير الحالة إلى «بانتظار مراجعة العميل» ولا تُعد مكتملة نهائياً إلا بعد المراجعة.",
+      "editDemo": "تعديل (معاينة)"
+    },
+    "checklist": {
+      "heading": "1. تأكيد الخطوات المكتملة",
+      "progressAria": "تقدّم إكمال خطوات المهمة",
+      "steps": {
+        "step-1": "تم استلام أصناف البقالة من فريش ماركت",
+        "step-2": "تم استلام الوصفة الطبية من صيدلية كير",
+        "step-3": "تم تسليم الأصناف في نقطة تسليم العميل"
+      }
+    },
+    "proof": {
+      "heading": "2. صورة إثبات الإنجاز",
+      "useSample": "استخدام صورة تجريبية",
+      "chooseAria": "اختر صورة إثبات الإنجاز",
+      "previewAlt": "معاينة إثبات الإنجاز: {{name}}",
+      "demoSample": "عينة تجريبية",
+      "readyForReview": "جاهزة للمراجعة",
+      "replace": "استبدال",
+      "remove": "إزالة",
+      "removeAria": "إزالة صورة إثبات الإنجاز",
+      "dropPrompt": "أفلت الصورة للإرفاق",
+      "choosePrompt": "اختر صورة إثبات الإنجاز",
+      "supportedFormats": "يدعم معاينة PNG وJPG · اسحب وأفلت أو انقر (حتى 10 م.ب)",
+      "errorType": "يرجى اختيار صورة بصيغة PNG أو JPG أو WebP.",
+      "errorSize": "يجب أن يكون حجم الصورة 10 م.ب أو أقل."
+    },
+    "notes": {
+      "heading": "3. ملاحظات الإنجاز",
+      "placeholder": "أضف تفاصيل التسليم أو ملاحظات رمز البوابة أو تأكيد الاستلام...",
+      "quickNotesAria": "اقتراحات سريعة للملاحظات",
+      "quickNotes": {
+        "handedDirect": "تم التسليم مباشرة للعميل عند نقطة التسليم",
+        "leftConcierge": "تم الترك بأمان لدى بواب المبنى",
+        "insulatedBag": "تم حفظ جميع الأصناف المبرّدة في حقيبة عازلة"
+      }
+    },
+    "expenses": {
+      "heading": "4. المصاريف والإيصالات",
+      "totalAria": "إجمالي المصاريف القابلة للاسترداد {{amount}}",
+      "detailsLabel": "تفاصيل المصروف",
+      "detailsPlaceholder": "مثلاً: رسوم موقف أو صنف إضافي",
+      "amountLabel": "المبلغ ($)",
+      "attachReceipt": "إرفاق إيصال",
+      "changeReceipt": "تغيير الإيصال",
+      "attachReceiptAria": "إرفاق ملف الإيصال",
+      "removeReceiptAria": "إزالة الإيصال المرفق {{name}}",
+      "addExpense": "إضافة مصروف",
+      "emptyTitle": "لم تُسجّل مصاريف بعد",
+      "emptyDescription": "أضف أي مشتريات مدفوعة من حسابك أعلاه مع إيصالاتها.",
+      "listAria": "مصاريف المهمة المسجّلة",
+      "receiptPrefix": "الإيصال: {{name}}",
+      "noReceipt": "لم يُرفق إيصال",
+      "removeExpenseAria": "إزالة المصروف {{description}}",
+      "readinessAria": "قائمة جاهزية الإرسال",
+      "stepsReadiness": "الخطوات: {{completed}}/{{total}}",
+      "proofReadiness": "صورة الإثبات: {{status}}",
+      "attached": "مرفقة",
+      "required": "مطلوبة",
+      "expenseCount_one": "مصروف واحد ({{count}})",
+      "expenseCount_other": "{{count}} مصاريف",
+      "submitSubmitted": "تم الإرسال — بانتظار مراجعة العميل",
+      "submitCta": "إرسال لمراجعة العميل",
+      "errors": {
+        "receiptType": "يجب أن يكون الإيصال صورة PNG أو JPG أو WebP أو ملف PDF.",
+        "receiptSize": "يجب أن يكون حجم ملف الإيصال 10 م.ب أو أقل.",
+        "descriptionRequired": "أدخل وصفاً مختصراً لهذا المصروف.",
+        "amountInvalid": "أدخل مبلغاً صحيحاً أكبر من {{min}}.",
+        "amountMax": "لا يمكن أن يتجاوز المصروف الواحد {{max}}.",
+        "missingStepsOnly_one": "قبل الإرسال، يرجى تأكيد الخطوة المتبقية ({{count}}) في القائمة.",
+        "missingStepsOnly_other": "قبل الإرسال، يرجى تأكيد الخطوات المتبقية ({{count}}) في القائمة.",
+        "missingProofOnly": "قبل الإرسال، يرجى إرفاق صورة إثبات الإنجاز.",
+        "missingStepsAndProof_one": "قبل الإرسال، يرجى تأكيد الخطوة المتبقية ({{count}}) وإرفاق صورة إثبات الإنجاز.",
+        "missingStepsAndProof_other": "قبل الإرسال، يرجى تأكيد الخطوات المتبقية ({{count}}) وإرفاق صورة إثبات الإنجاز."
+      },
+      "mock": {
+        "exp-1": "مشتريات فريش ماركت",
+        "exp-2": "أصناف صيدلية كير"
+      }
+    },
+    "reviewModal": {
+      "title": "مراجعة الإرسال للمهمة {{code}}",
+      "subtitle": "أكّد تفاصيل الإنجاز قبل إرسالها إلى العميل للمراجعة.",
+      "closeAria": "إغلاق نافذة مراجعة الإرسال",
+      "completedSteps": "الخطوات المكتملة",
+      "confirmedCount": "تم تأكيد {{completed}} / {{total}}",
+      "proofPhoto": "صورة الإثبات",
+      "attachedFallback": "مرفقة",
+      "reimbursableExpenses": "المصاريف القابلة للاسترداد ({{count}})",
+      "completionNotes": "ملاحظات الإنجاز",
+      "previewNoticePrefix": "وضع المعاينة المحلية: يؤدي التأكيد إلى تحديث الحالة محلياً إلى",
+      "previewNoticeStatus": "بانتظار مراجعة العميل",
+      "previewNoticeSuffix": "دون استدعاء واجهة خلفية.",
+      "backToEdit": "العودة للتعديل",
+      "confirmSubmit": "تأكيد وإرسال"
+    }
+  },
+  "earningsSettlements": {
+    "header": {
+      "title": "الأرباح والتسويات",
+      "subtitle": "عرض منفصل للأرباح المسجّلة والمبالغ المستحقة للتسوية والأموال المحوّلة فعلياً.",
+      "exportStatement": "تصدير كشف الحساب",
+      "exportNotice_one": "تم تنزيل كشف حساب CSV تجريبي يتضمن تسوية واحدة ({{count}}) (أُنشئ محلياً من بيانات توضيحية).",
+      "exportNotice_other": "تم تنزيل كشف حساب CSV تجريبي يتضمن {{count}} تسويات (أُنشئ محلياً من بيانات توضيحية).",
+      "dismissExportAria": "إغلاق تأكيد التصدير"
+    },
+    "summary": {
+      "ariaLabel": "ملخص الأرباح",
+      "recordedEarnings": "الأرباح المسجّلة",
+      "recordedDescription": "أجور المهام المسجّلة + المصاريف المعتمدة",
+      "duePending": "مستحق / تسوية قيد الانتظار",
+      "awaitingNextBatch": "بانتظار دفعة تحويل الأرباح القادمة",
+      "paidOut": "تم تحويل الأرباح فعلياً",
+      "settledToBank": "تمت التسوية إلى الحساب البنكي {{account}}"
+    },
+    "history": {
+      "heading": "سجل التسويات",
+      "subtitle": "راجع حالة تحويل الأرباح ومراجع المهام.",
+      "filterAria": "تصفية التسويات حسب الحالة",
+      "filters": {
+        "all": "الكل",
+        "pending": "مستحق",
+        "paid": "مدفوع"
+      },
+      "searchLabel": "البحث في التسويات حسب المعرّف أو التاريخ أو مرجع المهمة",
+      "searchPlaceholder": "ابحث بمعرّف التسوية أو التاريخ أو المهمة...",
+      "clearSearchAria": "مسح نص البحث",
+      "sortNewest": "الترتيب: الأحدث",
+      "sortAmount": "الترتيب: الأعلى مبلغاً",
+      "emptyTitle": "لا توجد تسويات مطابقة",
+      "emptyDescription": "لا تطابق أي تسوية معايير التصفية أو البحث الحالية. جرّب تعديل المعايير لعرض جميع السجلات.",
+      "clearFilters": "مسح التصفية",
+      "columns": {
+        "settlement": "التسوية",
+        "date": "التاريخ",
+        "amount": "المبلغ",
+        "status": "الحالة",
+        "inspect": "استعراض"
+      },
+      "completedTasks_one": "مهمة مكتملة واحدة ({{count}})",
+      "completedTasks_other": "{{count}} مهام مكتملة",
+      "selected": "محددة",
+      "viewBreakdown": "عرض التفصيل"
+    },
+    "breakdown": {
+      "heading": "كيف تُحتسب أرباحك",
+      "subtitleSingle": "تفصيل التسوية {{id}} ({{date}}).",
+      "subtitleAll": "تفصيل شفاف لكل تسوية.",
+      "allSettlements": "جميع التسويات",
+      "taskPayments": "أجور المهام",
+      "approvedExpenses": "المصاريف المعتمدة",
+      "adjustments": "التعديلات",
+      "settlementTotal": "إجمالي التسوية",
+      "totalEarnings": "إجمالي الأرباح",
+      "includedTasks": "المهام المشمولة ({{count}})",
+      "illustrativeTitle": "أرقام توضيحية",
+      "illustrativeDescription": "المبالغ والتواريخ هي بيانات تجريبية. يعتمد توقيت تحويل الأرباح الفعلي على قواعد التسوية في المنصة.",
+      "viewSettings": "عرض إعدادات الملف الشخصي والدفع"
+    },
+    "status": {
+      "paid": "مدفوع",
+      "pending": "قيد الانتظار"
+    },
+    "payoutModal": {
+      "eyebrow": "حساب تحويل أرباح المساعد",
+      "title": "إعدادات الملف الشخصي والدفع",
+      "closeAria": "إغلاق نافذة إعدادات تحويل الأرباح",
+      "primary": "رئيسي",
+      "accountHolder": "صاحب الحساب:",
+      "endingIn": "ينتهي بـ {{account}} · العملة: {{currency}}",
+      "settlementSchedule": "جدول التسويات",
+      "nextScheduledBatch": "الدفعة المجدولة القادمة: {{date}}",
+      "previewNotice": "معاينة للقراءة فقط باستخدام بيانات حساب تجريبية. سترتبط تحديثات الحساب البنكي والتحقق من تحويل الأرباح بصفحة الملف الشخصي والإعدادات عند التكامل مع تطبيق مشواري.",
+      "profileSettings": "الملف الشخصي والإعدادات",
+      "done": "تم"
+    },
+    "csv": {
+      "headers": {
+        "settlementId": "معرّف التسوية",
+        "date": "التاريخ",
+        "completedTasks": "المهام المكتملة",
+        "taskPayments": "أجور المهام (USD)",
+        "approvedExpenses": "المصاريف المعتمدة (USD)",
+        "adjustments": "التعديلات (USD)",
+        "netAmount": "صافي المبلغ (USD)",
+        "status": "الحالة",
+        "payoutReference": "مرجع تحويل الأرباح"
+      }
+    },
+    "mock": {
+      "payoutAccount": {
+        "accountHolder": "سارة م.",
+        "bankName": "تحويل بنكي محلي",
+        "payoutCadence": "دفعات تسوية نصف شهرية (يوم 1 و15 من كل شهر)"
+      },
+      "payoutReferences": {
+        "pendingNextBatch": "بانتظار الدفعة القادمة",
+        "bankAccount": "بنك {{account}}"
+      },
+      "adjustmentNotes": {
+        "SET-1051": "تسوية رسوم المنصة ({{amount}})",
+        "SET-1048": "تصحيح تقريب الإيصال ({{amount}})"
+      },
+      "tasks": {
+        "TSK-4821": "تسليم مستندات — مكتب البلدية",
+        "TSK-4816": "استلام من الصيدلية وتوصيل للمنزل",
+        "TSK-4790": "مشوار بقالة وأساسيات منزلية",
+        "TSK-4784": "استلام طرد سريع",
+        "TSK-4779": "حجز دور العيادة والمساعدة في الأوراق",
+        "TSK-4771": "استلام وتسليم التنظيف الجاف",
+        "TSK-4745": "استلام وتسليم أمتعة المطار",
+        "TSK-4738": "مشوار مستلزمات مكتبية وطباعة",
+        "TSK-4731": "استلام من متجر الأدوات",
+        "TSK-4725": "استلام كشف درجات جامعي",
+        "TSK-4719": "توصيل مخبوزات وهدايا",
+        "TSK-4698": "تسوّق أسبوعي من سوق الخضار",
+        "TSK-4690": "مشوار إيداع شيك في فرع البنك",
+        "TSK-4684": "تسليم جهاز لصيانة الإلكترونيات",
+        "TSK-4677": "تجديد وتوصيل وصفة طبية"
+      }
+    }
+  },
+  "bookingPayment": {
+    "page": {
+      "title": "إتمام الدفع",
+      "subtitle": "اكتملت مهمتك بنجاح. حوّل المبلغ عبر شام كاش وارفع إيصال التحويل أدناه."
+    },
+    "amountDue": {
+      "title": "المبلغ المستحق",
+      "forTask": "للمهمة المكتملة",
+      "finalAmount": "المبلغ النهائي لهذه المهمة",
+      "demoValue": "قيمة تجريبية",
+      "totalToPay": "الإجمالي للدفع",
+      "lineItemNotice": "مشتريات المهمة ورسوم خدمة المساعد بندان منفصلان. المبلغ الظاهر مثال توضيحي ويجب أن يطابق المبلغ النهائي للحجز.",
+      "lineItems": {
+        "serviceFee": {
+          "label": "رسوم خدمة المساعد",
+          "description": "الرسوم المتفق عليها للمهمة"
+        },
+        "purchases": {
+          "label": "المشتريات",
+          "description": "بناءً على إيصال المتجر المرفق"
+        },
+        "expenses": {
+          "label": "مصاريف معتمدة",
+          "description": "تمت مراجعتها واعتمادها"
+        }
+      }
+    },
+    "bookingDetails": {
+      "title": "تفاصيل الحجز",
+      "subtitle": "أنت تدفع مقابل هذه المهمة المكتملة.",
+      "bookingReference": "مرجع الحجز",
+      "completedOn": "تاريخ الإنجاز",
+      "completedOnDemo": "اليوم · 2:45 م",
+      "viewTaskDetails": "عرض تفاصيل المهمة",
+      "assistant": {
+        "serviceCategory": "مساعدة التسوّق",
+        "verifiedLabel": "مساعد موثّق"
+      }
+    },
+    "methods": {
+      "title": "كيف تودّ الدفع؟",
+      "subtitle": "اختر إحدى طريقتي الدفع المتاحتين.",
+      "countBadge": "{{count}} طرق",
+      "radioGroupLabel": "طرق الدفع",
+      "selected": "محددة",
+      "payLater": "الدفع لاحقاً · العودة إلى الحجوزات",
+      "shamCash": {
+        "title": "شام كاش (Sham Cash)",
+        "badge": "تحويل محفظة",
+        "description": "حوّل المبلغ الدقيق من محفظة شام كاش الخاصة بك وارفع إيصال التحويل للتحقق.",
+        "submitCta": "إرسال إثبات الدفع",
+        "stepTitle": "التحويل إلى محفظة شام كاش الخاصة بمشواري",
+        "stepSubtitle": "استخدم بيانات الحساب المعتمدة من مشواري.",
+        "accountHolderLabel": "صاحب الحساب",
+        "accountHolderValue": "مدفوعات مشواري",
+        "demoBadge": "تجريبي",
+        "accountNumberLabel": "رقم حساب شام كاش",
+        "copyAccountAria": "نسخ رقم حساب شام كاش",
+        "copy": "نسخ",
+        "copied": "تم النسخ",
+        "copyRef": "نسخ المرجع",
+        "copiedRef": "تم نسخ المرجع",
+        "accountCopiedSr": "تم نسخ رقم حساب شام كاش إلى الحافظة.",
+        "referenceCopiedSr": "تم نسخ مرجع الحجز إلى الحافظة.",
+        "qrTitle": "معاينة QR",
+        "qrDemoOnly": "للعرض فقط",
+        "qrAria": "معاينة رمز QR التجريبي لشام كاش",
+        "steps": {
+          "step1Prefix": "افتح تطبيق شام كاش الرسمي وحوّل مبلغ",
+          "step1Suffix": "إلى المحفظة المحددة.",
+          "step2Prefix": "إذا كان متاحاً، أضف المرجع",
+          "step2Suffix": "في ملاحظة التحويل لتسهيل مطابقة دفعتك.",
+          "step3": "عد إلى هنا وارفع إيصال التحويل. تبقى دفعتك قيد الانتظار حتى يتم التحقق من المبلغ المستلم."
+        },
+        "upload": {
+          "label": "إيصال التحويل",
+          "required": "(مطلوب)",
+          "formatsHint": "PNG، JPG، حتى 5 ميجابايت",
+          "dropPrompt": "اسحب وأفلت إيصال شام كاش هنا",
+          "dropSubprompt": "أو اختر لقطة شاشة من جهازك",
+          "chooseFile": "اختر ملفاً",
+          "readyToSubmit": "جاهز للإرسال",
+          "replace": "استبدال",
+          "removeAria": "إزالة الإيصال المرفوع",
+          "errorType": "يرجى رفع ملف إيصال بصيغة PNG أو JPG أو WebP أو PDF.",
+          "errorSize": "يجب أن يكون حجم ملف الإيصال 5 ميجابايت أو أقل.",
+          "errorMissing": "يرجى رفع إيصال تحويل شام كاش قبل الإرسال.",
+          "browse": "تصفح",
+          "chooseFileBtn": "اختر ملفاً",
+          "noFileChosen": "لم يتم اختيار ملف"
+        },
+        "referenceInput": {
+          "label": "مرجع التحويل",
+          "optional": "(اختياري)",
+          "placeholder": "أدخل رقم العملية إذا ظهر في تطبيق شام كاش"
+        },
+        "safetyTipLabel": "نصيحة أمان:",
+        "safetyTip": "لن تطلب منك مشواري أبداً كلمة مرور شام كاش أو رمز التحقق لمرة واحدة. استخدم فقط التطبيق الرسمي وبيانات المحفظة الظاهرة في حسابك الفعلي."
+      },
+      "cash": {
+        "title": "نقداً للمساعد",
+        "badge": "تسليم نقدي",
+        "description": "ادفع الإجمالي الدقيق نقداً مباشرة لمساعدك وأكّد التسليم لتوثيقه في سجل الحجز.",
+        "submitCta": "تأكيد الدفع النقدي",
+        "stepTitle": "الدفع نقداً مباشرة إلى {{name}}",
+        "stepSubtitle": "سلّم المبلغ الإجمالي الدقيق شخصياً وسجّل التسليم أدناه.",
+        "steps": {
+          "step1Prefix": "راجع الإجمالي المفصّل البالغ",
+          "step1Middle": "مع",
+          "step2": "ادفع المبلغ الكامل نقداً مباشرة عند التسليم أو إتمام المهمة.",
+          "step3Prefix": "أكّد أدناه ليحصل كل منك ومن مساعدك على سجل دفع متطابق للحجز"
+        },
+        "noteLabel": "ملاحظة التسليم",
+        "optional": "(اختياري)",
+        "notePlaceholder": "مثال: تم الدفع بالكامل عند مدخل المبنى",
+        "confirmPrefix": "أؤكد أنني دفعت أو رتبت لدفع مبلغ",
+        "confirmMiddle": "نقداً إلى",
+        "errorConfirm": "يرجى تحديد مربع تأكيد التسليم النقدي قبل المتابعة.",
+        "safetyTipLabel": "نصيحة أمان:",
+        "safetyTip": "احرص دائماً على تأكيد التسليم النقدي داخل مشواري فور الدفع لمساعدك لضمان دقة سجل الحجز والإيصال."
+      }
+    },
+    "submission": {
+      "shamCashTitle": "تم إرسال إثبات الدفع",
+      "cashTitle": "تم تسجيل التسليم النقدي",
+      "bookingSubmittedAt": "الحجز {{ref}} · أُرسل في {{time}}",
+      "pendingDemoBadge": "قيد التحقق · تجريبي",
+      "methodLabel": "طريقة الدفع",
+      "shamCashMethodValue": "شام كاش (تحويل محفظة)",
+      "cashMethodValue": "نقداً للمساعد",
+      "amountLabel": "المبلغ",
+      "uploadedReceiptLabel": "الإيصال المرفوع",
+      "transferReferenceLabel": "مرجع التحويل",
+      "handoffNoteLabel": "ملاحظة التسليم",
+      "demoNoticeTitle": "ملاحظة المعاينة التجريبية:",
+      "demoNoticeBody": "هذا عرض توضيحي للواجهة الأمامية. لم تتم معالجة أي دفع فعلي أو تحقق عبر الخادم بعد.",
+      "editDetails": "تعديل بيانات الدفع",
+      "viewConfirmation": "عرض تأكيد الدفع",
+      "returnBookings": "العودة إلى الحجوزات"
+    },
+    "taskModal": {
+      "statusPrefix": "{{status}} · {{ref}}",
+      "title": "تسوّق البقالة الأسبوعي واستلام الصيدلية",
+      "pickupLabel": "نقطة الاستلام",
+      "pickupLocation": "سوق الشهباء الطازج وصيدلية الرازي",
+      "dropoffLabel": "نقطة التسليم",
+      "dropoffLocation": "حي الفرقان، المبنى 14",
+      "timing": "اليوم · 1:20 م ← اليوم · 2:45 م (ساعة و25 دقيقة)",
+      "purchasesHeading": "مشتريات المتجر المرفقة (تجريبي)",
+      "items": {
+        "item1": "سلة منتجات طازجة وألبان",
+        "item2": "مستلزمات صحية من الصيدلية"
+      },
+      "notes": "تم استلام جميع العناصر السبعة المطلوبة مع التحقق من إيصال المتجر المطبوع.",
+      "backToPayment": "العودة إلى الدفع"
+    }
+  },
+  "paymentComplete": {
+    "page": {
+      "title": "اكتمل الدفع"
+    },
+    "banner": {
+      "ariaLabel": "حالة تأكيد الدفع",
+      "title": "تم الدفع بنجاح",
+      "receiptMeta": "إيصال {{receiptNumber}} · {{paymentDate}}"
+    },
+    "review": {
+      "heading": "كيف كانت تجربتك مع {{name}}؟",
+      "subtitle": "يساعد تقييمك العملاء الآخرين على الاختيار بثقة.",
+      "optionalBadge": "اختياري",
+      "taskCompleted": "اكتملت المهمة",
+      "serviceBookingMeta": "{{service}} · الحجز {{ref}}",
+      "overallLabel": "التجربة العامة",
+      "ratingGroupLabel": "تقييم التجربة العامة",
+      "starAria_one": "نجمة واحدة — {{label}}",
+      "starAria_other": "{{count}} نجوم — {{label}}",
+      "ratingScaleHint": "(1 ضعيف، 5 ممتاز)",
+      "selectRatingPrompt": "اختر تقييماً",
+      "selectRatingHint": "1 ضعيف، 5 ممتاز.",
+      "clearRating": "مسح التقييم",
+      "ratings": {
+        "1": "ضعيف",
+        "2": "مقبول",
+        "3": "جيد",
+        "4": "جيد جداً",
+        "5": "ممتاز"
+      },
+      "commentLabel": "تعليق",
+      "commentPlaceholder": "ما الذي سار بشكل جيد؟ وما الذي يمكن تحسينه؟",
+      "commentHelp": "يمكنك الاكتفاء بإرسال تقييم النجوم فقط.",
+      "privacyNotice": "قد يظهر تقييمك وأي تعليق ترسله في الملف الشخصي لـ {{name}}. يرجى عدم تضمين معلومات خاصة.",
+      "privacyFallbackName": "مساعدك",
+      "submitCta": "إرسال التقييم",
+      "submittingCta": "جارٍ الإرسال...",
+      "skipCta": "تخطّي الآن",
+      "errorNoRating": "يرجى اختيار تقييم من 1 إلى 5 نجوم قبل إرسال تقييمك.",
+      "errorSubmitFailed": "تعذّر حفظ تقييمك الآن. تم الاحتفاظ بتعليقك.",
+      "submitted": {
+        "title": "شكراً لمشاركتنا رأيك",
+        "localPreviewBadge": "معاينة محلية",
+        "body": "تم تسجيل تقييمك لـ {{name}} محلياً في {{time}}.",
+        "noComment": "تم إرسال تقييم النجوم بدون تعليق مكتوب.",
+        "backToBookings": "العودة إلى حجوزاتي",
+        "editReview": "تعديل التقييم"
+      },
+      "skipped": {
+        "title": "تم تخطّي التقييم حالياً",
+        "body": "لا بأس. يمكنك تقييم تجربتك مع {{name}} في أي وقت لاحقاً من سجل حجوزاتك.",
+        "goToBookings": "الانتقال إلى حجوزاتي",
+        "writeInstead": "كتابة تقييم بدلاً من ذلك"
+      }
+    },
+    "receipt": {
+      "title": "ملخص الإيصال",
+      "subtitle": "احتفظ بهذا المرجع لسجلاتك.",
+      "bookingReference": "مرجع الحجز",
+      "copyRefAria": "نسخ مرجع الحجز",
+      "copiedRefAria": "تم نسخ مرجع الحجز",
+      "copyRefTitle": "نسخ المرجع",
+      "copiedTitle": "تم النسخ",
+      "service": "الخدمة",
+      "serviceName": "مساعدة التسوّق",
+      "assistant": "المساعد",
+      "paymentDate": "تاريخ الدفع",
+      "paymentDateValue": "29 نوفمبر 2026",
+      "totalPaid": "إجمالي المدفوع",
+      "previewNote": "هذه المبالغ بيانات توضيحية لمعاينة التصميم.",
+      "downloadCta": "تنزيل الإيصال",
+      "downloadedFeedback": "تم تنزيل الإيصال",
+      "downloadRequestedFeedback": "تم طلب تنزيل الإيصال",
+      "downloadUnavailable": "الإيصال غير متاح للتنزيل.",
+      "downloadError": "تعذّر إنشاء ملف الإيصال.",
+      "txt": {
+        "header": "مشواري — إيصال الدفع",
+        "receiptNumber": "رقم الإيصال",
+        "status": "الحالة",
+        "bookingReference": "مرجع الحجز",
+        "service": "الخدمة",
+        "assistant": "المساعد",
+        "paymentDate": "تاريخ الدفع",
+        "breakdownHeading": "تفصيل التكلفة",
+        "totalPaid": "إجمالي المدفوع",
+        "note": "ملاحظة"
+      }
+    },
+    "states": {
+      "loadingAria": "جارٍ تحميل تأكيد الدفع",
+      "errorTitle": "تعذّر تحميل تفاصيل الدفع",
+      "errorFallback": "تعذّر استرجاع إيصالك الآن. يرجى المحاولة مرة أخرى بعد لحظات.",
+      "emptyTitle": "لا يوجد إيصال دفع",
+      "emptyDescription": "لا يحتوي هذا الحجز على إيصال دفع مكتمل بعد.",
+      "backToBookings": "العودة إلى حجوزاتي"
+    }
+  },
+  "customerNotifications": {
+    "page": {
+      "title": "الإشعارات",
+      "subtitle": "تابع تحديثات طلباتك وحجوزاتك ومدفوعاتك أولاً بأول في مكان واحد.",
+      "unreadPill": "{{count}} غير مقروء",
+      "markAllRead": "تحديد الكل كمقروء",
+      "markAllReadAria": "تحديد جميع الإشعارات كمقروءة"
+    },
+    "toolbar": {
+      "cardTitle": "جميع الإشعارات",
+      "cardSubtitle": "أهم التحديثات حول نشاطك في مشواري.",
+      "totalAria": "إجمالي الإشعارات {{count}}",
+      "searchLabel": "البحث في الإشعارات",
+      "searchPlaceholder": "ابحث في الإشعارات أو أرقام الحجز أو المساعدين...",
+      "clearSearchAria": "مسح نص البحث",
+      "tabsLabel": "حالة قراءة الإشعارات",
+      "tabs": {
+        "all": "الكل",
+        "unread": "غير مقروء"
+      },
+      "categoriesLabel": "تصفية الإشعارات حسب النوع",
+      "categories": {
+        "all": "كل الأنواع",
+        "action": "يتطلب إجراءً",
+        "bookings": "الحجوزات",
+        "payments": "المدفوعات",
+        "support": "الدعم والحساب"
+      }
+    },
+    "groups": {
+      "today": "اليوم",
+      "earlier": "سابقاً",
+      "updateCount_one": "تحديث واحد",
+      "updateCount_other": "{{count}} تحديثات"
+    },
+    "item": {
+      "unreadSr": "إشعار غير مقروء",
+      "confirmedDemo": "مؤكد (تجريبي)",
+      "markRead": "تحديد كمقروء",
+      "markUnread": "غير مقروء",
+      "markReadAria": "تحديد \"{{title}}\" كمقروء",
+      "markUnreadAria": "تحديد \"{{title}}\" كغير مقروء"
+    },
+    "empty": {
+      "caughtUpTitle": "لقد اطّلعت على كل شيء",
+      "caughtUpDescription": "لا توجد لديك إشعارات غير مقروءة حالياً. انتقل إلى تبويب الكل لمراجعة تحديثات الحجوزات والمدفوعات السابقة.",
+      "caughtUpCta": "عرض كل الإشعارات",
+      "filteredTitle": "لا توجد إشعارات مطابقة",
+      "filteredDescription": "جرّب تعديل كلمات البحث أو مسح فلتر التصنيف النشط لعرض المزيد من التحديثات.",
+      "filteredCta": "إعادة تعيين الفلاتر"
+    },
+    "footer": {
+      "showingFiltered": "عرض {{visible}} من أصل {{total}} إشعارات",
+      "showingAll_one": "عرض إشعار واحد",
+      "showingAll_other": "عرض {{count}} إشعارات",
+      "backToTop": "العودة للأعلى"
+    },
+    "drawer": {
+      "closeAria": "إغلاق تفاصيل الإشعار",
+      "serviceLabel": "الخدمة",
+      "assistantLabel": "المساعد",
+      "scheduleLabel": "الموعد",
+      "feeSummaryTitle": "ملخص الرسوم",
+      "timelineTitle": "تقدّم المهمة",
+      "close": "إغلاق",
+      "confirmedInDemo": "تم التأكيد تجريبياً",
+      "alreadyConfirmed": "تم التأكيد مسبقاً"
+    },
+    "toast": {
+      "markedRead": "تم تحديد الإشعار كمقروء.",
+      "markedUnread": "تم تحديد الإشعار كغير مقروء.",
+      "allMarkedRead": "تم تحديد جميع الإشعارات كمقروءة.",
+      "demoUpdated": "{{action}} — تم تحديث الحالة التجريبية محلياً.",
+      "undo": "تراجع",
+      "dismissAria": "إغلاق رسالة الإشعار"
+    },
+    "items": {
+      "offer2048": {
+        "title": "قبلت مايا طلبك",
+        "description": "راجع رسوم الخدمة النهائية لتأكيد الحجز #MW-2048.",
+        "timestamp": "منذ دقيقتين",
+        "badgeLabel": "يتطلب إجراءً",
+        "actionLabel": "مراجعة العرض",
+        "detail": {
+          "eyebrow": "عرض بانتظار التأكيد",
+          "summary": "قبلت المساعدة مايا ك. طلب تسوّق البقالة والصيدلية وأرسلت عرض السعر النهائي لموافقتك.",
+          "serviceType": "تسوّق البقالة والصيدلية",
+          "scheduledWindow": "اليوم • 5:30 م – 6:30 م",
+          "fee1Label": "رسوم خدمة المساعد",
+          "fee2Label": "نافذة التوصيل ذات الأولوية",
+          "feeTotalLabel": "الإجمالي التقديري",
+          "primaryCtaLabel": "تأكيد العرض (تجريبي)",
+          "demoNotice": "معاينة تجريبية للواجهة الأمامية: يحدّث التأكيد الحالة المحلية فقط حتى الربط بواجهة برمجة الحجوزات."
+        }
+      },
+      "progress2045": {
+        "title": "مهمتك قيد التنفيذ",
+        "description": "بدأت مايا طلب التسوّق الخاص بك. يمكنك متابعة التحديثات من تفاصيل الحجز.",
+        "timestamp": "منذ 18 دقيقة",
+        "badgeLabel": "تحديث المهمة",
+        "actionLabel": "تتبّع المهمة",
+        "detail": {
+          "eyebrow": "تحديث المهمة النشطة",
+          "summary": "وصل مساعدك إلى المتجر ويقوم حالياً بشراء الأغراض المدرجة في قائمة التسوّق.",
+          "serviceType": "تسوّق شخصي",
+          "scheduledWindow": "قيد التنفيذ • الوصول المتوقع 4:45 م",
+          "step1Label": "تم تأكيد الطلب",
+          "step1Time": "3:50 م",
+          "step2Label": "وصل المساعد إلى المتجر",
+          "step2Time": "4:12 م",
+          "step3Label": "التسوّق والدفع قيد التنفيذ",
+          "step3Time": "الآن",
+          "step4Label": "التسليم إلى عنوانك",
+          "step4Time": "المتوقع 4:45 م",
+          "primaryCtaLabel": "فتح تفاصيل الحجز",
+          "demoNotice": "سترتبط إحداثيات التتبع المباشر فور ربط تغذية الخادم لمشواري."
+        }
+      },
+      "receipt1983": {
+        "title": "إيصال الدفع جاهز",
+        "description": "اكتمل الدفع للحجز #MW-1983. إيصالك جاهز للعرض.",
+        "timestamp": "أمس • 4:42 م",
+        "badgeLabel": "اكتمل الدفع",
+        "actionLabel": "عرض الإيصال",
+        "detail": {
+          "eyebrow": "ملخص الدفع المكتمل",
+          "summary": "تم تسجيل دفعتك لخدمة استلام وتوصيل المستندات (#MW-1983) بنجاح.",
+          "serviceType": "استلام وتوصيل المستندات",
+          "scheduledWindow": "مكتمل • أمس الساعة 4:40 م",
+          "fee1Label": "رسوم الخدمة",
+          "fee2Label": "حماية المنصة",
+          "feeTotalLabel": "إجمالي المدفوع",
+          "primaryCtaLabel": "عرض إيصال الدفع",
+          "demoNotice": "بيانات الإيصال المعروضة هنا بيانات تجريبية محلية للمعاينة."
+        }
+      },
+      "reminder2051": {
+        "title": "تبدأ مهمتك غداً",
+        "description": "حجز الاستلام والتسليم مجدول للساعة 10:30 صباحاً.",
+        "timestamp": "أمس • 9:00 ص",
+        "badgeLabel": "تذكير",
+        "actionLabel": "عرض الحجز",
+        "detail": {
+          "eyebrow": "تذكير بموعد قادم",
+          "summary": "يرجى التأكد من جاهزية الطرد للتسليم قبل نافذة الاستلام المجدولة بـ 10 دقائق.",
+          "serviceType": "استلام وتسليم",
+          "scheduledWindow": "غداً • 10:30 ص",
+          "primaryCtaLabel": "عرض تفاصيل الحجز",
+          "demoNotice": "سترتبط مزامنة التقويم وإعادة الجدولة بواجهة برمجة الحجوزات عند التكامل."
+        }
+      },
+      "support431": {
+        "title": "ردّ فريق الدعم على رسالتك",
+        "description": "قمنا بالرد على تذكرة الدعم #SUP-431. افتحها لقراءة الرد.",
+        "timestamp": "الإثنين • 11:15 ص",
+        "badgeLabel": "الدعم",
+        "actionLabel": "قراءة الرد",
+        "detail": {
+          "eyebrow": "دعم مشواري • التذكرة #SUP-431",
+          "summary": "مرحباً سارة — راجعنا استفسارك حول تعديل تعليمات التسليم بعد تأكيد الحجز. يمكنك تحديث ملاحظات التسليم في أي وقت قبل أن يبدأ المساعد تنفيذ المهمة.",
+          "serviceType": "استفسار دعم العملاء",
+          "scheduledWindow": "تم التحديث الإثنين • 11:15 ص",
+          "primaryCtaLabel": "فتح مركز الدعم",
+          "demoNotice": "سترتبط سلاسل الرسائل الكاملة بمركز الدعم الخلفي عند توفره."
+        }
+      },
+      "verifiedAccount": {
+        "title": "تم توثيق ملفك الشخصي",
+        "description": "اكتمل التحقق من هويتك. يمكنك متابعة استخدام خدمات مشواري.",
+        "timestamp": "12 مايو • 2:10 م",
+        "badgeLabel": "مكتمل",
+        "actionLabel": "عرض الملف الشخصي",
+        "detail": {
+          "eyebrow": "التحقق من الثقة والأمان",
+          "summary": "يحمل ملفك الشخصي كعميل الآن شارة التوثيق، مما يتيح تأكيدات حجز أسرع مع مساعدي مشواري الموثوقين.",
+          "serviceType": "توثيق الحساب",
+          "scheduledWindow": "تم التوثيق في 12 مايو • 2:10 م",
+          "primaryCtaLabel": "الانتقال إلى الملف الشخصي",
+          "demoNotice": "تتم مزامنة حالة توثيق الحساب مع إعدادات الملف الشخصي والدعم."
+        }
+      },
+      "cancelled1870": {
+        "title": "تم إلغاء الحجز #MW-1870",
+        "description": "تم إلغاء الحجز. راجع تفاصيل الحجز للاطلاع على أي تحديث بشأن الاسترداد.",
+        "timestamp": "10 مايو • 5:32 م",
+        "badgeLabel": "تحديث الحجز",
+        "actionLabel": "عرض التفاصيل",
+        "detail": {
+          "eyebrow": "ملخص الإلغاء",
+          "summary": "تم إلغاء الحجز #MW-1870 قبل بدء المهمة. لم تُفرض أي رسوم إلغاء على حسابك.",
+          "serviceType": "مشوار صيدلية",
+          "scheduledWindow": "أُلغي 10 مايو • 5:32 م",
+          "primaryCtaLabel": "مراجعة سجل الحجز",
+          "demoNotice": "سيتم جلب تفاصيل حالة الاسترداد من خدمة المدفوعات عند الربط الخلفي."
+        }
+      },
+      "confirmed1864": {
+        "title": "تم تأكيد حجزك",
+        "description": "تم تأكيد طلبك مع مايا ليوم الجمعة الساعة 4:00 عصراً.",
+        "timestamp": "9 مايو • 3:05 م",
+        "badgeLabel": "مؤكد",
+        "actionLabel": "عرض الحجز",
+        "detail": {
+          "eyebrow": "تأكيد الحجز",
+          "summary": "المساعدة مايا ك. مجدولة لمشوار مستلزمات المنزل يوم الجمعة الساعة 4:00 م. سيصلك تذكير قبل بدء المهمة.",
+          "serviceType": "مشوار مستلزمات المنزل",
+          "scheduledWindow": "الجمعة • 4:00 م",
+          "primaryCtaLabel": "فتح تفاصيل الحجز",
+          "demoNotice": "ترتبط تفاصيل الحجز مباشرة بصفحة تتبع الحجز."
+        }
+      }
+    }
+  }
+}

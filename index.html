@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Meshwari — On-Demand Personal Assistance</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var themeKey = 'meshwari-theme';
+          var storedTheme = window.localStorage.getItem(themeKey);
+          var mode =
+            storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system'
+              ? storedTheme
+              : 'system';
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolvedTheme = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+          root.setAttribute('data-theme', resolvedTheme);
+          root.setAttribute('data-theme-mode', mode);
+          root.classList.toggle('dark', resolvedTheme === 'dark');
+          root.style.colorScheme = resolvedTheme;
+        } catch (_err) {
+          root.setAttribute('data-theme', 'light');
+          root.setAttribute('data-theme-mode', 'system');
+          root.style.colorScheme = 'light';
+        }
+
+        try {
+          var langKey = 'meshwari-language';
+          var storedLang = window.localStorage.getItem(langKey);
+          var candidate = storedLang;
+          if (!candidate && typeof navigator !== 'undefined') {
+            var browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language];
+            for (var i = 0; i < browserLangs.length; i += 1) {
+              var code = String(browserLangs[i] || '').toLowerCase();
+              if (code === 'ar' || code.indexOf('ar-') === 0) {
+                candidate = 'ar';
+                break;
+              }
+              if (code === 'en' || code.indexOf('en-') === 0) {
+                candidate = 'en';
+                break;
+              }
+            }
+          }
+          var normalizedLang =
+            candidate && String(candidate).toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+          var dir = normalizedLang === 'ar' ? 'rtl' : 'ltr';
+          root.setAttribute('lang', normalizedLang);
+          root.setAttribute('dir', dir);
+          root.setAttribute('data-lang', normalizedLang);
+        } catch (_err) {
+          root.setAttribute('lang', 'en');
+          root.setAttribute('dir', 'ltr');
+          root.setAttribute('data-lang', 'en');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Fira+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

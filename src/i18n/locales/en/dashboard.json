@@ -1,0 +1,1544 @@
+{
+  "customerDashboard": {
+    "header": {
+      "navAria": "Customer navigation",
+      "mobileNavAria": "Mobile customer navigation",
+      "openMenuAria": "Open navigation menu",
+      "closeMenuAria": "Close navigation menu",
+      "nav": {
+        "home": "Home",
+        "services": "Services",
+        "bookings": "My Bookings",
+        "support": "Support"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "dialogAria": "Recent notifications",
+        "buttonAriaUnread": "Notifications ({{count}} unread)",
+        "buttonAriaEmpty": "Notifications (no unread items)",
+        "newCount": "{{count}} new",
+        "markAllRead": "Mark all read",
+        "emptyTitle": "All caught up",
+        "emptyDescription": "Errand updates and completion proofs will appear here.",
+        "unreadAria": "Unread",
+        "items": {
+          "notif-1": {
+            "title": "Photo proof uploaded",
+            "message": "Kareem M. uploaded receipt and drop-off photos for your Pharmacy Run.",
+            "timeAgo": "8m ago"
+          },
+          "notif-2": {
+            "title": "Assistant available nearby",
+            "message": "3 ID-verified assistants are currently ready in your neighborhood.",
+            "timeAgo": "32m ago"
+          },
+          "notif-3": {
+            "title": "Booking summary ready",
+            "message": "Your 2-hour grocery shopping summary is ready for review.",
+            "timeAgo": "2h ago"
+          }
+        }
+      },
+      "profileMenu": {
+        "triggerAria": "Account menu for {{name}}",
+        "menuAria": "Customer account options",
+        "neighborhoodErrands": "{{neighborhood}} · {{count}} errands",
+        "myBookings": "My Bookings",
+        "profilePreferences": "Profile & Preferences",
+        "helpSupport": "Help & Support",
+        "signOutPreview": "Sign out (connected on integration)"
+      },
+      "profile": {
+        "displayName": "Sara M.",
+        "fullName": "Sara Mansour",
+        "neighborhood": "Al-Shahba District"
+      }
+    },
+    "hero": {
+      "titlePrefix": "Your Personal Assistant,",
+      "titleHighlight": "On Demand.",
+      "subtitle": "Delegate your daily tasks and save your time. Book a trusted assistant by the hour (1–4 hrs) for shopping, pickups, and multi-stop errands with verified completion proof.",
+      "searchFormAria": "Start an errand request",
+      "searchInputLabel": "Describe the errand or task you need help with today",
+      "searchPlaceholder": "What errand or task can we handle today?",
+      "clearAria": "Clear errand description",
+      "submitAria": "Plan this errand",
+      "planButton": "Plan",
+      "validationError": "Enter a brief errand description or pick one of the presets below.",
+      "presetsGroupAria": "Popular errand templates",
+      "presets": {
+        "market-pharmacy": {
+          "label": "Market & Pharmacy Run",
+          "prompt": "Pick up prescription from Al-Shifa Pharmacy and fresh produce from the local market",
+          "category": "Shopping & Pharmacy"
+        },
+        "urgent-pickup": {
+          "label": "Urgent Pickup & Drop-off",
+          "prompt": "Collect signed documents from downtown office and deliver to home address",
+          "category": "Pickup & Drop-off"
+        },
+        "grocery-shopping": {
+          "label": "Grocery List Shopping",
+          "prompt": "Weekly supermarket grocery list with photo receipt verification and doorstep drop-off",
+          "category": "Grocery Shopping"
+        }
+      }
+    },
+    "planner": {
+      "headingLine1": "Delegate your",
+      "headingLine2": "daily errands,",
+      "headingHighlight1": "reclaim your",
+      "headingHighlight2": "hours.",
+      "assistantCard": {
+        "articleAria": "Featured assistant {{name}}",
+        "idVerifiedAria": "ID Verified",
+        "prevAssistantAria": "View previous available assistant",
+        "nextAssistantAria": "View next available assistant",
+        "specialtyTasks": "{{specialty}} · {{count}} tasks",
+        "readyRatio": "{{current}} / {{total}} ready"
+      },
+      "assistants": {
+        "asst-kareem": {
+          "name": "Kareem M.",
+          "badgeLabel": "ID Verified Assistant",
+          "specialty": "Market & Pharmacy Runs",
+          "statusNote": "Photo Proof & Summary Ready",
+          "responseTime": "Typically responds in ~5 min"
+        },
+        "asst-lina": {
+          "name": "Lina H.",
+          "badgeLabel": "ID Verified Assistant",
+          "specialty": "Urgent Pickups & Document Runs",
+          "statusNote": "Live Check-in & Proof Ready",
+          "responseTime": "Typically responds in ~4 min"
+        },
+        "asst-tariq": {
+          "name": "Tariq S.",
+          "badgeLabel": "ID Verified Assistant",
+          "specialty": "Multi-Stop Grocery Shopping",
+          "statusNote": "Itemized Receipt Proof Ready",
+          "responseTime": "Typically responds in ~7 min"
+        }
+      },
+      "liveWindow": {
+        "eyebrow": "Hourly Session Timer",
+        "title": "Live Errand Window",
+        "clockAria": "Analog clock highlighting a {{hours}}-hour errand window",
+        "windowLabel": "Window:",
+        "windowSummary": "{{windowTitle}} · {{maxStops}}",
+        "selectDuration": "Select booking duration",
+        "estRange": "Est. {{start}} – {{end}}",
+        "reviewDraftCta": "Review Errand Draft"
+      },
+      "durations": {
+        "1": {
+          "label": "1 hr",
+          "windowTitle": "1 Hour",
+          "maxStops": "Up to 2 stops",
+          "summaryNote": "Ideal for single urgent pickups or quick pharmacy stops."
+        },
+        "2": {
+          "label": "2 hrs",
+          "windowTitle": "2 Hours",
+          "maxStops": "Up to 3 stops",
+          "summaryNote": "Best for combined market, pharmacy, and neighborhood errands."
+        },
+        "3": {
+          "label": "3 hrs",
+          "windowTitle": "3 Hours",
+          "maxStops": "Up to 4 stops",
+          "summaryNote": "Great for full grocery lists and multi-stop household runs."
+        },
+        "4": {
+          "label": "4 hrs",
+          "windowTitle": "4 Hours",
+          "maxStops": "Up to 5 stops",
+          "summaryNote": "Extended half-day window for complex multi-stop errands."
+        }
+      },
+      "draftModal": {
+        "badge": "Draft Ready",
+        "title": "Errand Request Summary",
+        "closeAria": "Close errand summary",
+        "taskDescriptionLabel": "Task Description",
+        "defaultQuery": "Custom hourly errand request",
+        "bookingWindowLabel": "Booking Window",
+        "preferredAssistantLabel": "Preferred Assistant",
+        "categoryLabel": "Category",
+        "previewNotice": "Local frontend preview: no booking has been submitted to a server. During app integration, continuing will pass this draft to the Create Request route.",
+        "editDetails": "Edit Details",
+        "continueToRequest": "Continue to Request",
+        "done": "Done"
+      }
+    },
+    "footer": {
+      "description": "Your trusted partner for everyday tasks. Get help with shopping, pickups, and deliveries—simply and clearly.",
+      "copyright": "© {{year}} Meshwari. All rights reserved.",
+      "social": {
+        "facebook": "Meshwari on Facebook",
+        "instagram": "Meshwari on Instagram",
+        "linkedin": "Meshwari on LinkedIn"
+      },
+      "columns": {
+        "explore": {
+          "title": "Explore",
+          "services": "Services",
+          "howItWorks": "How It Works",
+          "trustSafety": "Trust & Safety",
+          "becomeAssistant": "Become an Assistant"
+        },
+        "services": {
+          "title": "Services",
+          "shoppingAssistance": "Shopping Assistance",
+          "pickupDropoff": "Pickup & Drop-off",
+          "requestAssistant": "Request an Assistant"
+        },
+        "join": {
+          "title": "Join Meshwari",
+          "customerLogin": "Customer Log In",
+          "createCustomerAccount": "Create Customer Account",
+          "becomeAssistant": "Become an Assistant",
+          "assistantLogin": "Assistant Log In"
+        },
+        "support": {
+          "title": "Support & Legal",
+          "helpCenter": "Help Center",
+          "faq": "Frequently Asked Questions",
+          "contactUs": "Contact Us",
+          "termsOfUse": "Terms of Use",
+          "privacyPolicy": "Privacy Policy"
+        }
+      },
+      "legal": {
+        "accessibility": "Accessibility",
+        "safetyGuidelines": "Safety guidelines",
+        "privacy": "Privacy",
+        "terms": "Terms"
+      }
+    }
+  },
+  "bookingTracking": {
+    "header": {
+      "navAria": "Customer navigation",
+      "mobileNavAria": "Mobile navigation",
+      "openMenuAria": "Open navigation menu",
+      "closeMenuAria": "Close navigation menu",
+      "nav": {
+        "home": "Home",
+        "services": "Services",
+        "bookings": "My Bookings",
+        "support": "Support"
+      },
+      "notificationsAria": "Notifications",
+      "notificationsAriaUnread": "Notifications, {{count}} unread",
+      "recentNotificationsAria": "Recent notifications",
+      "notificationsTitle": "Notifications",
+      "markAllRead": "Mark all read",
+      "accountMenuAria": "Account menu for {{name}}",
+      "accountRole": "{{role}} account",
+      "customerDashboard": "Customer Dashboard",
+      "contactSupport": "Contact Support",
+      "profile": {
+        "displayName": "Sara M.",
+        "fullName": "Sara Mansour",
+        "role": "Customer"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "Maya started your task",
+          "description": "Shopping Assistance (MW-4821) is now in progress.",
+          "time": "3:16 PM · Today"
+        },
+        "notif-2": {
+          "title": "Booking confirmed",
+          "description": "Maya Collins accepted your Shopping Assistance request.",
+          "time": "1:45 PM · Today"
+        },
+        "notif-3": {
+          "title": "Purchase budget noted",
+          "description": "Estimated {{amount}} item budget saved for Local Market.",
+          "time": "Nov 29, 2026"
+        }
+      }
+    },
+    "page": {
+      "title": "Your assistant is working on your task",
+      "subtitle": "Your assistant has started working on your request. You can follow the latest updates here."
+    },
+    "progress": {
+      "heading": "Task progress",
+      "subtitle": "We'll keep each step clear as your booking moves forward.",
+      "stepCounter": "Step {{current}} of {{total}}",
+      "stepsAria": "Booking progress steps",
+      "steps": {
+        "confirmed": {
+          "label": "Booking confirmed",
+          "description": "Assistant accepted and you confirmed"
+        },
+        "in_progress": {
+          "label": "Task in progress",
+          "description": "Assistant has started"
+        },
+        "completed": {
+          "label": "Task completed",
+          "description": "Waiting for completion update"
+        },
+        "payment_review": {
+          "label": "Payment & review",
+          "description": "After task completion"
+        }
+      },
+      "statusHeadline": "Maya has started your task",
+      "statusSubtext": "Your assistant marked the task as started.",
+      "statusTimestamp": "3:16 PM · Today",
+      "nextStepTitle": "What happens next?",
+      "nextStepDescription": "Your assistant will complete the task and submit an update. You'll be able to review completion before payment."
+    },
+    "details": {
+      "heading": "Task details",
+      "subtitle": "Keep the key information handy while your task is underway.",
+      "serviceCategory": "Shopping Assistance",
+      "taskTitle": "Local Market Grocery Run",
+      "createdLabel": "Created {{date}}",
+      "cards": {
+        "scheduled": {
+          "label": "Scheduled for",
+          "subtext": "Preferred time · {{time}}"
+        },
+        "duration": {
+          "label": "Expected duration",
+          "value": "2 hours",
+          "subtext": "Planned duration"
+        },
+        "address": {
+          "label": "Delivery address",
+          "value": "24 Maple Street, Downtown",
+          "subtext": "Where your shopping will be delivered"
+        },
+        "store": {
+          "label": "Store / preference",
+          "value": "Local Market",
+          "subtext": "Preferred store"
+        }
+      },
+      "shoppingListTitle": "Shopping list",
+      "itemCount_one": "{{count}} item",
+      "itemCount_other": "{{count}} items",
+      "shoppingItems": {
+        "item-1": "Whole milk",
+        "item-2": "Fresh berries",
+        "item-3": "Rolled oats",
+        "item-4": "Wholegrain bread"
+      },
+      "taskNotesTitle": "Task notes",
+      "defaultNotes": "Please choose ripe berries and let me know if an item is unavailable.",
+      "editNotesAria": "Edit task notes",
+      "edit": "Edit",
+      "updateNotesLabel": "Update task notes",
+      "cancel": "Cancel",
+      "saveNote": "Save note"
+    },
+    "updates": {
+      "heading": "Latest updates",
+      "subtitle": "Updates shared for this booking.",
+      "lastChecked": "(Last checked: {{time}})",
+      "justNow": "Just now",
+      "checking": "Checking...",
+      "checkButton": "Check for updates",
+      "feedbackNew": "New update received from {{name}}.",
+      "feedbackUpToDate": "You're up to date. No newer updates yet.",
+      "listAria": "Booking update history",
+      "entries": {
+        "upd-1": {
+          "title": "Task started",
+          "description": "Your assistant marked the task as started.",
+          "timestamp": "3:16 PM · Today"
+        },
+        "upd-2": {
+          "title": "Arrived at Local Market",
+          "description": "Maya checked in at Local Market and started picking your items.",
+          "timestamp": "3:28 PM · Today"
+        },
+        "upd-3": {
+          "title": "Items collected & heading to checkout",
+          "description": "All 4 grocery items were found fresh, including ripe berries.",
+          "timestamp": "3:44 PM · Today"
+        }
+      }
+    },
+    "sidebar": {
+      "ariaLabel": "Assistant and booking summary",
+      "assistant": {
+        "heading": "Your assistant",
+        "subtitle": "The person handling your request.",
+        "name": "Maya Collins",
+        "area": "Downtown",
+        "specialties": {
+          "shopping": "Shopping",
+          "pickupDropoff": "Pickup & drop-off"
+        },
+        "badge": "Selected assistant",
+        "ratedAria": "Rated {{rating}} out of 5",
+        "tasksCount": "({{count}} tasks)",
+        "bio": "Careful with details and keeps you updated at every step.",
+        "viewProfile": "View assistant profile",
+        "responseTime": "Usually replies within 10 mins",
+        "languages": {
+          "english": "English",
+          "arabic": "Arabic"
+        }
+      },
+      "summary": {
+        "heading": "Booking summary",
+        "subtitle": "Confirmed details and cost estimate.",
+        "bookingReference": "Booking reference",
+        "copyReferenceAria": "Copy booking reference {{reference}}",
+        "copiedReferenceAria": "Booking reference copied",
+        "copiedTitle": "Copied!",
+        "copyTitle": "Copy reference",
+        "service": "Service",
+        "scheduledDate": "Scheduled date",
+        "time": "Time",
+        "agreedServiceFee": "Agreed service fee",
+        "purchaseBudget": "Purchase budget (estimate)",
+        "separationTitle": "Keep the amounts separate",
+        "separationNote": "Your budget is for item purchases, not a charge or final purchase total. Actual costs may vary; the receipt will show the amount spent."
+      },
+      "support": {
+        "heading": "Need help with this task?",
+        "description": "If something looks wrong or you need assistance, contact the Meshwari support team.",
+        "contactSupport": "Contact support"
+      }
+    },
+    "assistantModal": {
+      "closeAria": "Close assistant profile",
+      "verifiedAssistant": "Verified assistant",
+      "rating": "Rating",
+      "completedTasks": "Completed tasks",
+      "about": "About",
+      "specialties": "Specialties",
+      "done": "Done"
+    },
+    "supportModal": {
+      "title": "Contact Meshwari support",
+      "bookingReference": "Booking reference:",
+      "closeAria": "Close support dialog",
+      "submittedTitle": "Support note drafted",
+      "submittedDescription": "In the connected app, your request for booking {{reference}} will be routed to the Meshwari support team.",
+      "backToTracking": "Back to task tracking",
+      "categoryLabel": "What do you need help with?",
+      "detailsLabel": "Details",
+      "detailsPlaceholder": "Tell us what happened or what you'd like us to check...",
+      "validationError": "Please share a brief description so our support team can help.",
+      "cancel": "Cancel",
+      "sendToSupport": "Send to support",
+      "categories": {
+        "delay": "Task running late or delayed",
+        "items": "Question about shopping items or budget",
+        "assistant": "Unable to reach my assistant",
+        "address": "Need to clarify delivery address",
+        "other": "Other issue with this booking"
+      }
+    }
+  },
+  "assistantDashboard": {
+    "header": {
+      "navAria": "Assistant navigation",
+      "mobileNavAria": "Mobile assistant navigation",
+      "openMenuAria": "Open navigation menu",
+      "closeMenuAria": "Close navigation menu",
+      "notificationsAria": "Notifications ({{count}} unread)",
+      "recentNotificationsAria": "Recent notifications",
+      "notificationsTitle": "Notifications",
+      "markAllRead": "Mark all read",
+      "nav": {
+        "dashboard": "Dashboard",
+        "active-tasks": "Active Tasks",
+        "completion-expenses": "Completion & Expenses",
+        "earnings": "Earnings"
+      },
+      "profile": {
+        "firstName": "Sara",
+        "displayName": "Sara M.",
+        "serviceArea": "Downtown & Midtown"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "New high-match offer nearby",
+          "description": "Weekly grocery shopping (2.4 mi away) matches your schedule.",
+          "time": "4m ago"
+        },
+        "notif-2": {
+          "title": "Payout scheduled",
+          "description": "{{amount}} from 5 verified errands is queued for Friday payout.",
+          "time": "1h ago"
+        },
+        "notif-3": {
+          "title": "Customer left a 5-star review",
+          "description": "\"Sara was super communicative and delivered everything fresh.\"",
+          "time": "3h ago"
+        }
+      }
+    },
+    "greeting": {
+      "title": "Good morning, {{name}}.",
+      "subtitle": "A clear snapshot of your new offers, active tasks, earnings, and recent updates.",
+      "openActiveTask": "Open Active Task",
+      "dismissAria": "Dismiss message",
+      "acceptedBanner": "Offer \"{{title}}\" accepted locally. Added to your Active Tasks count.",
+      "declinedBanner": "Offer \"{{title}}\" declined and removed from your queue."
+    },
+    "kpi": {
+      "ariaLabel": "Performance overview",
+      "newOffers": {
+        "label": "New Offers",
+        "subtext": "Awaiting your response"
+      },
+      "activeTasks": {
+        "label": "Active Tasks",
+        "subtext": "Currently in progress"
+      },
+      "totalEarnings": {
+        "label": "Total Earnings",
+        "subtext": "{{amount}} pending payout"
+      },
+      "completed": {
+        "label": "Completed",
+        "subtext": "Verified errands"
+      }
+    },
+    "offers": {
+      "heading": "Available Offers",
+      "matchCount_one": "{{count}} offer matches your current preferences.",
+      "matchCount_other": "{{count}} offers match your current preferences.",
+      "filterGroupAria": "Filter offers by category",
+      "listAria": "Available errand offers",
+      "filters": {
+        "all": "All",
+        "shopping": "Grocery",
+        "package": "Parcel",
+        "pharmacy": "Pharmacy"
+      },
+      "emptyTitle": "No offers in this view",
+      "emptyDescription": "You have responded to all matching offers or filtered them out. Reset the demo queue to preview offers again.",
+      "resetDemo": "Reset Demo Offers",
+      "items": {
+        "offer-1": {
+          "title": "Weekly grocery shopping",
+          "category": "Best match",
+          "schedule": "Today, 2:30 PM",
+          "duration": "Approx. 60 min",
+          "distance": "2.4 mi away",
+          "flexibility": "Flexible duration",
+          "customerName": "Nadia K.",
+          "pickupLocation": "FreshMarket Organic, 412 Cedar Ave",
+          "dropoffLocation": "Oakridge Apartments, Unit 5B",
+          "itemsSummary": "14 grocery items (produce, dairy, pantry staples)",
+          "notes": "Please check expiration dates on dairy. Leave bags with front desk if no answer."
+        },
+        "offer-2": {
+          "title": "Parcel pickup & delivery",
+          "category": "Pick up & drop-off",
+          "schedule": "Tomorrow, 10:00 AM",
+          "duration": "Approx. 35 min",
+          "distance": "1.8 mi away",
+          "flexibility": "Fixed window",
+          "customerName": "Tariq H.",
+          "pickupLocation": "City Post Hub, 88 Market St",
+          "dropoffLocation": "Harborview Lofts, 19 Marina Blvd",
+          "itemsSummary": "2 medium boxed parcels (under 15 lbs total)",
+          "notes": "Pickup code will be shared in task chat upon acceptance."
+        },
+        "offer-3": {
+          "title": "Pharmacy prescription run",
+          "category": "Quick errand",
+          "schedule": "Tomorrow, 1:15 PM",
+          "duration": "Approx. 25 min",
+          "distance": "1.1 mi away",
+          "flexibility": "Priority window",
+          "customerName": "Layla S.",
+          "pickupLocation": "GreenLeaf Pharmacy, 205 Pine St",
+          "dropoffLocation": "Elmwood Residences, 74 Elm St",
+          "itemsSummary": "1 sealed prescription bag (pre-paid)",
+          "notes": "Hand-off directly at the door; customer will buzz you in."
+        }
+      }
+    },
+    "offerDetail": {
+      "ariaLabel": "Offer details",
+      "emptyTitle": "Select an offer to inspect details",
+      "emptyDescription": "Choose any available errand from the list to review pickup instructions and estimated payout.",
+      "customer": "Customer",
+      "schedule": "Schedule",
+      "route": "Route",
+      "pickup": "Pickup:",
+      "dropoff": "Drop-off:",
+      "errandNotes": "Errand Notes",
+      "guaranteedBasePay": "Guaranteed Base Pay",
+      "estimatedTip": "Est. +{{amount}} tip",
+      "decline": "Decline",
+      "acceptOffer": "Accept Offer"
+    },
+    "availability": {
+      "heading": "Assistant Availability",
+      "online": "Online & Receiving Offers",
+      "offline": "Offline — Paused",
+      "acceptingTitle": "Accepting new errands",
+      "acceptingDescription": "Toggle off anytime to pause incoming offer notifications.",
+      "toggleAria": "Toggle accepting new errands",
+      "ratingBadge": "Rating {{rating}} ★"
+    }
+  },
+  "activeTask": {
+    "nav": {
+      "navAria": "Assistant navigation",
+      "mobileNavAria": "Mobile assistant navigation",
+      "openMenuAria": "Open navigation menu",
+      "closeMenuAria": "Close navigation menu",
+      "notificationsAriaUnread": "Notifications, {{count}} unread",
+      "notificationsAriaEmpty": "Notifications, no unread messages",
+      "recentNotificationsAria": "Recent notifications",
+      "notificationsTitle": "Notifications",
+      "markAllRead": "Mark all read",
+      "profileMenuAria": "Assistant profile menu for {{name}}",
+      "assistantProfile": "Assistant Profile",
+      "items": {
+        "dashboard": "Dashboard",
+        "active-tasks": "Active Tasks",
+        "completion-expenses": "Completion & Expenses",
+        "earnings": "Earnings"
+      },
+      "profile": {
+        "name": "Sara M.",
+        "role": "Verified Assistant"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "Client confirmed drop-off window",
+          "description": "Lina K. noted that the reception desk is open until 12:00 PM.",
+          "timeAgo": "6 min ago"
+        },
+        "notif-2": {
+          "title": "Task #TSK-1008 started",
+          "description": "Elapsed timer is active. Remember to submit proof upon delivery.",
+          "timeAgo": "42 min ago"
+        },
+        "notif-3": {
+          "title": "Expense policy reminder",
+          "description": "Keep paper or digital receipts for any reimbursable errand costs.",
+          "timeAgo": "1 hr ago"
+        }
+      }
+    },
+    "states": {
+      "dismissAria": "Dismiss notification",
+      "loadingAria": "Loading active task",
+      "errorTitle": "Unable to load active task",
+      "errorFallback": "Something went wrong while retrieving this task.",
+      "tryAgain": "Try again",
+      "emptyTitle": "No active task right now",
+      "emptyDescription": "Accept an available errand from your Assistant Dashboard to begin tracking steps and progress here.",
+      "standaloneNavToast": "Standalone preview: navigation to other Assistant sections will connect when AssistantLayout and routing are integrated.",
+      "statusUpdatedToast": "Task status updated to \"{{status}}\" (local preview).",
+      "completionSavedToast": "Completion proof and expense details recorded locally. No backend request was sent."
+    },
+    "header": {
+      "ariaLabel": "Active task overview",
+      "activeTask": "Active Task",
+      "completedTask": "Completed Task",
+      "timerPaused": "Timer paused",
+      "clientLabel": "Client:",
+      "elapsedTime": "Elapsed time",
+      "pause": "Pause",
+      "resume": "Resume",
+      "pauseAria": "Pause elapsed timer",
+      "resumeAria": "Resume elapsed timer"
+    },
+    "execution": {
+      "taskIdLabel": "Task ID",
+      "scheduled": "Scheduled",
+      "estimatedTime": "Estimated time",
+      "taskPayment": "Task payment",
+      "taskSteps": "Task steps",
+      "taskStepsDescription": "Follow the sequence and mark each step complete as you progress.",
+      "stepsCompleted": "{{completed}} of {{total}} completed",
+      "markCompleteAria": "Mark complete: Step {{number}}, {{title}}",
+      "markIncompleteAria": "Mark incomplete: Step {{number}}, {{title}}",
+      "currentStep": "Current step",
+      "done": "Done",
+      "markComplete": "Mark complete",
+      "executionProgress": "Execution Progress",
+      "progressAria": "Task execution progress",
+      "viewCompletionExpenses": "View Completion & Expenses",
+      "completionExpenses": "Completion & Expenses",
+      "updateTaskStatus": "Update Task Status"
+    },
+    "instructions": {
+      "heading": "Task instructions",
+      "subtitle": "Review these details before proceeding.",
+      "pickupLocation": "Pickup location",
+      "dropoffLocation": "Drop-off location",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyPickupAria": "Copy pickup address",
+      "copyDropoffAria": "Copy drop-off address",
+      "specialInstructions": "Special instructions",
+      "privacyTitle": "Respect customer privacy",
+      "privacyDescription": "Only use task details to complete this request. Do not share personal information or document contents outside the task.",
+      "recentUpdates": "Recent updates"
+    },
+    "statuses": {
+      "accepted": {
+        "label": "Accepted",
+        "description": "Task accepted and preparing to begin."
+      },
+      "en_route_pickup": {
+        "label": "En route to pickup",
+        "description": "Heading to the pickup location to collect the item."
+      },
+      "in_progress": {
+        "label": "In progress",
+        "description": "Actively carrying out the assigned mission."
+      },
+      "at_dropoff": {
+        "label": "At drop-off",
+        "description": "Arrived at the recipient location for handover."
+      },
+      "completed": {
+        "label": "Completed",
+        "description": "Task delivered and proof submitted."
+      }
+    },
+    "statusModal": {
+      "title": "Update Task Status",
+      "subtitle": "Select the current stage of this task. Updates are stored locally in this standalone preview.",
+      "closeAria": "Close update status dialog",
+      "taskStage": "Task stage",
+      "progressNoteLabel": "Progress note (optional)",
+      "progressNotePlaceholder": "Add a brief update for the activity log (e.g., arrived at reception)...",
+      "cancel": "Cancel",
+      "saveStatus": "Save Status"
+    },
+    "completionModal": {
+      "title": "Completion & Expenses",
+      "subtitle": "Record handover proof and any eligible errand expenses for {{code}}.",
+      "closeAria": "Close completion and expenses dialog",
+      "proofNoteLabel": "Delivery confirmation note",
+      "proofNotePlaceholder": "Confirm who received the document and handover time (e.g., Delivered to Mr. Tariq H. at 11:05 AM)...",
+      "proofFileLabel": "Proof photo or receipt (optional)",
+      "attachFile": "Attach file",
+      "changeFile": "Change file",
+      "noFileSelected": "No file selected (local preview only)",
+      "eligibleExpenses": "Eligible expenses",
+      "addExpense": "Add expense",
+      "noExpensesHint": "No reimbursable expenses added. Use \"Add expense\" if you paid for parking, stamps, or courier fees.",
+      "expenseDescPlaceholder": "Expense item (e.g., Parking fee)",
+      "expenseDescAria": "Expense {{index}} description",
+      "expenseAmountAria": "Expense {{index}} amount",
+      "removeExpenseAria": "Remove expense {{index}}",
+      "baseTaskPayment": "Base task payment",
+      "reimbursableExpenses": "Reimbursable expenses",
+      "estimatedPayout": "Estimated payout (preview)",
+      "cancel": "Cancel",
+      "saveCompletion": "Save Completion Details",
+      "errorProofRequired": "Please enter a short handover or completion confirmation note.",
+      "errorInvalidExpense": "Each added expense must include a description and a valid amount greater than 0."
+    },
+    "log": {
+      "completedStep": "Completed: {{title}}",
+      "reopenedStep": "Reopened: {{title}}",
+      "statusSet": "Status set to {{status}}",
+      "completionSaved": "Completion proof & expenses saved",
+      "completionNoteWithExpenses": "{{note}} (Expenses: {{amount}})"
+    },
+    "mock": {
+      "title": "Priority Document Drop-off",
+      "category": "Document drop-off",
+      "clientName": "Lina K.",
+      "slotLabel": "45-Min Slot",
+      "scheduledTime": "Today, 10:30 AM",
+      "estimatedTime": "25 minutes",
+      "pickupLabel": "Collection point",
+      "pickupAddress": "Al-Rawda Business Center, Suite 4B",
+      "pickupNote": "Ask for the sealed envelope at the ground-floor reception desk.",
+      "dropoffLabel": "Recipient location",
+      "dropoffAddress": "Malki Legal & Notary Office, 2nd Floor",
+      "dropoffNote": "Hand directly to Mr. Tariq H. and collect a signature or photo confirmation.",
+      "specialInstructions": "Keep the document envelope sealed and protected from moisture. Confirm handover directly with the named recipient before closing the task.",
+      "steps": {
+        "review-details": {
+          "title": "Review task details",
+          "description": "Confirm the instructions, addresses, and delivery schedule."
+        },
+        "start-mission": {
+          "title": "Start mission & collect document",
+          "description": "Pick up the sealed envelope from the collection point."
+        },
+        "complete-dropoff": {
+          "title": "Complete drop-off",
+          "description": "Deliver securely to the recipient using the provided instructions."
+        },
+        "submit-proof": {
+          "title": "Submit proof and expenses",
+          "description": "Provide completion evidence and any eligible expense details."
+        }
+      },
+      "activityLog": {
+        "log-1": {
+          "label": "Status set to In progress",
+          "note": "Collected sealed envelope from reception and en route to recipient.",
+          "timestamp": "10:42 AM"
+        },
+        "log-2": {
+          "label": "Task details reviewed",
+          "note": "Confirmed pickup and drop-off instructions.",
+          "timestamp": "10:31 AM"
+        }
+      }
+    }
+  },
+  "taskCompletion": {
+    "header": {
+      "navAria": "Assistant workspace navigation",
+      "mobileNavAria": "Mobile assistant navigation",
+      "openMenuAria": "Open workspace navigation",
+      "closeMenuAria": "Close workspace navigation",
+      "notificationsAria": "Notifications",
+      "notificationsAriaUnread": "Notifications, {{count}} unread",
+      "recentNotificationsAria": "Recent notifications",
+      "notificationsTitle": "Notifications",
+      "markAllRead": "Mark all read",
+      "profileMenuAria": "Assistant profile menu for {{name}}",
+      "profileSummaryAria": "Assistant profile summary",
+      "profilePending": "Assistant Profile (Route pending)",
+      "nav": {
+        "dashboard": "Dashboard",
+        "active-tasks": "Active Tasks",
+        "completion-expenses": "Completion & Expenses",
+        "earnings": "Earnings"
+      },
+      "profile": {
+        "shortName": "Sara M.",
+        "fullName": "Sara Mansour",
+        "role": "Verified Assistant"
+      },
+      "notifications": {
+        "notif-1": {
+          "title": "Client note on #MSW-204",
+          "message": "Please leave the grocery bag with the building concierge if no one answers.",
+          "time": "12m ago"
+        },
+        "notif-2": {
+          "title": "Receipt reminder",
+          "message": "Attach clear photos of all pharmacy and grocery receipts before submitting.",
+          "time": "34m ago"
+        },
+        "notif-3": {
+          "title": "Payout schedule updated",
+          "message": "Approved reimbursements are included in your next Friday settlement.",
+          "time": "2h ago"
+        }
+      }
+    },
+    "page": {
+      "title": "Completion & Expenses",
+      "subtitle": "Confirm steps, attach proof, log expenses with receipts, and submit for review."
+    },
+    "banner": {
+      "ariaLabel": "Task status overview",
+      "taskPrefix": "Task",
+      "statusInProgress": "In Progress",
+      "statusPendingReview": "Pending Client Review",
+      "submittedDesc": "Local demo preview submitted. In production, the client will review your proof and expenses before final completion.",
+      "submittedDescWithTime": "Local demo preview submitted at {{time}}. In production, the client will review your proof and expenses before final completion.",
+      "inProgressDesc": "Submitting proof sets the status to Pending Client Review — it is not marked finally complete until reviewed.",
+      "editDemo": "Edit (Demo)"
+    },
+    "checklist": {
+      "heading": "1. Confirm Completed Steps",
+      "progressAria": "Task steps completion progress",
+      "steps": {
+        "step-1": "Picked up grocery items from Fresh Market",
+        "step-2": "Collected prescription items from Care Pharmacy",
+        "step-3": "Delivered items to client drop-off point"
+      }
+    },
+    "proof": {
+      "heading": "2. Proof of Completion Photo",
+      "useSample": "Use sample photo",
+      "chooseAria": "Choose completion proof image",
+      "previewAlt": "Completion proof preview: {{name}}",
+      "demoSample": "Demo sample",
+      "readyForReview": "Ready for review",
+      "replace": "Replace",
+      "remove": "Remove",
+      "removeAria": "Remove proof of completion photo",
+      "dropPrompt": "Drop image to attach",
+      "choosePrompt": "Choose completion proof image",
+      "supportedFormats": "PNG, JPG preview supported · Drag & drop or click (up to 10 MB)",
+      "errorType": "Please choose a PNG, JPG, or WebP image.",
+      "errorSize": "Image must be 10 MB or smaller."
+    },
+    "notes": {
+      "heading": "3. Completion Notes",
+      "placeholder": "Add delivery details, gate code notes, or handoff confirmation...",
+      "quickNotesAria": "Quick note suggestions",
+      "quickNotes": {
+        "handedDirect": "Handed directly to client at drop-off",
+        "leftConcierge": "Left securely with building concierge",
+        "insulatedBag": "All chilled items kept in insulated bag"
+      }
+    },
+    "expenses": {
+      "heading": "4. Expenses & Receipts",
+      "totalAria": "Total reimbursable expenses {{amount}}",
+      "detailsLabel": "Expense details",
+      "detailsPlaceholder": "e.g., Parking fee or extra item",
+      "amountLabel": "Amount ($)",
+      "attachReceipt": "Attach Receipt",
+      "changeReceipt": "Change Receipt",
+      "attachReceiptAria": "Attach receipt file",
+      "removeReceiptAria": "Remove attached receipt {{name}}",
+      "addExpense": "Add Expense",
+      "emptyTitle": "No expenses logged yet",
+      "emptyDescription": "Add any out-of-pocket errand purchases above with their receipts.",
+      "listAria": "Logged task expenses",
+      "receiptPrefix": "Receipt: {{name}}",
+      "noReceipt": "No receipt attached",
+      "removeExpenseAria": "Remove expense {{description}}",
+      "readinessAria": "Submission readiness checklist",
+      "stepsReadiness": "Steps: {{completed}}/{{total}}",
+      "proofReadiness": "Proof photo: {{status}}",
+      "attached": "Attached",
+      "required": "Required",
+      "expenseCount_one": "{{count}} expense",
+      "expenseCount_other": "{{count}} expenses",
+      "submitSubmitted": "Submitted — Pending Client Review",
+      "submitCta": "Submit for Client Review",
+      "errors": {
+        "receiptType": "Receipts must be a PNG, JPG, WebP image, or PDF.",
+        "receiptSize": "Receipt file must be 10 MB or smaller.",
+        "descriptionRequired": "Enter a short description for this expense.",
+        "amountInvalid": "Enter a valid amount greater than {{min}}.",
+        "amountMax": "Single expense cannot exceed {{max}}.",
+        "missingStepsOnly_one": "Before submitting, please confirm the remaining {{count}} checklist step.",
+        "missingStepsOnly_other": "Before submitting, please confirm the remaining {{count}} checklist steps.",
+        "missingProofOnly": "Before submitting, please attach a proof of completion photo.",
+        "missingStepsAndProof_one": "Before submitting, please confirm the remaining {{count}} checklist step and attach a proof of completion photo.",
+        "missingStepsAndProof_other": "Before submitting, please confirm the remaining {{count}} checklist steps and attach a proof of completion photo."
+      },
+      "mock": {
+        "exp-1": "Fresh Market Groceries",
+        "exp-2": "Care Pharmacy Items"
+      }
+    },
+    "reviewModal": {
+      "title": "Review Submission for {{code}}",
+      "subtitle": "Confirm your completion details before sending to the client for review.",
+      "closeAria": "Close submission review dialog",
+      "completedSteps": "Completed Steps",
+      "confirmedCount": "{{completed}} / {{total}} confirmed",
+      "proofPhoto": "Proof Photo",
+      "attachedFallback": "Attached",
+      "reimbursableExpenses": "Reimbursable Expenses ({{count}})",
+      "completionNotes": "Completion Notes",
+      "previewNoticePrefix": "Frontend preview mode: confirming updates local UI state to",
+      "previewNoticeStatus": "Pending Client Review",
+      "previewNoticeSuffix": "without calling a backend API.",
+      "backToEdit": "Back to Edit",
+      "confirmSubmit": "Confirm & Submit"
+    }
+  },
+  "earningsSettlements": {
+    "header": {
+      "title": "Earnings & Settlements",
+      "subtitle": "Separate view of recorded earnings, amounts due for settlement, and paid-out funds.",
+      "exportStatement": "Export Statement",
+      "exportNotice_one": "Downloaded sample CSV statement with {{count}} settlement (generated locally from illustrative data).",
+      "exportNotice_other": "Downloaded sample CSV statement with {{count}} settlements (generated locally from illustrative data).",
+      "dismissExportAria": "Dismiss export confirmation"
+    },
+    "summary": {
+      "ariaLabel": "Earnings summary",
+      "recordedEarnings": "Recorded Earnings",
+      "recordedDescription": "Logged task fees + approved expenses",
+      "duePending": "Due/Pending Settlement",
+      "awaitingNextBatch": "Awaiting next payout batch",
+      "paidOut": "Actually Paid Out",
+      "settledToBank": "Settled to bank {{account}}"
+    },
+    "history": {
+      "heading": "Settlement history",
+      "subtitle": "Review payout status and task references.",
+      "filterAria": "Filter settlements by status",
+      "filters": {
+        "all": "All",
+        "pending": "Due",
+        "paid": "Paid Out"
+      },
+      "searchLabel": "Search settlements by ID, date, or task reference",
+      "searchPlaceholder": "Search by settlement ID, date, or task...",
+      "clearSearchAria": "Clear search query",
+      "sortNewest": "Sort: Newest",
+      "sortAmount": "Sort: Highest Amount",
+      "emptyTitle": "No matching settlements",
+      "emptyDescription": "No settlements match your current filter or search query. Try adjusting your criteria to see all records.",
+      "clearFilters": "Clear filters",
+      "columns": {
+        "settlement": "Settlement",
+        "date": "Date",
+        "amount": "Amount",
+        "status": "Status",
+        "inspect": "Inspect"
+      },
+      "completedTasks_one": "{{count}} completed task",
+      "completedTasks_other": "{{count}} completed tasks",
+      "selected": "Selected",
+      "viewBreakdown": "View breakdown"
+    },
+    "breakdown": {
+      "heading": "How your earnings add up",
+      "subtitleSingle": "Breakdown for {{id}} ({{date}}).",
+      "subtitleAll": "A transparent breakdown of each settlement.",
+      "allSettlements": "All settlements",
+      "taskPayments": "Task payments",
+      "approvedExpenses": "Approved expenses",
+      "adjustments": "Adjustments",
+      "settlementTotal": "Settlement total",
+      "totalEarnings": "Total earnings",
+      "includedTasks": "Included tasks ({{count}})",
+      "illustrativeTitle": "Illustrative figures",
+      "illustrativeDescription": "Amounts and dates are sample data. Actual payout timing depends on the platform's settlement rules.",
+      "viewSettings": "View profile & payment settings"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending"
+    },
+    "payoutModal": {
+      "eyebrow": "Assistant Payout Account",
+      "title": "Profile & Payment Settings",
+      "closeAria": "Close payout settings dialog",
+      "primary": "Primary",
+      "accountHolder": "Account holder:",
+      "endingIn": "Ending in {{account}} · Currency: {{currency}}",
+      "settlementSchedule": "Settlement Schedule",
+      "nextScheduledBatch": "Next scheduled batch: {{date}}",
+      "previewNotice": "Read-only preview using sample account data. Bank account updates and payout verification will connect to the Profile & Settings page once integrated with the Meshwari application.",
+      "profileSettings": "Profile & Settings",
+      "done": "Done"
+    },
+    "csv": {
+      "headers": {
+        "settlementId": "Settlement ID",
+        "date": "Date",
+        "completedTasks": "Completed Tasks",
+        "taskPayments": "Task Payments (USD)",
+        "approvedExpenses": "Approved Expenses (USD)",
+        "adjustments": "Adjustments (USD)",
+        "netAmount": "Net Amount (USD)",
+        "status": "Status",
+        "payoutReference": "Payout Reference"
+      }
+    },
+    "mock": {
+      "payoutAccount": {
+        "accountHolder": "Sara M.",
+        "bankName": "Local Bank Transfer",
+        "payoutCadence": "Bi-weekly settlement batches (1st and 15th of each month)"
+      },
+      "payoutReferences": {
+        "pendingNextBatch": "Pending next batch",
+        "bankAccount": "Bank {{account}}"
+      },
+      "adjustmentNotes": {
+        "SET-1051": "Platform fee reconciliation ({{amount}})",
+        "SET-1048": "Receipt rounding correction ({{amount}})"
+      },
+      "tasks": {
+        "TSK-4821": "Document drop-off — Municipal Office",
+        "TSK-4816": "Pharmacy pickup & home delivery",
+        "TSK-4790": "Grocery & household essentials run",
+        "TSK-4784": "Express parcel collection",
+        "TSK-4779": "Clinic queue & paperwork assistance",
+        "TSK-4771": "Dry-cleaning pickup & drop-off",
+        "TSK-4745": "Airport luggage pickup & handoff",
+        "TSK-4738": "Office supplies & printing errand",
+        "TSK-4731": "Hardware store pickup",
+        "TSK-4725": "University transcript collection",
+        "TSK-4719": "Bakery & gift delivery",
+        "TSK-4698": "Weekly produce market shopping",
+        "TSK-4690": "Bank branch check deposit errand",
+        "TSK-4684": "Electronics repair drop-off",
+        "TSK-4677": "Prescription refill & delivery"
+      }
+    }
+  },
+  "bookingPayment": {
+    "page": {
+      "title": "Complete your payment",
+      "subtitle": "Your task is complete. Transfer the amount via Sham Cash and upload your transfer receipt below."
+    },
+    "amountDue": {
+      "title": "Amount due",
+      "forTask": "For completed task",
+      "finalAmount": "Final amount for this task",
+      "demoValue": "Demo value",
+      "totalToPay": "Total to pay",
+      "lineItemNotice": "Task purchases and the assistant's service fee are separate line items. The total shown is an example and should match the final amount from the booking.",
+      "lineItems": {
+        "serviceFee": {
+          "label": "Assistant service fee",
+          "description": "Agreed fee for the task"
+        },
+        "purchases": {
+          "label": "Purchases",
+          "description": "Based on submitted store receipt"
+        },
+        "expenses": {
+          "label": "Approved expenses",
+          "description": "Reviewed and approved"
+        }
+      }
+    },
+    "bookingDetails": {
+      "title": "Booking details",
+      "subtitle": "You're paying for this completed task.",
+      "bookingReference": "Booking reference",
+      "completedOn": "Completed on",
+      "completedOnDemo": "Today · 2:45 PM",
+      "viewTaskDetails": "View task details",
+      "assistant": {
+        "serviceCategory": "Shopping Assistance",
+        "verifiedLabel": "Verified assistant"
+      }
+    },
+    "methods": {
+      "title": "How would you like to pay?",
+      "subtitle": "Choose one of the two available payment methods.",
+      "countBadge": "{{count}} methods",
+      "radioGroupLabel": "Payment methods",
+      "selected": "Selected",
+      "payLater": "Pay later · Return to bookings",
+      "shamCash": {
+        "title": "Sham Cash",
+        "badge": "Wallet transfer",
+        "description": "Transfer the exact amount from your Sham Cash wallet and upload the receipt for verification.",
+        "submitCta": "Submit payment proof",
+        "stepTitle": "Transfer to Meshwari's Sham Cash wallet",
+        "stepSubtitle": "Use the account details configured by Meshwari.",
+        "accountHolderLabel": "Account holder",
+        "accountHolderValue": "Meshwari Payments",
+        "demoBadge": "Demo",
+        "accountNumberLabel": "Sham Cash account number",
+        "copyAccountAria": "Copy Sham Cash account number",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyRef": "Copy ref",
+        "copiedRef": "Copied ref",
+        "accountCopiedSr": "Sham Cash account number copied to clipboard.",
+        "referenceCopiedSr": "Booking reference copied to clipboard.",
+        "qrTitle": "QR preview",
+        "qrDemoOnly": "Demo only",
+        "qrAria": "Demo Sham Cash QR code preview",
+        "steps": {
+          "step1Prefix": "Open the official Sham Cash app and transfer",
+          "step1Suffix": "to the configured wallet.",
+          "step2Prefix": "If supported, add reference",
+          "step2Suffix": "to the transfer note to help identify your payment.",
+          "step3": "Return here and upload your transfer receipt. Your payment stays pending until the received amount is verified."
+        },
+        "upload": {
+          "label": "Transfer receipt",
+          "required": "(required)",
+          "formatsHint": "PNG, JPG, up to 5MB",
+          "dropPrompt": "Drag and drop your Sham Cash receipt here",
+          "dropSubprompt": "or choose a screenshot from your device",
+          "chooseFile": "Choose file",
+          "readyToSubmit": "Ready to submit",
+          "replace": "Replace",
+          "removeAria": "Remove uploaded receipt",
+          "errorType": "Please upload a PNG, JPG, WebP, or PDF receipt file.",
+          "errorSize": "Receipt file must be 5 MB or smaller.",
+          "errorMissing": "Please upload your Sham Cash transfer receipt before submitting.",
+          "browse": "Browse",
+          "chooseFileBtn": "Choose File",
+          "noFileChosen": "No file chosen"
+        },
+        "referenceInput": {
+          "label": "Transfer reference",
+          "optional": "(optional)",
+          "placeholder": "Enter transaction ID if shown in Sham Cash"
+        },
+        "safetyTipLabel": "Safety tip:",
+        "safetyTip": "Meshwari will never ask for your Sham Cash password or one-time verification code. Only use the official app and the wallet details shown in your live account."
+      },
+      "cash": {
+        "title": "Cash to Assistant",
+        "badge": "Cash handoff",
+        "description": "Pay the exact total in cash directly to your assistant and confirm handoff for your booking record.",
+        "submitCta": "Confirm cash payment",
+        "stepTitle": "Pay cash directly to {{name}}",
+        "stepSubtitle": "Hand over the exact total in person and record the handoff below.",
+        "steps": {
+          "step1Prefix": "Review the itemized total of",
+          "step1Middle": "with",
+          "step2": "Pay the full amount in cash directly upon delivery or task completion.",
+          "step3Prefix": "Confirm below so both you and your assistant have matching payment records for"
+        },
+        "noteLabel": "Handoff note",
+        "optional": "(optional)",
+        "notePlaceholder": "e.g., Paid in full at building entrance",
+        "confirmPrefix": "I confirm that I have paid or arranged to pay",
+        "confirmMiddle": "in cash to",
+        "errorConfirm": "Please confirm the cash handoff checkbox before continuing.",
+        "safetyTipLabel": "Safety tip:",
+        "safetyTip": "Always confirm your cash handoff inside Meshwari right after paying your assistant so your booking record and receipt remain accurate."
+      }
+    },
+    "submission": {
+      "shamCashTitle": "Payment proof submitted",
+      "cashTitle": "Cash handoff recorded",
+      "bookingSubmittedAt": "Booking {{ref}} · Submitted at {{time}}",
+      "pendingDemoBadge": "Pending verification · Demo",
+      "methodLabel": "Payment method",
+      "shamCashMethodValue": "Sham Cash (Wallet transfer)",
+      "cashMethodValue": "Cash to Assistant",
+      "amountLabel": "Amount",
+      "uploadedReceiptLabel": "Uploaded receipt",
+      "transferReferenceLabel": "Transfer reference",
+      "handoffNoteLabel": "Handoff note",
+      "demoNoticeTitle": "Demo preview notice:",
+      "demoNoticeBody": "This is a frontend demonstration. No real payment or backend verification has been processed yet.",
+      "editDetails": "Edit payment details",
+      "viewConfirmation": "View payment confirmation",
+      "returnBookings": "Return to bookings"
+    },
+    "taskModal": {
+      "statusPrefix": "{{status}} · {{ref}}",
+      "title": "Weekly grocery & pharmacy pickup",
+      "pickupLabel": "Pickup",
+      "pickupLocation": "Al-Shahbaa Fresh Market & Al-Razi Pharmacy",
+      "dropoffLabel": "Drop-off",
+      "dropoffLocation": "Al-Furqan District, Building 14",
+      "timing": "Today · 1:20 PM → Today · 2:45 PM (1h 25m)",
+      "purchasesHeading": "Submitted store purchases (Demo)",
+      "items": {
+        "item1": "Fresh produce & dairy bundle",
+        "item2": "Pharmacy wellness essentials"
+      },
+      "notes": "All 7 requested items picked up with printed store receipt verified.",
+      "backToPayment": "Back to payment"
+    }
+  },
+  "paymentComplete": {
+    "page": {
+      "title": "Payment complete"
+    },
+    "banner": {
+      "ariaLabel": "Payment confirmation status",
+      "title": "Payment successful",
+      "receiptMeta": "Receipt {{receiptNumber}} · {{paymentDate}}"
+    },
+    "review": {
+      "heading": "How was your experience with {{name}}?",
+      "subtitle": "Your rating helps other customers choose with confidence.",
+      "optionalBadge": "Optional",
+      "taskCompleted": "Task completed",
+      "serviceBookingMeta": "{{service}} · Booking {{ref}}",
+      "overallLabel": "Overall experience",
+      "ratingGroupLabel": "Overall experience rating",
+      "starAria_one": "{{count}} star — {{label}}",
+      "starAria_other": "{{count}} stars — {{label}}",
+      "ratingScaleHint": "(1 is poor, 5 is excellent)",
+      "selectRatingPrompt": "Select a rating",
+      "selectRatingHint": "1 is poor, 5 is excellent.",
+      "clearRating": "Clear rating",
+      "ratings": {
+        "1": "Poor",
+        "2": "Fair",
+        "3": "Good",
+        "4": "Very good",
+        "5": "Excellent"
+      },
+      "commentLabel": "Comment",
+      "commentPlaceholder": "What went well? What could be better?",
+      "commentHelp": "You can submit just a star rating.",
+      "privacyNotice": "Your rating and any comment you submit may appear on {{name}}'s profile. Please don't include private information.",
+      "privacyFallbackName": "your assistant",
+      "submitCta": "Submit review",
+      "submittingCta": "Submitting...",
+      "skipCta": "Skip for now",
+      "errorNoRating": "Please select a star rating between 1 and 5 before submitting your review.",
+      "errorSubmitFailed": "Unable to save your review right now. Your comment has been preserved.",
+      "submitted": {
+        "title": "Thank you for your feedback",
+        "localPreviewBadge": "Local preview",
+        "body": "Your rating for {{name}} has been captured locally at {{time}}.",
+        "noComment": "Star rating submitted without a written comment.",
+        "backToBookings": "Back to My Bookings",
+        "editReview": "Edit review"
+      },
+      "skipped": {
+        "title": "Review skipped for now",
+        "body": "No problem. You can rate your experience with {{name}} anytime later from your booking history.",
+        "goToBookings": "Go to My Bookings",
+        "writeInstead": "Write a review instead"
+      }
+    },
+    "receipt": {
+      "title": "Receipt summary",
+      "subtitle": "Keep this reference for your records.",
+      "bookingReference": "Booking reference",
+      "copyRefAria": "Copy booking reference",
+      "copiedRefAria": "Booking reference copied",
+      "copyRefTitle": "Copy reference",
+      "copiedTitle": "Copied",
+      "service": "Service",
+      "serviceName": "Shopping Assistance",
+      "assistant": "Assistant",
+      "paymentDate": "Payment date",
+      "paymentDateValue": "Nov 29, 2026",
+      "totalPaid": "Total paid",
+      "previewNote": "These amounts are example data for the design preview.",
+      "downloadCta": "Download receipt",
+      "downloadedFeedback": "Receipt downloaded",
+      "downloadRequestedFeedback": "Receipt download requested",
+      "downloadUnavailable": "Receipt unavailable for download.",
+      "downloadError": "Could not generate receipt file.",
+      "txt": {
+        "header": "MESHWARI — PAYMENT RECEIPT",
+        "receiptNumber": "Receipt Number",
+        "status": "Status",
+        "bookingReference": "Booking Reference",
+        "service": "Service",
+        "assistant": "Assistant",
+        "paymentDate": "Payment Date",
+        "breakdownHeading": "COST BREAKDOWN",
+        "totalPaid": "TOTAL PAID",
+        "note": "Note"
+      }
+    },
+    "states": {
+      "loadingAria": "Loading payment confirmation",
+      "errorTitle": "Unable to load payment details",
+      "errorFallback": "We could not retrieve your receipt right now. Please try again in a moment.",
+      "emptyTitle": "No payment receipt found",
+      "emptyDescription": "This booking does not have a completed payment receipt yet.",
+      "backToBookings": "Back to My Bookings"
+    }
+  },
+  "customerNotifications": {
+    "page": {
+      "title": "Notifications",
+      "subtitle": "Stay up to date with your requests, bookings, and payments — all in one place.",
+      "unreadPill": "{{count}} unread",
+      "markAllRead": "Mark all as read",
+      "markAllReadAria": "Mark all notifications as read"
+    },
+    "toolbar": {
+      "cardTitle": "All notifications",
+      "cardSubtitle": "Important updates about your Meshwari activity.",
+      "totalAria": "{{count}} total notifications",
+      "searchLabel": "Search notifications",
+      "searchPlaceholder": "Search notifications, booking IDs, or assistants...",
+      "clearSearchAria": "Clear search query",
+      "tabsLabel": "Notification read status",
+      "tabs": {
+        "all": "All",
+        "unread": "Unread"
+      },
+      "categoriesLabel": "Filter notifications by type",
+      "categories": {
+        "all": "All types",
+        "action": "Action needed",
+        "bookings": "Bookings",
+        "payments": "Payments",
+        "support": "Support & Account"
+      }
+    },
+    "groups": {
+      "today": "TODAY",
+      "earlier": "EARLIER",
+      "updateCount_one": "{{count}} update",
+      "updateCount_other": "{{count}} updates"
+    },
+    "item": {
+      "unreadSr": "Unread notification",
+      "confirmedDemo": "Confirmed (Demo)",
+      "markRead": "Mark read",
+      "markUnread": "Unread",
+      "markReadAria": "Mark \"{{title}}\" as read",
+      "markUnreadAria": "Mark \"{{title}}\" as unread"
+    },
+    "empty": {
+      "caughtUpTitle": "You're all caught up",
+      "caughtUpDescription": "You have no unread notifications right now. Switch back to All to review earlier booking and payment updates.",
+      "caughtUpCta": "View all notifications",
+      "filteredTitle": "No matching notifications found",
+      "filteredDescription": "Try adjusting your search keywords or clearing your active category filter to see more updates.",
+      "filteredCta": "Reset filters"
+    },
+    "footer": {
+      "showingFiltered": "Showing {{visible}} of {{total}} notifications",
+      "showingAll_one": "Showing {{count}} notification",
+      "showingAll_other": "Showing {{count}} notifications",
+      "backToTop": "Back to top"
+    },
+    "drawer": {
+      "closeAria": "Close notification details",
+      "serviceLabel": "Service",
+      "assistantLabel": "Assistant",
+      "scheduleLabel": "Schedule",
+      "feeSummaryTitle": "Fee summary",
+      "timelineTitle": "Task progress",
+      "close": "Close",
+      "confirmedInDemo": "Confirmed in demo",
+      "alreadyConfirmed": "Already confirmed"
+    },
+    "toast": {
+      "markedRead": "Notification marked as read.",
+      "markedUnread": "Notification marked as unread.",
+      "allMarkedRead": "All notifications marked as read.",
+      "demoUpdated": "{{action}} — local demo state updated.",
+      "undo": "Undo",
+      "dismissAria": "Dismiss notification message"
+    },
+    "items": {
+      "offer2048": {
+        "title": "Maya accepted your request",
+        "description": "Review the final service fee to confirm booking #MW-2048.",
+        "timestamp": "2 min ago",
+        "badgeLabel": "Action needed",
+        "actionLabel": "Review offer",
+        "detail": {
+          "eyebrow": "Offer awaiting confirmation",
+          "summary": "Assistant Maya K. accepted your Grocery & Pharmacy Run request and submitted the final service quote for your approval.",
+          "serviceType": "Grocery & Pharmacy Run",
+          "scheduledWindow": "Today • 5:30 PM – 6:30 PM",
+          "fee1Label": "Assistant service fee",
+          "fee2Label": "Priority delivery window",
+          "feeTotalLabel": "Estimated total",
+          "primaryCtaLabel": "Confirm offer (Demo)",
+          "demoNotice": "Frontend demo preview: confirming updates local UI state only until connected to the Meshwari bookings API."
+        }
+      },
+      "progress2045": {
+        "title": "Your task is in progress",
+        "description": "Maya started your shopping request. You can follow updates from your booking details.",
+        "timestamp": "18 min ago",
+        "badgeLabel": "Task update",
+        "actionLabel": "Track task",
+        "detail": {
+          "eyebrow": "Active task update",
+          "summary": "Your assistant checked in at the store and is currently picking up the items on your shopping list.",
+          "serviceType": "Personal Shopping",
+          "scheduledWindow": "In progress • Est. arrival 4:45 PM",
+          "step1Label": "Request confirmed",
+          "step1Time": "3:50 PM",
+          "step2Label": "Assistant arrived at store",
+          "step2Time": "4:12 PM",
+          "step3Label": "Shopping & checkout in progress",
+          "step3Time": "Now",
+          "step4Label": "Drop-off at your address",
+          "step4Time": "Est. 4:45 PM",
+          "primaryCtaLabel": "Open booking details",
+          "demoNotice": "Live tracking coordinates will connect once the Meshwari backend feed is integrated."
+        }
+      },
+      "receipt1983": {
+        "title": "Your payment receipt is ready",
+        "description": "Payment for booking #MW-1983 is complete. Your receipt is ready to view.",
+        "timestamp": "Yesterday • 4:42 PM",
+        "badgeLabel": "Payment complete",
+        "actionLabel": "View receipt",
+        "detail": {
+          "eyebrow": "Completed payment summary",
+          "summary": "Your payment for Document Pickup & Delivery (#MW-1983) was recorded successfully.",
+          "serviceType": "Document Pickup & Delivery",
+          "scheduledWindow": "Completed • Yesterday at 4:40 PM",
+          "fee1Label": "Service fee",
+          "fee2Label": "Platform protection",
+          "feeTotalLabel": "Total paid",
+          "primaryCtaLabel": "View payment receipt",
+          "demoNotice": "Receipt data shown here is local mock data for frontend review."
+        }
+      },
+      "reminder2051": {
+        "title": "Your task starts tomorrow",
+        "description": "Your Pickup & Drop-off booking is scheduled for 10:30 AM.",
+        "timestamp": "Yesterday • 9:00 AM",
+        "badgeLabel": "Reminder",
+        "actionLabel": "View booking",
+        "detail": {
+          "eyebrow": "Upcoming schedule reminder",
+          "summary": "Please make sure your parcel is ready for handoff 10 minutes before the scheduled pickup window.",
+          "serviceType": "Pickup & Drop-off",
+          "scheduledWindow": "Tomorrow • 10:30 AM",
+          "primaryCtaLabel": "View booking details",
+          "demoNotice": "Calendar sync and reschedule actions will connect to the bookings API upon integration."
+        }
+      },
+      "support431": {
+        "title": "Support replied to your message",
+        "description": "We replied to support ticket #SUP-431. Open it to read the response.",
+        "timestamp": "Monday • 11:15 AM",
+        "badgeLabel": "Support",
+        "actionLabel": "Read reply",
+        "detail": {
+          "eyebrow": "Meshwari Support • Ticket #SUP-431",
+          "summary": "Hi Sara — we reviewed your inquiry about adjusting delivery instructions after booking confirmation. You can update drop-off notes anytime before your assistant marks the task in progress.",
+          "serviceType": "Customer Support Inquiry",
+          "scheduledWindow": "Updated Monday • 11:15 AM",
+          "primaryCtaLabel": "Open support center",
+          "demoNotice": "Full messaging threads will connect to the Support center backend when available."
+        }
+      },
+      "verifiedAccount": {
+        "title": "Your profile is verified",
+        "description": "Your identity verification is complete. You can continue using Meshwari services.",
+        "timestamp": "May 12 • 2:10 PM",
+        "badgeLabel": "Completed",
+        "actionLabel": "View profile",
+        "detail": {
+          "eyebrow": "Trust & Safety verification",
+          "summary": "Your customer profile now carries a verified status, enabling faster booking confirmations with trusted Meshwari assistants.",
+          "serviceType": "Account Verification",
+          "scheduledWindow": "Verified on May 12 • 2:10 PM",
+          "primaryCtaLabel": "Go to profile",
+          "demoNotice": "Account verification status is synced with your Customer Profile & Support settings."
+        }
+      },
+      "cancelled1870": {
+        "title": "Booking #MW-1870 was cancelled",
+        "description": "The booking was cancelled. Check the booking details for any applicable refund update.",
+        "timestamp": "May 10 • 5:32 PM",
+        "badgeLabel": "Booking update",
+        "actionLabel": "View details",
+        "detail": {
+          "eyebrow": "Cancellation summary",
+          "summary": "Booking #MW-1870 was cancelled before task start. No cancellation fee was applied to your account.",
+          "serviceType": "Pharmacy Errand",
+          "scheduledWindow": "Cancelled May 10 • 5:32 PM",
+          "primaryCtaLabel": "Review booking record",
+          "demoNotice": "Refund status details will be populated from the payments service upon backend integration."
+        }
+      },
+      "confirmed1864": {
+        "title": "Your booking is confirmed",
+        "description": "Your request with Maya is confirmed for Friday at 4:00 PM.",
+        "timestamp": "May 9 • 3:05 PM",
+        "badgeLabel": "Confirmed",
+        "actionLabel": "View booking",
+        "detail": {
+          "eyebrow": "Booking confirmation",
+          "summary": "Maya K. is scheduled for your Home Supplies Errand on Friday at 4:00 PM. You will receive a reminder before the task begins.",
+          "serviceType": "Home Supplies Errand",
+          "scheduledWindow": "Friday • 4:00 PM",
+          "primaryCtaLabel": "Open booking details",
+          "demoNotice": "Booking details link directly to your booking tracking view."
+        }
+      }
+    }
+  }
+}

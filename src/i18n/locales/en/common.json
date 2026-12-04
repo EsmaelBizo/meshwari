@@ -1,0 +1,183 @@
+{
+  "brand": {
+    "name": "Meshwari",
+    "homeAriaLabel": "Meshwari home",
+    "taglinePublic": "Verified hourly personal assistance.",
+    "taglineCustomer": "Trusted personal assistance on demand.",
+    "copyright": "© {{year}} Meshwari. {{tagline}}",
+    "legalCopyright": "© {{year}} Meshwari Technologies Ltd. All rights reserved."
+  },
+  "language": {
+    "label": "Language",
+    "switcherLabel": "Language selection",
+    "switchTo": "Switch language to {{language}}",
+    "description": "Choose your preferred display language. Switching updates layout direction automatically.",
+    "english": "English",
+    "arabic": "العربية"
+  },
+  "theme": {
+    "label": "Appearance",
+    "modeLabel": "Theme mode",
+    "ariaLabel": "Color theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "optionAria": "{{mode}} theme",
+    "currentlyUsing": "Currently using {{mode}} mode.",
+    "descriptions": {
+      "light": "Bright, crisp surfaces for daytime clarity.",
+      "dark": "Deep green-tinted charcoal surfaces for low-light comfort.",
+      "system": "Automatically follows your device appearance setting."
+    }
+  },
+  "nav": {
+    "mainLabel": "Main navigation",
+    "mobileLabel": "Mobile navigation",
+    "footerLabel": "Footer navigation",
+    "legalLabel": "Legal links",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "services": "Services",
+    "howItWorks": "How It Works",
+    "trustSafety": "Trust & Safety",
+    "becomeAssistant": "Become an Assistant",
+    "logIn": "Log in",
+    "getStarted": "Get Started",
+    "signOut": "Sign out",
+    "home": "Home",
+    "myBookings": "My Bookings",
+    "support": "Support",
+    "findAssistants": "Find Assistants",
+    "dashboard": "Dashboard",
+    "activeTasks": "Active Tasks",
+    "completionExpenses": "Completion & Expenses",
+    "earnings": "Earnings",
+    "profileSupport": "Profile & Support",
+    "profileSettings": "Profile & Settings",
+    "switchToAssistant": "Switch to Assistant Portal",
+    "switchToCustomer": "Switch to Customer Portal",
+    "publicHome": "Public Home",
+    "createNewRequest": "Create New Request",
+    "customerNav": "Customer navigation",
+    "assistantNav": "Assistant navigation",
+    "assistantRoleBadge": "Assistant",
+    "customerRoleLabel": "Customer account",
+    "verifiedAssistantRole": "Verified Assistant",
+    "needHelp": "Need Help?"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "customer": {
+      "n1Title": "Maya Collins started your grocery run",
+      "n1Time": "12m ago",
+      "n2Title": "Booking #MW-4821 confirmed for today",
+      "n2Time": "45m ago",
+      "n3Title": "3 verified assistants available in your area",
+      "n3Time": "2h ago"
+    },
+    "assistant": {
+      "n1Title": "New errand offer: Local Market Grocery Run ({{amount}})",
+      "n1Time": "5m ago",
+      "n2Title": "Task #TSK-1008 reminder: Drop-off window closes in 35m",
+      "n2Time": "18m ago",
+      "n3Title": "Next payout batch ({{amount}}) scheduled for Dec 1",
+      "n3Time": "3h ago"
+    },
+    "viewAll": "View all notifications"
+  },
+  "legal": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "help": "Help Center"
+  },
+  "onboardingBar": {
+    "ariaLabel": "Application progress",
+    "stepCounter": "Step {{current}} of {{total}}",
+    "stepValueText": "Step {{current}} of {{total}}: {{label}}",
+    "stepFallback": "Step {{number}}",
+    "stepTooltip": "Step {{number}}: {{label}}",
+    "steps": {
+      "1": "Account creation",
+      "2": "Personal info",
+      "3": "Identity verification",
+      "4": "Services & skills",
+      "5": "Work area & availability",
+      "6": "Application status"
+    }
+  },
+  "actions": {
+    "save": "Save",
+    "saveChanges": "Save changes",
+    "cancel": "Cancel",
+    "close": "Close",
+    "closeModal": "Close modal",
+    "confirm": "Confirm",
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "submit": "Submit",
+    "edit": "Edit",
+    "delete": "Delete",
+    "remove": "Remove",
+    "reset": "Reset",
+    "clearAll": "Clear all",
+    "viewAll": "View all",
+    "learnMore": "Learn more",
+    "tryAgain": "Try again",
+    "done": "Done",
+    "loading": "Loading...",
+    "optional": "Optional"
+  },
+  "status": {
+    "pending": "Pending",
+    "confirmed": "Confirmed",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "underReview": "Under Review",
+    "approved": "Approved",
+    "verified": "Verified",
+    "available": "Available",
+    "busy": "Busy",
+    "offline": "Offline",
+    "online": "Online",
+    "paid": "Paid",
+    "scheduled": "Scheduled",
+    "processing": "Processing"
+  },
+  "days": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "description": "The Meshwari page you're looking for doesn't exist or has been moved. Use the shortcuts below to jump right back in.",
+    "backHome": "Back to Home",
+    "customerDashboard": "Customer Dashboard",
+    "assistantDashboard": "Assistant Dashboard"
+  },
+  "errors": {
+    "network": "Unable to reach the Meshwari server. Check your connection and try again.",
+    "validation": "Please check your input and try again.",
+    "unauthorized": "Your session is invalid or expired. Please log in again.",
+    "forbidden": "Your account does not have permission to perform this action.",
+    "conflict": "This record already exists.",
+    "rateLimited": "Too many requests. Please wait a minute and try again.",
+    "server": "Something went wrong on our end. Please try again shortly.",
+    "generic": "The request could not be completed. Please try again."
+  }
+}

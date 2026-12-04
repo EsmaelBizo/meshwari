@@ -1,0 +1,143 @@
+{
+  "hero": {
+    "badge": "Your Personal Assistant, On Demand",
+    "titleLine1": "Delegate Your",
+    "titleLine2": "Daily Tasks",
+    "titleHighlight": "Save Your Time",
+    "subtitle": "Hire a trusted assistant to handle your errands, from shopping to deliveries — quickly and easily.",
+    "primaryCta": "Booking an Assistant",
+    "secondaryCta": "How it works",
+    "stats": {
+      "flexibleWindows": {
+        "value": "1–4 hrs",
+        "label": "Flexible windows"
+      },
+      "verifiedAssistants": {
+        "value": "100% ID",
+        "label": "Verified assistants"
+      },
+      "photoProof": {
+        "value": "Photo Proof",
+        "label": "Verified completion"
+      }
+    },
+    "liveCard": {
+      "ariaLabel": "Live task progress preview",
+      "statusLabel": "A task in progress now",
+      "caption": "Out of 2 booked hours under approved plan",
+      "progressLabel": "Verified Documented Progress",
+      "progressCompleted": "{{percent}}% Completed",
+      "activeTaskLabel": "ACTIVE TASK",
+      "activeTaskTitle": "Market Grocery & Pharmacy Run",
+      "assistantInitials": "A",
+      "assistantRole": "Assistant",
+      "assistantName": "Ahmad K."
+    }
+  },
+  "services": {
+    "title": "Delegate your daily errands",
+    "titleHighlight": "booked by the hour.",
+    "subtitle": "Whether it is a quick market run, an urgent pickup, or several stops in a single window, assign a verified personal assistant with clear scheduling and real-time completion proof.",
+    "items": {
+      "pickup-dropoff": {
+        "code": "SERVICE / 01",
+        "title": "Pickup & Drop-off",
+        "description": "Have an item collected and handed over to the person or location you specify.",
+        "proofText": "Photo proof upon handoff",
+        "ctaLabel": "Schedule"
+      },
+      "shopping-errands": {
+        "code": "SERVICE / 02",
+        "title": "Shopping & Errands",
+        "description": "Send your shopping list, and let your assistant handle the rest—from groceries to daily essentials.",
+        "proofText": "Itemized list & receipt verification",
+        "ctaLabel": "Schedule"
+      },
+      "multiple-tasks": {
+        "code": "SERVICE / 03",
+        "title": "Multiple tasks, one booking.",
+        "description": "Bring compatible errands together in a single booking with one personal assistant.",
+        "proofText": "Photo proof upon handoff",
+        "ctaLabel": "Schedule"
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "How Meshwari works",
+    "subtitle": "Four structured steps to delegate your daily errands by the hour and get verified results.",
+    "steps": {
+      "step-01": {
+        "stepBadge": "STEP 01",
+        "title": "Set Task & Hours",
+        "description": "Choose shopping, pickup, or bundled errands. List your instructions, preferred schedule, and hourly window upfront."
+      },
+      "step-02": {
+        "stepBadge": "STEP 02",
+        "title": "Match & Assign",
+        "description": "Your request is matched with an identity-verified personal assistant available in your area and selected time block."
+      },
+      "step-03": {
+        "stepBadge": "STEP 03",
+        "title": "Confirm Booking",
+        "description": "Review the task checklist, duration, and agreed budget before confirming—keeping every detail transparent for both sides."
+      },
+      "step-04": {
+        "stepBadge": "STEP 04",
+        "title": "Track & Verify Proof",
+        "description": "Follow status updates from start to finish and receive photo proof, receipts, and a completion summary upon handoff."
+      }
+    },
+    "visuals": {
+      "step01Time": "10:00 AM",
+      "step01Slot": "2 Hours Slot",
+      "step02Initials": "SK",
+      "step02Name": "Samer K.",
+      "step02Verified": "ID Verified",
+      "step03BookingLabel": "Booking",
+      "step03BookingCode": "#MSW-48",
+      "step03Locked": "Locked",
+      "step03Confirmed": "Scope & Time Confirmed",
+      "step04Purchased": "Items Purchased",
+      "step04Receipt": "Receipt Uploaded",
+      "step04Done": "Done",
+      "step04PhotoProof": "Photo Proof",
+      "step04Verified": "Verified"
+    }
+  },
+  "trustSafety": {
+    "title": "Trust comes first,",
+    "titleHighlight": "on every errand.",
+    "subtitle": "When you hand a task or a belonging to someone else, everything should be clear and tracked.",
+    "features": {
+      "verified-assistants": {
+        "title": "Identity-verified assistants",
+        "description": "No assistant joins the platform before their identity is verified and their application is reviewed by our team."
+      },
+      "clear-task": {
+        "title": "A clear task",
+        "description": "The task, time and budget are all set before your assistant starts."
+      },
+      "proof-of-completion": {
+        "title": "Proof of completion",
+        "description": "Photos and a short report after every task, so you know what was actually done."
+      },
+      "clear-booking-status": {
+        "title": "Clear booking status",
+        "description": "Follow your booking from confirmation all the way to completion."
+      },
+      "support": {
+        "title": "Support when you need it",
+        "description": "If something goes wrong, reach out to support or open a dispute on your booking."
+      }
+    }
+  },
+  "runnerCta": {
+    "badge": "Join the Meshwari community",
+    "titleLine1": "Ready to put your skills",
+    "titleLine2": "to work?",
+    "titleHighlight": "Become a Runner.",
+    "joinCta": "Join as a Runner",
+    "joinAriaLabel": "Join as a Runner",
+    "exploreCta": "Explore Tasks"
+  }
+}

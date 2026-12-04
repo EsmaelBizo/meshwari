@@ -1,0 +1,374 @@
+{
+  "brand": {
+    "cloud": "Meshwari Cloud",
+    "console": "Admin Console",
+    "workspaceSection": "MAIN WORKSPACE"
+  },
+  "nav": {
+    "overview": "Executive Overview",
+    "operations": "Operations Management",
+    "financeQuality": "Finance & Quality",
+    "requestsBookings": "Requests & Bookings",
+    "requestsBookingsDesc": "Track and assign work",
+    "usersAssistants": "Users & Assistants",
+    "usersAssistantsDesc": "Accounts and verification",
+    "openSidebar": "Open admin navigation",
+    "closeSidebar": "Close admin navigation",
+    "accountMenu": "Admin account options",
+    "sessions": "Active Sessions",
+    "logoutOthers": "Sign out other devices",
+    "signOut": "Sign out"
+  },
+  "login": {
+    "badge": "Meshwari Operations & Governance",
+    "title": "Admin Console Sign In",
+    "subtitle": "Authenticate with an authorized administrator account to manage platform operations, user access, and quality oversight.",
+    "phoneLabel": "Administrator Phone",
+    "phonePlaceholder": "+963 9XX XXX XXX",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "rememberMe": "Keep me signed in on this device",
+    "submitIdle": "Sign in to Admin Console",
+    "submitLoading": "Verifying credentials...",
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "sessionExpired": "Your administrator session expired. Please sign in again.",
+    "nonAdminError": "Access denied. This portal is restricted to accounts with the ADMIN role.",
+    "invalidCredentials": "Invalid phone number or password.",
+    "securityNote": "Administrator sessions are protected by rotating refresh tokens and server-side role enforcement.",
+    "backToMain": "Return to Meshwari Website",
+    "validation": {
+      "phoneRequired": "Phone number is required.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "passwordRequired": "Password is required."
+    }
+  },
+  "unauthorized": {
+    "badge": "Restricted Area",
+    "title": "Administrator Access Required",
+    "description": "Your account is signed in as {{role}}, which does not have permission to access the Meshwari Admin Console.",
+    "returnWorkspace": "Return to My Workspace",
+    "switchAccount": "Sign in with Admin Account"
+  },
+  "sessionsModal": {
+    "title": "Administrator Sessions",
+    "subtitle": "Manage active refresh-token sessions for your administrator account.",
+    "loading": "Loading active sessions...",
+    "empty": "No active sessions returned by the server.",
+    "currentDevice": "Current session",
+    "createdAt": "Started",
+    "expiresAt": "Expires",
+    "logoutOthers": "Sign out all other devices",
+    "logoutOthersSuccess": "All other sessions have been signed out.",
+    "close": "Close"
+  },
+  "common": {
+    "exportCsv": "Export CSV",
+    "exportAnalytics": "Export Analytics",
+    "clearFilters": "Clear filters",
+    "previous": "Previous",
+    "nextPage": "Next Page",
+    "of": "of",
+    "showing": "Showing",
+    "results": "results",
+    "sampleBadge": "Sample data · Backend API pending",
+    "sampleRecords": "{{count}} sample records",
+    "sampleEntries": "{{count}} sample entries",
+    "close": "Close"
+  },
+  "overview": {
+    "breadcrumb": "Executive Overview",
+    "systemHealthy": "System Healthy · 99.98%",
+    "timeframes": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days"
+    },
+    "title": "Performance & Growth Overview",
+    "subtitle": "Cross-regional demand, fulfillment rates, and platform commission breakdown.",
+    "syncCycle": "Sync Cycle:",
+    "justUpdated": "Just updated",
+    "kpis": {
+      "totalRequests": "Total Order Requests",
+      "totalRequestsFoot": "Vol: 416 req/day avg",
+      "completed": "Fulfillment / Completed",
+      "completedFoot": "Success Rate: 94.2%",
+      "gmv": "Gross Booking Volume",
+      "gmvFoot": "Avg Basket: $48.0",
+      "netRevenue": "Platform Net Revenue",
+      "netRevenueFoot": "Take Rate: 20%"
+    },
+    "chart": {
+      "title": "Demand & Fulfillment Trajectory",
+      "badge": "Interactive Line Graph",
+      "subtitle": "Tracking daily inbound demand against fulfilled rides & errands.",
+      "inbound": "Inbound Requests",
+      "completed": "Completed Trips",
+      "peakNote": "Highest Peak: 582 requests/day on Damascus Central Corridor",
+      "latency": "Avg Match Latency: 2.1m",
+      "fullReport": "Full report"
+    },
+    "ledger": {
+      "title": "Recent Operations & Dispatches",
+      "subtitle": "Live transaction ledger with continuous matching, dispatch updates & fulfillment telemetry.",
+      "searchPlaceholder": "Search ID, courier, customer...",
+      "allStatuses": "All Statuses (84)",
+      "columns": {
+        "requestId": "REQUEST ID",
+        "service": "SERVICE CATEGORY",
+        "customer": "CUSTOMER & LOCATION",
+        "captain": "ASSIGNED CAPTAIN",
+        "value": "VALUE ($)",
+        "status": "STATUS"
+      },
+      "footerSummary": "Showing {{shown}} of {{total}} active orders today",
+      "sla": "96.8% On-Time SLA",
+      "empty": "No matching dispatches found for the selected filters."
+    }
+  },
+  "operations": {
+    "breadcrumb": "Operations Management",
+    "title": "Operations Management",
+    "subtitle": "Manage requests, user accounts, assistants, and service coverage in one place."
+  },
+  "requests": {
+    "sectionTitle": "Request control",
+    "sectionSubtitle": "Review active work, assign assistants, and manage every booking lifecycle.",
+    "samplePill": "Sample records · USD values",
+    "kpis": {
+      "all": "All requests",
+      "allFoot": "Last 30 days",
+      "awaiting": "Awaiting assignment",
+      "awaitingFoot": "Need an assistant",
+      "inProgress": "In progress",
+      "inProgressFoot": "Currently being fulfilled",
+      "completed": "Completed",
+      "completedFoot": "Successfully delivered"
+    },
+    "queue": {
+      "eyebrow": "REQUEST WORK QUEUE",
+      "title": "Requests & Bookings",
+      "subtitle": "Search, filter, and open a request to review its details.",
+      "searchPlaceholder": "Search ID, customer, assistant...",
+      "allStatuses": "All statuses",
+      "allServices": "All services",
+      "allAreas": "All areas",
+      "columns": {
+        "requestId": "REQUEST ID",
+        "customer": "CUSTOMER & LOCATION",
+        "service": "SERVICE CATEGORY",
+        "assistant": "ASSIGNED ASSISTANT",
+        "value": "VALUE (USD)",
+        "status": "STATUS"
+      },
+      "notAssigned": "Not assigned",
+      "footerPrefix": "Showing {{from}}–{{to}} of {{total}} requests",
+      "empty": "No requests match your current search or filter criteria."
+    },
+    "detail": {
+      "title": "Request Details — {{id}}",
+      "subtitle": "Read-only preview. Live booking mutations await backend booking endpoints.",
+      "customer": "Customer",
+      "area": "Service Area",
+      "service": "Service Category",
+      "assistant": "Assigned Assistant",
+      "value": "Estimated Value",
+      "status": "Current Status",
+      "createdAt": "Created",
+      "notes": "Task Summary",
+      "pendingApiNotice": "Booking assignment and status updates are disabled until the backend requests API is connected."
+    }
+  },
+  "users": {
+    "sectionTitle": "Users & Assistants",
+    "sectionSubtitle": "Find accounts, verify assistant applications, and manage access safely.",
+    "safetyPill": "Identity-sensitive actions require review",
+    "moderateById": "Moderate User by ID",
+    "kpis": {
+      "customers": "Customer accounts",
+      "customersFoot": "All registered customers",
+      "assistants": "Verified assistants",
+      "assistantsFoot": "Eligible to receive work",
+      "applications": "Applications to review",
+      "applicationsFoot": "Identity checks waiting for a decision",
+      "active": "Active accounts",
+      "activeFoot": "Customers and assistants"
+    },
+    "directory": {
+      "eyebrow": "ACCOUNT DIRECTORY",
+      "titles": {
+        "customers": "Customer accounts",
+        "assistants": "Assistant accounts",
+        "applications": "Assistant applications"
+      },
+      "subtitles": {
+        "customers": "Review customer account standing, activity, and access controls.",
+        "assistants": "Review assistant availability, verification, and performance context.",
+        "applications": "Open a request to review the assistant's identity documents before approving."
+      },
+      "tabs": {
+        "customers": "Customers",
+        "assistants": "Assistants",
+        "applications": "Applications"
+      },
+      "searchPlaceholder": "Search by name, ID, phone...",
+      "allStatuses": "All statuses",
+      "columns": {
+        "id": "ACCOUNT ID",
+        "user": "ACCOUNT",
+        "skills": "SKILLS / ROLE",
+        "area": "AREA",
+        "status": "ACCOUNT STATUS",
+        "verification": "VERIFICATION",
+        "actions": "ACTIONS"
+      },
+      "showing": "Showing {{count}} accounts",
+      "empty": "No accounts match the active filters."
+    },
+    "actions": {
+      "view": "Details",
+      "block": "Block",
+      "unban": "Unban"
+    },
+    "moderation": {
+      "directTitle": "Moderate User Account (Live API)",
+      "directSubtitle": "Execute PATCH /auth/block/:id or PATCH /auth/unban/:id with your ADMIN access token.",
+      "userIdLabel": "Target User ID (UUID or Account ID)",
+      "userIdPlaceholder": "e.g. 9f1c2e4a-...",
+      "blockTitle": "Block User Account",
+      "unbanTitle": "Unban User Account",
+      "blockConfirm": "Blocking {{name}} ({{id}}) will revoke access via PATCH /auth/block/:id.",
+      "unbanConfirm": "Unbanning {{name}} ({{id}}) will restore access via PATCH /auth/unban/:id.",
+      "confirmBlock": "Confirm Block",
+      "confirmUnban": "Confirm Unban",
+      "processing": "Applying...",
+      "blockSuccess": "User {{id}} has been blocked successfully.",
+      "unbanSuccess": "User {{id}} has been unbanned successfully.",
+      "listingPending": "Block and unban call the live account endpoints. Identity decisions are made from the application review."
+    },
+    "review": {
+      "open": "Review identity",
+      "title": "Identity review — {{name}}",
+      "subtitle": "Check the assistant's details and documents before verifying the account.",
+      "name": "Assistant",
+      "submitted": "Submitted",
+      "documents": {
+        "front": "ID front",
+        "back": "ID back",
+        "selfie": "Selfie"
+      },
+      "imageError": "This document could not be loaded.",
+      "reasonLabel": "Rejection reason",
+      "reasonPlaceholder": "Required only when rejecting the request",
+      "reasonRequired": "Enter a reason before rejecting.",
+      "reasonTooLong": "The reason must be 255 characters or fewer.",
+      "approve": "Approve identity",
+      "reject": "Reject request",
+      "approveSuccess": "{{name}} is now verified.",
+      "rejectSuccess": "The request from {{name}} was rejected.",
+      "empty": "No identity requests are waiting for review."
+    },
+    "detail": {
+      "title": "Account Profile — {{name}}",
+      "id": "Account ID",
+      "role": "Role",
+      "phone": "Phone",
+      "area": "Area",
+      "status": "Account Status",
+      "verification": "Verification",
+      "skills": "Skills / Notes",
+      "completedJobs": "Completed Jobs"
+    }
+  },
+  "finance": {
+    "breadcrumb": "Finance & Quality",
+    "title": "Finance & Quality Management",
+    "subtitle": "Monitor platform fees, settlements, dispute resolutions, and customer satisfaction ratings.",
+    "kpis": {
+      "platformFees": "Total Platform Fees",
+      "platformFeesDelta": "+14.8% vs last month",
+      "platformFeesFoot": "20% platform take rate",
+      "settlements": "Completed Settlements",
+      "settlementsDelta": "1,092 bookings settled",
+      "settlementsFoot": "100% assistants paid",
+      "quality": "Quality Score",
+      "qualityDelta": "Based on 842 reviews",
+      "qualityFoot": "96.4% 5-star rating"
+    },
+    "distribution": {
+      "eyebrow": "FUNDS DISTRIBUTION",
+      "caption": "Gross Transaction Value (GMV)",
+      "payoutsLabel": "Assistant Payouts (88%)",
+      "payoutsFootLeft": "1,092 transfers executed",
+      "payoutsFootRight": "0 pending payouts",
+      "feeLabel": "Mashwari Platform Fee (20%)",
+      "feeFootLeft": "Retained gross margin",
+      "feeFootRight": "Instant split on completion"
+    },
+    "commission": {
+      "title": "Standard Commission Rule",
+      "active": "System Active",
+      "description": "Applied transparently to every completed booking value. Zero hidden fees, zero cash-handling surcharges for assistants.",
+      "contractLabel": "AUTOMATED SETTLEMENT SMART CONTRACT",
+      "configure": "Configure Rule",
+      "modalTitle": "Standard Commission Rule",
+      "modalBody": "Commission configuration requires a backend finance configuration endpoint, which is currently pending. The 20% rate shown reflects the design specification."
+    },
+    "ledger": {
+      "eyebrow": "LEDGER LOGS",
+      "title": "Financial Transactions & Settlements",
+      "subtitle": "Every booking fee, payout to assistant, and customer refund recorded in real-time.",
+      "reconcile": "Reconcile Now",
+      "reconcileNotice": "Live reconciliation requires a backend finance endpoint (pending).",
+      "journalEyebrow": "RECONCILED TRANSACTIONS",
+      "journalTitle": "Transaction Journal",
+      "searchPlaceholder": "Search by Transaction ID, Request, or Assistant...",
+      "allTypes": "All Types",
+      "allStatuses": "All Statuses",
+      "columns": {
+        "txnRef": "TXN REF",
+        "booking": "BOOKING",
+        "dateTime": "DATE & TIME",
+        "type": "TYPE",
+        "parties": "PARTIES INVOLVED",
+        "gross": "GROSS AMOUNT",
+        "fee": "PLATFORM FEE (12%)",
+        "net": "NET PAYOUT",
+        "status": "STATUS"
+      },
+      "showing": "Showing {{shown}} of {{total}} transactions",
+      "empty": "No transactions match the selected filters."
+    },
+    "quality": {
+      "eyebrow": "CUSTOMER FEEDBACK",
+      "title": "Overall Quality & Ratings",
+      "subtitle": "Aggregated customer satisfaction across all service categories in Damascus.",
+      "ratingLabel": "Exceptional Service Rating",
+      "reviewsCount": "{{count}} verified reviews",
+      "stars": {
+        "5": "5 Stars",
+        "4": "4 Stars",
+        "3": "3 Stars",
+        "1_2": "1-2 Stars"
+      }
+    }
+  },
+  "statuses": {
+    "inProgress": "In Progress",
+    "matching": "Matching",
+    "delivered": "Delivered",
+    "completed": "Completed",
+    "awaitingDropoff": "Awaiting Dropoff Confirmation",
+    "awaitingConfirmation": "Awaiting confirmation",
+    "awaitingAssignment": "Awaiting assignment",
+    "scheduled": "Scheduled",
+    "active": "Active",
+    "suspended": "Suspended",
+    "verified": "Verified",
+    "pending": "Pending",
+    "feeCollection": "Fee Collection",
+    "settlement": "Settlement",
+    "refund": "Refund",
+    "settled": "Settled"
+  }
+}

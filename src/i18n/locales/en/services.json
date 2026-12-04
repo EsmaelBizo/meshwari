@@ -1,0 +1,863 @@
+{
+  "serviceSelectionModal": {
+    "eyebrow": "Before you continue",
+    "title": "Which service do you need?",
+    "subtitle": "Choose one service this assistant offers. You'll add the task details next.",
+    "available": "Available",
+    "closeAria": "Close service selection",
+    "loadingAria": "Loading available services",
+    "emptyTitle": "No services available right now",
+    "emptyWithAssistant": "{{assistantName}} hasn't listed any active services at the moment. Please choose another assistant or try again later.",
+    "emptyDefault": "This assistant currently has no active services available to book.",
+    "errorTitle": "Unable to load services",
+    "errorDefault": "We could not load the services for this assistant.",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "close": "Close",
+    "changeService": "Change service",
+    "standalone": {
+      "badge": "Standalone preview",
+      "closedTitle": "Service selection closed",
+      "closedDescription": "Reopen the modal to choose a service offered by {{assistantName}}.",
+      "thisAssistant": "this assistant",
+      "reopenCta": "Open Service Selection",
+      "nextStepBadge": "Next step preview",
+      "readyTitle": "Ready for task details",
+      "readyDescription": "In the integrated app, selecting {{serviceTitle}} routes directly to the Create Request flow with this service pre-selected. No backend request was submitted.",
+      "readyDescriptionWithAssistant": "In the integrated app, selecting {{serviceTitle}} for {{assistantName}} routes directly to the Create Request flow with this service pre-selected. No backend request was submitted."
+    },
+    "defaultServices": {
+      "shopping-assistance": {
+        "title": "Shopping Assistance",
+        "description": "Shopping list and delivery details"
+      },
+      "pickup-dropoff": {
+        "title": "Pickup & Drop-off",
+        "description": "Pickup and drop-off details"
+      }
+    }
+  },
+  "findAssistants": {
+    "pageTitle": "Find the right assistant",
+    "pageSubtitle": "Skilled local help for shopping, pickups, and everyday errands.",
+    "dismissNotice": "Dismiss message",
+    "filtersApplied": "Filters applied — showing {{count}} matching assistants.",
+    "filtersAppliedSingular": "Filters applied — showing {{count}} matching assistant.",
+    "header": {
+      "navLabel": "Customer navigation",
+      "mobileNavLabel": "Mobile customer navigation",
+      "notifications": "Notifications",
+      "notificationsAria": "Notifications",
+      "notificationsAriaUnread": "Notifications, {{count}} unread",
+      "recentNotifications": "Recent notifications",
+      "markAllRead": "Mark all read",
+      "accountMenuAria": "Account menu for {{name}}",
+      "accountOptionsAria": "Account options",
+      "profileSettings": "Profile & Settings",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "demoNavNotice": "{{label}} is outside this standalone page preview.",
+      "demoProfileNotice": "Customer profile is outside this standalone page preview.",
+      "demoNotifications": {
+        "notif-1": {
+          "title": "Booking confirmed",
+          "message": "Maya Chen accepted your grocery shopping request for today at 4:00 PM.",
+          "time": "12m ago"
+        },
+        "notif-2": {
+          "title": "Assistant arrived",
+          "message": "Omar Hassan dropped off your dry cleaning parcel at reception.",
+          "time": "2h ago"
+        },
+        "notif-3": {
+          "title": "Rate your experience",
+          "message": "How did Lina Haddad do on your North Park pharmacy pickup?",
+          "time": "Yesterday"
+        }
+      }
+    },
+    "filters": {
+      "heading": "Filters",
+      "ariaLabel": "Filter assistants",
+      "resetAll": "Reset all",
+      "reset": "Reset",
+      "applyFilters": "Apply filters",
+      "showCount": "Show ({{count}})",
+      "closeFilters": "Close filters",
+      "service": "Service",
+      "workArea": "Work area",
+      "location": "Location",
+      "availability": "Availability",
+      "availableToday": "Available today",
+      "today": "Today",
+      "minRating": "Minimum rating",
+      "quality": "Quality",
+      "estimatedTaskFee": "Estimated task fee",
+      "price": "Price",
+      "priceRange": "Price range",
+      "priceRangeValue": "{{min}} – {{max}}",
+      "priceSliderAria": "Maximum estimated task fee in USD",
+      "feeNote": "Compare starting fees only. The final price is confirmed before booking."
+    },
+    "services": {
+      "shopping": "Shopping assistance",
+      "pickup": "Pickup & drop-off",
+      "errands": "Everyday errands"
+    },
+    "workAreas": {
+      "all": "All covered areas",
+      "downtown": "Downtown",
+      "north_park": "North Park",
+      "riverside": "Riverside",
+      "westside": "Westside",
+      "midtown": "Midtown"
+    },
+    "ratings": {
+      "any": "Any rating",
+      "4_0": "{{rating}} and above",
+      "4_5": "{{rating}} and above"
+    },
+    "sort": {
+      "label": "Sort by:",
+      "recommended": "Recommended",
+      "rating_desc": "Highest rated",
+      "fee_asc": "Lowest starting fee",
+      "jobs_desc": "Most completed jobs"
+    },
+    "quickFilters": {
+      "ariaLabel": "Quick filters",
+      "all": "All assistants",
+      "available_today": "Available today",
+      "top_rated": "Top rated",
+      "verified": "Verified assistants"
+    },
+    "search": {
+      "ariaLabel": "Search assistants",
+      "placeholder": "Search by assistant name, skill, or service...",
+      "inputAria": "Search by assistant name, skill, or service",
+      "clearAria": "Clear search",
+      "submitButton": "Search assistants",
+      "mobileFiltersButton": "Filters"
+    },
+    "chips": {
+      "ariaLabel": "Active filters",
+      "removeAria": "Remove filter {{label}}",
+      "clearAll": "Clear all",
+      "searchChip": "Search: \"{{query}}\"",
+      "minRatingChip": "{{rating}}+ rating",
+      "maxFeeChip": "Up to {{amount}}"
+    },
+    "results": {
+      "sectionAria": "Available assistants",
+      "loading": "Loading assistants...",
+      "zeroMatches": "0 assistants match your current filters",
+      "showingRange": "Showing {{start}}–{{end}} of {{total}} assistants",
+      "showingRangeSingular": "Showing {{start}}–{{end}} of {{total}} assistant"
+    },
+    "card": {
+      "verifiedAria": "Verified assistant",
+      "verifiedTitle": "Verified Meshwari assistant",
+      "completedJobs": "{{count}} completed jobs",
+      "startingFrom": "Starting from",
+      "perTask": "/ task",
+      "viewProfile": "View profile"
+    },
+    "empty": {
+      "title": "No matching assistants found",
+      "description": "Try broadening your work area, raising the maximum estimated fee, or clearing some of your active filters.",
+      "resetCta": "Reset all filters"
+    },
+    "pagination": {
+      "ariaLabel": "Assistants pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "pageAria": "Page {{page}}"
+    },
+    "profileModal": {
+      "closeAria": "Close assistant profile",
+      "verified": "Verified",
+      "rating": "Rating",
+      "completed": "Completed",
+      "avgReply": "Avg. reply",
+      "about": "About",
+      "coversArea": "Covers {{area}}",
+      "recentFeedback": "Recent customer feedback",
+      "demoSelectedTitle": "Demo preview:",
+      "demoSelectedText": "{{name}} was selected locally. No live booking request was sent — connect this callback to the Create Request route during integration.",
+      "startingFrom": "Starting from",
+      "perTaskConfirmed": "/ task (confirmed before booking)",
+      "fullProfile": "Full profile",
+      "close": "Close",
+      "selectedDemo": "Selected (Demo)",
+      "selectAssistant": "Select assistant"
+    },
+    "availabilityLabels": {
+      "available_today": "Available today",
+      "ask_assistant": "Next availability: ask assistant",
+      "tomorrow": "Next availability: Tomorrow"
+    },
+    "tags": {
+      "groceries": "Groceries",
+      "careful_handling": "Careful handling",
+      "fresh_groceries": "Fresh groceries",
+      "clear_updates": "Clear updates",
+      "packages": "Packages",
+      "on_time": "On-time",
+      "documents": "Documents",
+      "parcel_delivery": "Parcel delivery",
+      "flexible": "Flexible",
+      "detail_oriented": "Detail-oriented",
+      "multi_stop": "Multi-stop",
+      "friendly": "Friendly",
+      "pharmacy": "Pharmacy",
+      "fast_response": "Fast response",
+      "same_day": "Same-day",
+      "careful_transit": "Careful transit",
+      "wholesale_runs": "Wholesale runs",
+      "organized": "Organized",
+      "queue_waiting": "Queue waiting",
+      "flexible_hours": "Flexible hours",
+      "gift_shopping": "Gift shopping",
+      "bulky_items": "Bulky items",
+      "fresh_produce": "Fresh produce",
+      "budget_conscious": "Budget conscious",
+      "verified_id": "Verified ID",
+      "pet_supplies": "Pet supplies",
+      "express": "Express",
+      "live_updates": "Live updates",
+      "home_supplies": "Home supplies",
+      "priority_care": "Priority care"
+    },
+    "assistants": {
+      "ast-01": {
+        "specialty": "Shopping & daily errands",
+        "responseTime": "~10 min",
+        "bio": "Detail-focused local shopper specializing in weekly grocery lists, specialty market runs, and organized household errands across Downtown.",
+        "reviews": {
+          "rev-101": {
+            "text": "Picked the freshest produce and checked with me before making any substitutions.",
+            "date": "3 days ago"
+          },
+          "rev-102": {
+            "text": "Super punctual and packed fragile items with great care.",
+            "date": "1 week ago"
+          }
+        }
+      },
+      "ast-02": {
+        "specialty": "Shopping assistance",
+        "responseTime": "~15 min",
+        "bio": "Friendly neighborhood shopping assistant known for photo check-ins, receipt transparency, and smooth supermarket or pharmacy runs.",
+        "reviews": {
+          "rev-201": {
+            "text": "Sent quick photo updates from the store and delivered right on schedule.",
+            "date": "5 days ago"
+          }
+        }
+      },
+      "ast-03": {
+        "specialty": "Pickup & delivery",
+        "responseTime": "~8 min",
+        "bio": "Reliable courier and pickup specialist covering Riverside and nearby districts for parcel drop-offs, tailoring pickups, and urgent deliveries.",
+        "reviews": {
+          "rev-301": {
+            "text": "Picked up my parcel from the courier depot and brought it home in 35 minutes.",
+            "date": "2 days ago"
+          }
+        }
+      },
+      "ast-04": {
+        "specialty": "Local deliveries",
+        "responseTime": "~12 min",
+        "bio": "Fast, discreet document and small-parcel runner serving Downtown offices, clinics, and residences with handover confirmation.",
+        "reviews": {
+          "rev-401": {
+            "text": "Handled an urgent signed contract delivery smoothly and confirmed immediately.",
+            "date": "1 week ago"
+          }
+        }
+      },
+      "ast-05": {
+        "specialty": "Shopping & pickups",
+        "responseTime": "~20 min",
+        "bio": "Experienced personal assistant helping busy families in Westside with multi-store shopping, gift pickups, and scheduled returns.",
+        "reviews": {
+          "rev-501": {
+            "text": "Managed three separate store returns without a single hiccup.",
+            "date": "4 days ago"
+          }
+        }
+      },
+      "ast-06": {
+        "specialty": "Everyday errands",
+        "responseTime": "~18 min",
+        "bio": "Versatile errand runner for multi-stop checklists including dry cleaning, hardware store pickups, and neighborhood drop-offs.",
+        "reviews": {
+          "rev-601": {
+            "text": "Great communication and fair pricing for a three-stop afternoon run.",
+            "date": "2 weeks ago"
+          }
+        }
+      },
+      "ast-07": {
+        "specialty": "Shopping & pharmacy runs",
+        "responseTime": "~9 min",
+        "bio": "Attentive Midtown assistant focusing on pharmacy pickups, organic grocery shopping, and elder-friendly doorstep handovers.",
+        "reviews": {
+          "rev-701": {
+            "text": "Very patient and thoughtful when delivering prescriptions for my parents.",
+            "date": "3 days ago"
+          }
+        }
+      },
+      "ast-08": {
+        "specialty": "Pickup & drop-off",
+        "responseTime": "~14 min",
+        "bio": "Dedicated courier for bakery boxes, electronics repairs, and fragile item transfers throughout Downtown and Midtown.",
+        "reviews": {
+          "rev-801": {
+            "text": "Delivered a custom birthday cake completely intact and right on time.",
+            "date": "1 week ago"
+          }
+        }
+      },
+      "ast-09": {
+        "specialty": "Shopping assistance",
+        "responseTime": "~15 min",
+        "bio": "Equipped for bulk supermarket orders, home-organization supplies, and weekend pantry restocks in Westside.",
+        "reviews": {
+          "rev-901": {
+            "text": "Saved me two hours on a Saturday wholesale restock.",
+            "date": "6 days ago"
+          }
+        }
+      },
+      "ast-10": {
+        "specialty": "Everyday errands",
+        "responseTime": "~16 min",
+        "bio": "Helpful local runner for post-office drop-offs, ticket pickups, and neighborhood errands around North Park.",
+        "reviews": {
+          "rev-1001": {
+            "text": "Handled my post office queue quickly and sent the tracking slip.",
+            "date": "10 days ago"
+          }
+        }
+      },
+      "ast-11": {
+        "specialty": "Shopping & gift errands",
+        "responseTime": "~11 min",
+        "bio": "Curated shopping and event-prep assistant for flowers, boutique gifts, and last-minute hosting supplies.",
+        "reviews": {
+          "rev-1101": {
+            "text": "Found the exact gift wrapping and flowers I wanted with zero stress.",
+            "date": "4 days ago"
+          }
+        }
+      },
+      "ast-12": {
+        "specialty": "Heavy pickup & drop-off",
+        "responseTime": "~15 min",
+        "bio": "Hatchback-equipped pickup assistant for boxed appliances, hardware supplies, and multi-bag charity donations.",
+        "reviews": {
+          "rev-1201": {
+            "text": "Picked up flat-pack shelving and helped carry it right to my entryway.",
+            "date": "1 week ago"
+          }
+        }
+      },
+      "ast-13": {
+        "specialty": "Shopping assistance",
+        "responseTime": "~12 min",
+        "bio": "Local market enthusiast who knows the best Downtown produce stalls and bakeries for crisp, budget-friendly runs.",
+        "reviews": {
+          "rev-1301": {
+            "text": "Always finds the freshest herbs and keeps receipts super clear.",
+            "date": "9 days ago"
+          }
+        }
+      },
+      "ast-14": {
+        "specialty": "Document & office errands",
+        "responseTime": "~10 min",
+        "bio": "Trusted Midtown errand specialist for print-shop pickups, notary drop-offs, and scheduled business deliveries.",
+        "reviews": {
+          "rev-1401": {
+            "text": "Collected our bound pitch decks from the printer 20 minutes early.",
+            "date": "5 days ago"
+          }
+        }
+      },
+      "ast-15": {
+        "specialty": "Everyday errands",
+        "responseTime": "~22 min",
+        "bio": "Neighborhood helper covering pet store runs, library returns, and quick afternoon errands around North Park.",
+        "reviews": {
+          "rev-1501": {
+            "text": "Friendly and picked up the exact pet food brand I needed.",
+            "date": "2 weeks ago"
+          }
+        }
+      },
+      "ast-16": {
+        "specialty": "Express pickup & delivery",
+        "responseTime": "~7 min",
+        "bio": "Top-rated Westside express courier for time-sensitive pickups, medical supply runs, and cross-town drop-offs.",
+        "reviews": {
+          "rev-1601": {
+            "text": "Fastest turnaround I have had on Meshwari. Highly dependable.",
+            "date": "1 day ago"
+          }
+        }
+      },
+      "ast-17": {
+        "specialty": "Shopping & home errands",
+        "responseTime": "~18 min",
+        "bio": "Full-service errand partner for larger household checklists, seasonal shopping, and multi-stop neighborhood pickups.",
+        "reviews": {
+          "rev-1701": {
+            "text": "Completed a five-item household list effortlessly.",
+            "date": "1 week ago"
+          }
+        }
+      },
+      "ast-18": {
+        "specialty": "Concierge shopping & errands",
+        "responseTime": "~6 min",
+        "bio": "Senior Meshwari assistant handling comprehensive multi-stop itineraries, specialty boutique shopping, and executive errands.",
+        "reviews": {
+          "rev-1801": {
+            "text": "Handled a full afternoon of pickups and shopping with extraordinary care.",
+            "date": "2 days ago"
+          }
+        }
+      }
+    }
+  },
+  "assistantProfile": {
+    "backToAssistants": "Back to assistants",
+    "pageTitle": "Get to know your assistant",
+    "supportNotice": "Support center links to Meshwari Help when routed inside the full application.",
+    "dismiss": "Dismiss",
+    "topBar": {
+      "navLabel": "Customer navigation",
+      "mobileNavLabel": "Mobile customer navigation",
+      "notifications": "Notifications",
+      "notificationsAria": "Notifications",
+      "notificationsAriaUnread": "Notifications, {{count}} unread",
+      "recentNotifications": "Recent notifications",
+      "markAllRead": "Mark all read",
+      "newBadge": "New",
+      "accountMenuAria": "Account menu for {{name}}",
+      "accountOptionsAria": "Account options",
+      "customerAccount": "Customer account",
+      "myBookings": "My Bookings",
+      "savedAssistants": "Saved Assistants",
+      "accountSettings": "Account Settings",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "notificationsList": {
+        "notif-1": {
+          "title": "Assistant available today",
+          "description": "Maya Collins opened a 2:00 PM slot in Downtown.",
+          "time": "12m ago"
+        },
+        "notif-2": {
+          "title": "Previous booking completed",
+          "description": "Your pharmacy pickup receipt is ready to review.",
+          "time": "2h ago"
+        },
+        "notif-3": {
+          "title": "Welcome to Meshwari",
+          "description": "Explore verified local assistants for everyday errands.",
+          "time": "Yesterday"
+        }
+      }
+    },
+    "overview": {
+      "portraitAlt": "Portrait of {{name}}",
+      "save": "Save",
+      "saved": "Saved",
+      "saveAria": "Save assistant",
+      "unsaveAria": "Remove assistant from saved list",
+      "share": "Share",
+      "copied": "Copied",
+      "copyLinkAria": "Copy profile link",
+      "tasksCompleted": "{{count}} tasks completed",
+      "about": "About",
+      "servicesSkills": "Services & skills",
+      "servicesSkillsSubtitle": "Services this assistant can help with. Select a service to pre-fill your request.",
+      "clearSelection": "Clear selection",
+      "skillsAria": "Assistant skills"
+    },
+    "starRating": {
+      "ariaLabel": "{{rating}} out of {{maxStars}} stars"
+    },
+    "ratings": {
+      "heading": "Ratings & reviews",
+      "seeAll": "See All ({{count}})",
+      "showFewer": "Show fewer",
+      "subtitle": "Feedback from previous customers.",
+      "reviewsCount": "{{count}} reviews",
+      "basedOnReviews": "Based on customer reviews",
+      "filterByStarsAria": "Filter reviews by star rating",
+      "filterStarRowAria": "Filter by {{stars}} star reviews ({{percentage}}%)",
+      "allServices": "All services",
+      "starsOnly": "{{stars}}★ only",
+      "sortLabel": "Sort:",
+      "sortRecent": "Most recent",
+      "sortHighest": "Highest rated",
+      "sortLowest": "Lowest rated",
+      "emptyTitle": "No reviews match this filter",
+      "emptyForStar": "{{firstName}} currently has no {{stars}}-star reviews for this selection.",
+      "emptyDefault": "Try clearing your active filters to view all customer feedback.",
+      "resetFilters": "Reset filters",
+      "showingCount": "Showing {{visible}} of {{total}} matching reviews",
+      "showingCountSingular": "Showing {{visible}} of {{total}} matching review",
+      "showFewerReviews": "Show fewer reviews",
+      "viewAllSampleReviews": "View all sample reviews"
+    },
+    "sidebar": {
+      "ariaLabel": "Request assistant",
+      "eyebrow": "Request this assistant",
+      "interestedHeading": "Interested in working with {{firstName}}?",
+      "startingFeeLabel": "Starting hourly rate",
+      "perUnit": "/ {{unit}}",
+      "selectedService": "Selected service:",
+      "requestCta": "Request this assistant",
+      "readReviewsCta": "Read customer reviews",
+      "availability": "Availability",
+      "workArea": "Work area",
+      "goodToKnow": "Good to know",
+      "howRequestingWorksTitle": "How requesting works",
+      "howRequestingWorksDescription": "Choose the assistant, describe what you need, and send your request. They can accept or decline. If they accept, you'll review the final price before confirming.",
+      "supportCta": "Need help? Contact support"
+    },
+    "mobileBar": {
+      "startingFee": "Hourly rate",
+      "requestAssistant": "Request {{firstName}}"
+    },
+    "requestModal": {
+      "eyebrow": "Request draft preview",
+      "title": "Request {{name}}",
+      "closeAria": "Close request modal",
+      "draftReadyTitle": "Request draft ready for the Create Request step",
+      "draftReadyDescription": "No booking has been submitted yet. In the integrated app, this step hands off your draft to the Create Request flow so {{firstName}} can review and send a final quote.",
+      "service": "Service",
+      "preferredTime": "Preferred time",
+      "taskSummary": "Task summary",
+      "editDraft": "Edit draft",
+      "done": "Done",
+      "serviceType": "Service type",
+      "preferredTimeWindow": "Preferred time window",
+      "whatNeedHelpWith": "What do you need help with?",
+      "taskNotesPlaceholder": "e.g., Pick up groceries from the downtown market and check before substituting items.",
+      "taskNotesError": "Please briefly describe your task before continuing.",
+      "rateNotice": "Starting hourly rate is {{rate}}/{{unit}}. No booking is confirmed until {{firstName}} responds and you approve the final offer.",
+      "cancel": "Cancel",
+      "previewDraft": "Preview request draft",
+      "timeWindows": {
+        "today_2pm": "Today · 2:00 PM",
+        "today_5pm": "Today · 5:00 PM",
+        "tomorrow_10am": "Tomorrow · 10:00 AM",
+        "flexible_week": "Flexible this week"
+      }
+    },
+    "mockData": {
+      "experienceLevel": "Experienced",
+      "specialtySummary": "Shopping & local errands",
+      "location": "Downtown",
+      "about": "Careful with details and proactive with updates. Maya helps with everyday shopping, checks before making substitutions, and keeps the handoff details clear.",
+      "rateUnit": "hour",
+      "rateDisclaimer": "This is an illustrative starting hourly rate, not a final quote. The final price depends on your task details and the assistant's response.",
+      "availabilityValue": "Next listed availability: Today · 2:00 PM",
+      "workAreaValue": "Downtown and nearby neighborhoods",
+      "goodToKnowValue": "You'll describe the task next, then review the request before sending.",
+      "requestFootnote": "No booking is confirmed here. The assistant must respond, and you'll review the final offer before confirming.",
+      "services": {
+        "shopping-assistance": {
+          "title": "Shopping Assistance",
+          "description": "Shopping lists, groceries, daily essentials, and preference-based purchases."
+        },
+        "pickup-drop-off": {
+          "title": "Pickup & Drop-off",
+          "description": "Local pickups, parcels, documents, and clear handoff updates."
+        }
+      },
+      "skills": {
+        "grocery-shopping": "Grocery shopping",
+        "daily-essentials": "Daily essentials",
+        "item-substitutions": "Item substitutions",
+        "parcel-pickup": "Parcel pickup",
+        "clear-progress-updates": "Clear progress updates"
+      },
+      "reviews": {
+        "rev-1": {
+          "comment": "Maya was thoughtful and efficient. She checked with me before substituting an item and sent the receipt right away. Great experience."
+        },
+        "rev-2": {
+          "comment": "The task was completed, but I would have appreciated an earlier update when the pickup time changed."
+        },
+        "rev-3": {
+          "comment": "Picked up everything on my weekly grocery list, chose fresh produce carefully, and packed fragile items separately."
+        },
+        "rev-4": {
+          "comment": "Dropped off signed documents at the downtown office right on schedule and confirmed handoff with a clear note."
+        },
+        "rev-5": {
+          "comment": "Very polite and organized. One brand was out of stock, and she texted clear photo options before checking out."
+        },
+        "rev-6": {
+          "comment": "Collected a parcel from the courier desk and delivered it smoothly to my building reception. Reliable communication throughout."
+        }
+      }
+    }
+  },
+  "createRequest": {
+    "pageTitle": "Tell {{firstName}} what you need",
+    "pageSubtitle": "Share the details, timing, and budget for your task. {{firstName}} will review your request before deciding whether to accept it.",
+    "sectionsReady": "{{completed}} of {{total}} sections ready",
+    "change": "Change",
+    "dismissNotice": "Dismiss notice",
+    "backNotice": "Returning to {{fullName}}'s profile will connect via React Router during integration.",
+    "header": {
+      "navLabel": "Customer navigation",
+      "mobileNavLabel": "Mobile navigation",
+      "notifications": "Notifications",
+      "notificationsUnreadAria": "Notifications, {{count}} unread",
+      "notificationsEmptyAria": "Notifications, no unread",
+      "recentNotifications": "Recent notifications",
+      "newCount": "{{count}} new",
+      "markAllRead": "Mark all read",
+      "accountMenuAria": "Account menu for {{name}}",
+      "accountOptionsAria": "Customer account options",
+      "customerDashboard": "Customer Dashboard",
+      "myBookings": "My Bookings",
+      "savedAddresses": "Saved Addresses",
+      "helpSupport": "Help & Support",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "navDemoNotice": "Navigation to \"{{label}}\" will connect via AppRoutes during integration.",
+      "dashboardNotice": "Customer Dashboard links via AppRoutes during integration.",
+      "bookingsNotice": "My Bookings links via AppRoutes during integration.",
+      "savedAddressNotice": "Saved address: {{address}}",
+      "supportNotice": "Support center links via AppRoutes during integration.",
+      "notificationsList": {
+        "notif-1": {
+          "title": "Maya Collins is available today",
+          "message": "Your favorite shopping assistant opened morning slots for Nov 30.",
+          "time": "12m ago"
+        },
+        "notif-2": {
+          "title": "Previous errand completed",
+          "message": "Pharmacy pickup receipt ({{amount}}) is ready to review in My Bookings.",
+          "time": "2h ago"
+        },
+        "notif-3": {
+          "title": "New verified assistants nearby",
+          "message": "3 background-checked assistants joined in your delivery area.",
+          "time": "Yesterday"
+        }
+      }
+    },
+    "submitted": {
+      "demoPreview": "Demo preview · {{code}}",
+      "heading": "Request ready for {{firstName}}",
+      "description": "In the integrated app, this request would now be sent to {{fullName}} for review. Once accepted, you would receive the final service fee to confirm or cancel the booking.",
+      "service": "Service",
+      "preferredTiming": "Preferred timing",
+      "preferredTimingAt": "{{date}} at {{time}}",
+      "deliveryAddress": "Delivery address",
+      "estimatedBudget": "Estimated task budget",
+      "backToProfile": "Back to profile",
+      "createAnother": "Create another request"
+    },
+    "shopping": {
+      "title": "Shopping details",
+      "subtitle": "A clear list helps your assistant plan accurately.",
+      "itemsLabel": "What would you like to buy?",
+      "itemsCount": "{{count}} items",
+      "itemsCountSingular": "{{count}} item",
+      "fillSampleList": "Fill sample list",
+      "itemsPlaceholder": "Add items and quantities, one per line.\ne.g.\n• Milk — 2 cartons\n• Whole-wheat bread — 1 loaf\n• Fresh apples — 6 pieces",
+      "itemsHint": "Include sizes, brands, or quantities if they matter.",
+      "preferredStore": "Preferred store",
+      "optional": "(optional)",
+      "preferredStorePlaceholder": "e.g. your usual grocery store",
+      "deliveryAddress": "Delivery address",
+      "useSaved": "Use saved",
+      "deliveryAddressPlaceholder": "Street, building, area",
+      "sampleList": "• Milk — 2 cartons (full cream)\n• Whole-wheat bread — 1 loaf\n• Fresh apples — 6 pieces\n• Free-range eggs — 1 dozen",
+      "savedAddress": "42 Al-Noor Street, Bldg 4, Apt 12, Downtown"
+    },
+    "schedule": {
+      "title": "When do you need help?",
+      "subtitle": "Choose your preferred timing. The assistant will confirm availability when responding.",
+      "preferredDate": "Preferred date",
+      "preferredStartTime": "Preferred start time",
+      "estimatedDuration": "Estimated duration",
+      "timeSlots": {
+        "08_00": "08:00 AM",
+        "08_30": "08:30 AM",
+        "09_00": "09:00 AM",
+        "09_30": "09:30 AM",
+        "10_00": "10:00 AM",
+        "10_30": "10:30 AM",
+        "11_00": "11:00 AM",
+        "11_30": "11:30 AM",
+        "12_00": "12:00 PM",
+        "12_30": "12:30 PM",
+        "13_00": "01:00 PM",
+        "13_30": "01:30 PM",
+        "14_00": "02:00 PM",
+        "14_30": "02:30 PM",
+        "15_00": "03:00 PM",
+        "15_30": "03:30 PM",
+        "16_00": "04:00 PM",
+        "16_30": "04:30 PM",
+        "17_00": "05:00 PM",
+        "17_30": "05:30 PM",
+        "18_00": "06:00 PM",
+        "19_00": "07:00 PM",
+        "20_00": "08:00 PM"
+      },
+      "durations": {
+        "30m": "About 30 minutes",
+        "1h": "About 1 hour",
+        "1_5h": "About 1.5 hours",
+        "2h": "About 2 hours",
+        "3h": "About 3 hours",
+        "4h": "About 4 hours",
+        "half_day": "Half day (4+ hours)"
+      }
+    },
+    "budget": {
+      "title": "Budget & preferences",
+      "subtitle": "Set a useful budget guide and tell the assistant what matters to you.",
+      "estimatedBudgetLabel": "Estimated task budget",
+      "estimatedBudgetHint": "Estimated task expenses, not the assistant's final fee.",
+      "taskPreferences": "Task preferences",
+      "progressUpdatesTitle": "Send me progress updates",
+      "progressUpdatesDesc": "Keep me informed while the task is in progress.",
+      "additionalInstructions": "Additional instructions",
+      "optional": "(optional)",
+      "additionalInstructionsPlaceholder": "Anything else your assistant should know?",
+      "additionalInstructionsHint": "Avoid adding passwords, payment details, or other sensitive information.",
+      "budgetGuideStrong": "Your budget is a guide, not a final quote.",
+      "budgetGuideText": "The assistant will review your request and may accept or decline it. If accepted, you'll see the final service fee and confirm the booking before it becomes confirmed.",
+      "backToProfile": "Back to profile",
+      "sendRequest": "Send request"
+    },
+    "validation": {
+      "itemsRequired": "Please list at least one item you would like to buy.",
+      "itemsTooShort": "Add a little more detail so your assistant knows what to pick up.",
+      "addressRequired": "Please enter a delivery address (street, building, and area).",
+      "addressTooShort": "Please include enough address detail for a smooth drop-off.",
+      "dateRequired": "Please choose your preferred date.",
+      "timeRequired": "Please select a preferred start time.",
+      "budgetRequired": "Please enter an estimated task budget.",
+      "budgetMin": "Estimated budget must be at least {{min}}.",
+      "budgetMax": "Estimated budget cannot exceed {{max}}."
+    },
+    "sidebar": {
+      "ariaLabel": "Selected assistant and request summary",
+      "selectedAssistantTitle": "Your selected assistant",
+      "selectedAssistantSubtitle": "You'll send this request to the person below.",
+      "reviewsCount": "{{count}} reviews",
+      "changeAssistant": "Change assistant",
+      "requestSummary": "Request summary",
+      "service": "Service",
+      "preferredDate": "Preferred date",
+      "notSelected": "Not selected",
+      "startTime": "Start time",
+      "duration": "Duration",
+      "itemsListed": "Items listed",
+      "taskBudget": "Task budget",
+      "noBookingYet": "No booking is confirmed yet. You'll review the complete request before sending it.",
+      "importantNoticeAria": "Important booking notice",
+      "importantNoticeTitle": "Important Notice:",
+      "importantNoticeBody": "This is a booking request, not an instant confirmed order. The provider will review your requirements and may respond with a final agreed rate or slight time adjustment. You will have full authority to confirm or cancel."
+    },
+    "pickerModal": {
+      "title": "Change assistant",
+      "subtitle": "Choose another verified assistant for your shopping request.",
+      "closeAria": "Close assistant picker",
+      "searchPlaceholder": "Search by name or specialty...",
+      "searchAria": "Search assistants",
+      "noMatches": "No assistants match \"{{query}}\"",
+      "clearSearch": "Clear search",
+      "verifiedAria": "Verified assistant",
+      "selected": "Selected"
+    },
+    "reviewsModal": {
+      "closeAria": "Close reviews dialog",
+      "verifiedAria": "Verified assistant",
+      "statsLine": "{{count}} completed tasks · {{responseTime}}",
+      "basedOnReviews": "based on {{count}} reviews",
+      "topRated": "Top rated"
+    },
+    "reviewModal": {
+      "title": "Review your request",
+      "subtitle": "Double-check your task details before sending to {{name}}.",
+      "closeAria": "Close review modal",
+      "requestOnly": "Request only",
+      "shoppingList": "Shopping list",
+      "deliveryAddress": "Delivery address",
+      "storePrefix": "Store: {{store}}",
+      "preferredTiming": "Preferred timing",
+      "estimatedBudget": "Estimated task budget:",
+      "progressUpdatesOn": "Progress updates enabled",
+      "progressUpdatesOff": "Progress updates off",
+      "additionalInstructions": "Additional instructions",
+      "demoDisclosureStrong": "Interactive preview:",
+      "demoDisclosureText": "Confirming displays a local demo confirmation without sending a real backend request or charging any payment.",
+      "editDetails": "Edit details",
+      "sendingPreview": "Sending preview...",
+      "confirmSend": "Confirm & send request"
+    },
+    "mockAssistants": {
+      "asst-maya-collins": {
+        "serviceName": "Shopping Assistance",
+        "specialty": "Shopping · Pickup & drop-off",
+        "responseTime": "Usually responds in ~15 min",
+        "reviews": {
+          "rev-1": {
+            "comment": "Picked the freshest produce and messaged me right away when my usual bread was out of stock. Super organized!"
+          },
+          "rev-2": {
+            "comment": "Fast, polite, and kept the receipt clearly itemized. Delivered right on time."
+          },
+          "rev-3": {
+            "comment": "Great communication throughout the shopping run. Will definitely book Maya again."
+          }
+        }
+      },
+      "asst-tariq-hassan": {
+        "serviceName": "Shopping Assistance",
+        "specialty": "Groceries · Heavy lifting · Multi-store",
+        "responseTime": "Usually responds in ~20 min",
+        "reviews": {
+          "rev-4": {
+            "comment": "Handled a large weekly grocery order across two stores effortlessly. Everything arrived cold and intact."
+          },
+          "rev-5": {
+            "comment": "Very reliable and careful with fragile items. Smooth drop-off."
+          }
+        }
+      },
+      "asst-layla-nasser": {
+        "serviceName": "Shopping & Errands",
+        "specialty": "Organic groceries · Pharmacy · Returns",
+        "responseTime": "Usually responds in ~10 min",
+        "reviews": {
+          "rev-6": {
+            "comment": "Double-checked every brand and expiration date. Easily the best errand experience I have had."
+          },
+          "rev-7": {
+            "comment": "Thoughtful progress updates and zero missing items."
+          }
+        }
+      }
+    }
+  }
+}

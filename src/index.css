@@ -1,0 +1,1571 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   MESHWARI DESIGN SYSTEM — SINGLE SOURCE OF TRUTH (LIGHT & DARK THEMES)
+   Brand Identity: Deep Teal (#006D67), Fresh Lime (#A4C639), Dark Pine (#182E2C).
+   ========================================================================== */
+
+@theme {
+  /* Brand Colors */
+  --color-msw-teal: var(--color-primary);
+  --color-msw-teal-dark: var(--color-primary-hover);
+  --color-msw-teal-deeper: var(--color-primary-active);
+  --color-msw-teal-deepest: var(--color-brand-surface);
+  --color-msw-lime: var(--color-accent);
+  --color-msw-lime-hover: var(--color-accent-hover);
+  --color-msw-pine: var(--color-text-primary);
+
+  /* Neutral Ink Scale (Teal-tinted for brand coherence) */
+  --color-msw-ink: var(--color-text-primary);
+  --color-msw-ink-strong: var(--color-text-primary);
+  --color-msw-ink-soft: var(--color-text-secondary);
+  --color-msw-ink-muted: var(--color-text-muted);
+  --color-msw-ink-subtle: var(--color-text-subtle);
+
+  /* Surfaces & Borders */
+  --color-msw-paper: var(--color-background);
+  --color-msw-surface: var(--color-background-secondary);
+  --color-msw-surface-subtle: var(--color-surface-muted);
+  --color-msw-mist: var(--color-primary-soft);
+  --color-msw-mint: var(--color-primary-soft-hover);
+  --color-msw-border: var(--color-border);
+  --color-msw-border-subtle: var(--color-divider);
+
+  /* Semantic Status Colors */
+  --color-msw-success: var(--color-success);
+  --color-msw-success-bg: var(--color-success-bg);
+  --color-msw-success-border: var(--color-success-border);
+  --color-msw-warning: var(--color-warning);
+  --color-msw-warning-bg: var(--color-warning-bg);
+  --color-msw-warning-border: var(--color-warning-border);
+  --color-msw-error: var(--color-error);
+  --color-msw-error-bg: var(--color-error-bg);
+  --color-msw-error-border: var(--color-error-border);
+  --color-msw-info: var(--color-info);
+  --color-msw-info-bg: var(--color-info-bg);
+  --color-msw-info-border: var(--color-info-border);
+
+  /* Typography */
+  --font-display: 'Outfit', 'Alexandria', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Fira Sans', 'Alexandria', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     1. SEMANTIC COLOR SYSTEM — LIGHT MODE (Default)
+     ------------------------------------------------------------------------ */
+
+  /* Backgrounds & Surfaces */
+  --color-background: #fafafa;
+  --color-background-secondary: #f4f7f6;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #f1f5f4;
+  --color-surface-glass: rgba(255, 255, 255, 0.90);
+  --color-surface-glass-scrolled: rgba(255, 255, 255, 0.96);
+
+  /* Text */
+  --color-text-primary: #182e2c;
+  --color-text-secondary: #445856;
+  --color-text-muted: #5b6c6a;
+  --color-text-subtle: #6b7b79;
+  --color-text-inverse: #f4f8f7;
+
+  /* Brand */
+  --color-primary: #006d67;
+  --color-primary-hover: #005e59;
+  --color-primary-active: #004e4a;
+  --color-primary-foreground: #ffffff;
+  --color-primary-text: #006d67;
+  --color-primary-text-hover: #005e59;
+  --color-primary-border: #006d67;
+  --color-primary-soft: #eef7f4;
+  --color-primary-soft-hover: #e2f0ec;
+
+  --color-accent: #a4c639;
+  --color-accent-hover: #94b62d;
+  --color-accent-text: #4a610c;
+  --color-accent-foreground: #132624;
+  --color-accent-soft: #f2f8de;
+
+  /* Earnings & Settlements Surface Tokens (Figma-aligned) */
+  --color-earnings-card-teal: #479692;
+  --color-earnings-card-lime: #bdd670;
+  --color-earnings-card-value: #182e2c;
+  --color-earnings-card-label: rgba(255, 255, 255, 0.92);
+  --color-earnings-card-muted: rgba(255, 255, 255, 0.88);
+  --color-earnings-card-lime-ink: #182e2c;
+  --color-settlement-paid-bg: #e8f5ed;
+  --color-settlement-paid-text: #1e7e4e;
+  --color-settlement-pending-bg: #fff4df;
+  --color-settlement-pending-text: #b7791f;
+
+  /* Brand Dark Surfaces (Intentional dark brand panels: hero cards, CTA, footer) */
+  --color-brand-surface: #003c39;
+  --color-brand-surface-from: #005e59;
+  --color-brand-surface-via: #003c39;
+  --color-brand-surface-to: #102927;
+
+  /* Borders & Dividers */
+  --color-border: #d5dbda;
+  --color-border-strong: #7a8e8b;
+  --color-divider: #e6f0f0;
+
+  /* Semantic States */
+  --color-success: #0f766e;
+  --color-success-bg: #eef7f4;
+  --color-success-border: #b8ded6;
+
+  --color-warning: #9a4a07;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #f5d27a;
+
+  --color-error: #b42318;
+  --color-error-hover: #912018;
+  --color-error-bg: #fef3f2;
+  --color-error-border: #fecdca;
+
+  --color-info: #0369a1;
+  --color-info-bg: #f0f9ff;
+  --color-info-border: #bae6fd;
+
+  /* Interactive States */
+  --color-focus-ring: #006d67;
+  --color-focus-ring-shadow: 0 0 0 3px rgba(0, 109, 103, 0.16);
+  --color-focus-ring-error-shadow: 0 0 0 3px rgba(180, 35, 24, 0.16);
+  --color-hover-bg: #f4f7f6;
+  --color-active-bg: #e6f0f0;
+  --color-disabled-bg: #eef2f1;
+  --color-disabled-text: #7a8a88;
+
+  /* Effects, Overlays & Shadows */
+  --color-overlay: rgba(24, 46, 44, 0.36);
+  --color-modal-backdrop: rgba(16, 36, 34, 0.50);
+  --color-ambient-wash: rgba(230, 240, 240, 0.72);
+  --shadow-xs: 0 1px 2px rgba(24, 46, 44, 0.04);
+  --shadow-sm: 0 2px 8px rgba(0, 60, 57, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 60, 57, 0.08);
+  --shadow-lg: 0 16px 40px rgba(0, 60, 57, 0.14);
+  --shadow-brand: 0 6px 16px rgba(0, 109, 103, 0.18);
+  --shadow-card-elevated: 0 4px 16px -2px rgba(24, 46, 44, 0.05), 0 20px 45px -12px rgba(0, 109, 103, 0.09);
+
+  /* ------------------------------------------------------------------------
+     2. BACKWARD-COMPATIBLE --meshwari-* ALIASES (Mapped to semantic tokens)
+     ------------------------------------------------------------------------ */
+  --meshwari-teal: var(--color-primary);
+  --meshwari-teal-dark: var(--color-primary-hover);
+  --meshwari-teal-deeper: var(--color-primary-active);
+  --meshwari-teal-deepest: var(--color-brand-surface);
+  --meshwari-lime: var(--color-accent);
+  --meshwari-lime-hover: var(--color-accent-hover);
+  --meshwari-pine: var(--color-text-primary);
+
+  --meshwari-ink: var(--color-text-primary);
+  --meshwari-ink-strong: var(--color-text-primary);
+  --meshwari-ink-soft: var(--color-text-secondary);
+  --meshwari-ink-muted: var(--color-text-muted);
+  --meshwari-ink-subtle: var(--color-text-subtle);
+
+  --meshwari-white: var(--color-surface);
+  --meshwari-paper: var(--color-background);
+  --meshwari-surface: var(--color-background-secondary);
+  --meshwari-surface-subtle: var(--color-surface-muted);
+  --meshwari-mist: var(--color-primary-soft);
+  --meshwari-mint: var(--color-primary-soft-hover);
+  --meshwari-border: var(--color-border);
+  --meshwari-border-subtle: var(--color-divider);
+
+  --meshwari-success: var(--color-success);
+  --meshwari-success-bg: var(--color-success-bg);
+  --meshwari-success-border: var(--color-success-border);
+  --meshwari-warning: var(--color-warning);
+  --meshwari-warning-bg: var(--color-warning-bg);
+  --meshwari-warning-border: var(--color-warning-border);
+  --meshwari-error: var(--color-error);
+  --meshwari-error-bg: var(--color-error-bg);
+  --meshwari-error-border: var(--color-error-border);
+  --meshwari-info: var(--color-info);
+  --meshwari-info-bg: var(--color-info-bg);
+  --meshwari-info-border: var(--color-info-border);
+
+  /* ------------------------------------------------------------------------
+     3. SPACING SCALE (4px base grid, controlled & compact density)
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* Semantic Layout Spacing */
+  --space-page-x: 1rem;
+  --space-page-y: 1.25rem;
+  --space-section-y: 3rem;
+  --space-card-pad: 1.25rem;
+  --space-card-pad-sm: 1rem;
+  --space-field-gap: 0.875rem;
+  --space-stack-sm: 0.75rem;
+  --space-stack-md: 1.25rem;
+  --space-stack-lg: 1.75rem;
+
+  /* ------------------------------------------------------------------------
+     4. TYPOGRAPHY TOKENS (Language-Adaptive Scale — EN Defaults)
+     ------------------------------------------------------------------------ */
+  --font-display: 'Outfit', 'Alexandria', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Fira Sans', 'Alexandria', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Alexandria', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.5rem;      /* 40px */
+
+  /* Line-Height Scale (Overridden for Arabic in html[lang='ar'] / html[dir='rtl']) */
+  --leading-hero: 1.05;          /* Hero display headlines (44px–64px) */
+  --leading-display: 1.1;        /* Large section, CTA & onboarding headlines (30px–56px) */
+  --leading-page-title: 1.18;    /* Workspace & page titles (24px–34px) */
+  --leading-section-title: 1.25; /* Section, centered & form headings (18px–28px) */
+  --leading-card-title: 1.3;     /* Card, dashboard & modal headings (16px–22px) */
+  --leading-subheading: 1.35;    /* Compact subheadings & list item titles (14px–16px) */
+  --leading-body: 1.5;           /* Standard body copy */
+  --leading-body-relaxed: 1.625; /* Subtitles, descriptions & long-form prose */
+
+  /* Letter-Spacing Scale (Zeroed for Arabic cursive script integrity) */
+  --tracking-hero: -0.04em;
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-subheading: -0.01em;
+  --tracking-eyebrow: 0.06em;
+  --tracking-button: 0.01em;
+
+  /* Vertical separation for stacked block highlight spans inside display headings */
+  --display-line-gap: 0.25rem;
+
+  /* ------------------------------------------------------------------------
+     5. RADIUS, BORDERS & LAYOUT TOKENS
+     ------------------------------------------------------------------------ */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  --border-width: 1px;
+
+  --container-max: 1200px;
+  --container-narrow: 760px;
+  --header-height: 64px;
+  --header-height-public: 68px;
+  --meshwari-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* ==========================================================================
+   DARK MODE SEMANTIC TOKENS
+   Deep green-tinted charcoal surfaces, luminous calm Meshwari teal,
+   accessible Fresh Lime, soft off-white ink, WCAG 2.2 AA verified.
+   ========================================================================== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds & Surfaces */
+  --color-background: #0d1514;
+  --color-background-secondary: #121d1c;
+  --color-surface: #162422;
+  --color-surface-elevated: #1c2d2b;
+  --color-surface-muted: #192927;
+  --color-surface-glass: rgba(15, 25, 24, 0.88);
+  --color-surface-glass-scrolled: rgba(15, 25, 24, 0.96);
+
+  /* Text */
+  --color-text-primary: #ebf2f0;
+  --color-text-secondary: #b5c7c4;
+  --color-text-muted: #8fa6a2;
+  --color-text-subtle: #7f9793;
+  --color-text-inverse: #102120;
+
+  /* Brand */
+  --color-primary: #007c75;
+  --color-primary-hover: #00857d;
+  --color-primary-active: #006862;
+  --color-primary-foreground: #ffffff;
+  --color-primary-text: #34bdb3;
+  --color-primary-text-hover: #56d4cb;
+  --color-primary-border: #2ba89f;
+  --color-primary-soft: #163230;
+  --color-primary-soft-hover: #1d3f3c;
+
+  --color-accent: #a9cb3e;
+  --color-accent-hover: #b8d84f;
+  --color-accent-text: #b7d84e;
+  --color-accent-foreground: #102120;
+  --color-accent-soft: #222e16;
+
+  /* Earnings & Settlements Surface Tokens (Dark Mode) */
+  --color-earnings-card-teal: #1d5a56;
+  --color-earnings-card-lime: #9ab83d;
+  --color-earnings-card-value: #f4f8f7;
+  --color-earnings-card-label: rgba(244, 248, 247, 0.90);
+  --color-earnings-card-muted: rgba(235, 242, 240, 0.82);
+  --color-earnings-card-lime-ink: #102120;
+  --color-settlement-paid-bg: #133529;
+  --color-settlement-paid-text: #6ee7b7;
+  --color-settlement-pending-bg: #352710;
+  --color-settlement-pending-text: #fcd34d;
+
+  /* Brand Dark Surfaces (Slightly richer depth against dark canvas) */
+  --color-brand-surface: #0a1f1e;
+  --color-brand-surface-from: #0d3a37;
+  --color-brand-surface-via: #0b2a28;
+  --color-brand-surface-to: #081c1b;
+
+  /* Borders & Dividers */
+  --color-border: #273d3a;
+  --color-border-strong: #5d7f7a;
+  --color-divider: #1f3230;
+
+  /* Semantic States */
+  --color-success: #4ad2b8;
+  --color-success-bg: #112e2a;
+  --color-success-border: #1e544b;
+
+  --color-warning: #f5b841;
+  --color-warning-bg: #2b2210;
+  --color-warning-border: #594418;
+
+  --color-error: #f97b72;
+  --color-error-hover: #fb968f;
+  --color-error-bg: #2e1617;
+  --color-error-border: #662b2d;
+
+  --color-info: #5ec2f5;
+  --color-info-bg: #112633;
+  --color-info-border: #1e4b66;
+
+  /* Interactive States */
+  --color-focus-ring: #34bdb3;
+  --color-focus-ring-shadow: 0 0 0 3px rgba(52, 189, 179, 0.24);
+  --color-focus-ring-error-shadow: 0 0 0 3px rgba(249, 123, 114, 0.24);
+  --color-hover-bg: #1c2e2c;
+  --color-active-bg: #233836;
+  --color-disabled-bg: #152220;
+  --color-disabled-text: #6a827e;
+
+  /* Effects, Overlays & Shadows (Adapted for dark surfaces) */
+  --color-overlay: rgba(4, 10, 10, 0.56);
+  --color-modal-backdrop: rgba(4, 10, 10, 0.74);
+  --color-ambient-wash: rgba(20, 72, 68, 0.22);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.58);
+  --shadow-brand: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --shadow-card-elevated: 0 8px 28px -4px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(52, 189, 179, 0.08);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --space-page-x: 1.5rem;
+    --space-page-y: 1.5rem;
+    --space-section-y: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --space-page-x: 2rem;
+    --space-page-y: 1.75rem;
+    --space-section-y: 4.5rem;
+  }
+}
+
+/* ==========================================================================
+   CONTROLLED THEME SWITCH TRANSITION
+   Applied briefly only during user-initiated theme changes (no FOUC, no hover lag)
+   ========================================================================== */
+
+html.msw-theme-transition,
+html.msw-theme-transition *,
+html.msw-theme-transition *::before,
+html.msw-theme-transition *::after {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 200ms !important;
+  transition-timing-function: ease !important;
+}
+
+/* ==========================================================================
+   BASE LAYER
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    line-height: var(--leading-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  select option {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text-primary);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+}
+
+/* ==========================================================================
+   REUSABLE DESIGN SYSTEM UTILITY CLASSES (.msw-*)
+   ========================================================================== */
+
+@layer components {
+  /* Layout Containers */
+  .msw-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--space-page-x);
+  }
+
+  .msw-page {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: var(--space-page-y) var(--space-page-x);
+  }
+
+  .msw-section {
+    padding-block: var(--space-section-y);
+  }
+
+  /* Surface Cards */
+  .msw-card {
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-divider);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .msw-card-elevated {
+    background-color: var(--color-surface-elevated);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .msw-card-subtle {
+    background-color: var(--color-background-secondary);
+    border: var(--border-width) solid var(--color-divider);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Typography Primitives (Language-Adaptive via CSS Custom Properties) */
+  .msw-hero-title {
+    font-family: var(--font-display);
+    line-height: var(--leading-hero);
+    letter-spacing: var(--tracking-hero);
+  }
+
+  .msw-display-title {
+    font-family: var(--font-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .msw-display-highlight {
+    display: block;
+    margin-top: var(--display-line-gap);
+  }
+
+  .msw-page-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: var(--leading-page-title);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-text-primary);
+  }
+
+  .msw-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+    font-weight: 700;
+    line-height: var(--leading-section-title);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-text-primary);
+  }
+
+  .msw-card-title,
+  .msw-modal-title {
+    font-family: var(--font-display);
+    line-height: var(--leading-card-title);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .msw-subheading {
+    font-family: var(--font-display);
+    line-height: var(--leading-subheading);
+    letter-spacing: var(--tracking-subheading);
+  }
+
+  .msw-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-primary-text);
+  }
+
+  .msw-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Standardized Form Controls */
+  .msw-input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .msw-input::placeholder {
+    color: var(--color-text-subtle);
+  }
+
+  .msw-input:hover:not(:disabled) {
+    border-color: var(--color-border-strong);
+  }
+
+  .msw-input:focus {
+    outline: none;
+    border-color: var(--color-primary-border);
+    box-shadow: var(--color-focus-ring-shadow);
+  }
+
+  .msw-input:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-disabled-bg);
+    color: var(--color-disabled-text);
+    opacity: 0.85;
+  }
+
+  .msw-input--error {
+    border-color: var(--color-error);
+    background-color: var(--color-error-bg);
+  }
+
+  .msw-input--error:focus {
+    border-color: var(--color-error);
+    box-shadow: var(--color-focus-ring-error-shadow);
+  }
+}
+
+/* ==========================================================================
+   BRAND MOTION & SIGNATURE MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Initial page wipe curtain (PublicLayout only) */
+.meshwari-page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  background-color: var(--color-brand-surface);
+  transform: scaleY(1);
+  transform-origin: top;
+  animation: meshwari-wipe-away 900ms var(--meshwari-ease) 100ms forwards;
+}
+
+/* Signature breathing status dot */
+.meshwari-status-dot {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 8px rgba(164, 198, 57, 0.55);
+  animation: meshwari-dot-breathe 2.8s ease-in-out infinite;
+}
+
+.meshwari-status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid rgba(164, 198, 57, 0.42);
+  animation: meshwari-dot-ring 2.8s ease-out infinite;
+}
+
+.meshwari-status-dot--delay-1,
+.meshwari-status-dot--delay-1::after {
+  animation-delay: 0.7s;
+}
+
+.meshwari-status-dot--delay-2,
+.meshwari-status-dot--delay-2::after {
+  animation-delay: 1.4s;
+}
+
+/* Orbit decorative dot breathing */
+.meshwari-orbit-dot {
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 10px 2px rgba(164, 198, 57, 0.45);
+  animation: meshwari-dot-breathe 3.4s ease-in-out infinite;
+}
+
+/* Button sheen sweep hover micro-interaction */
+.meshwari-btn-sheen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 220ms var(--meshwari-ease),
+    box-shadow 220ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.meshwari-btn-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.20) 48%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+  transition: transform 600ms var(--meshwari-ease);
+}
+
+.meshwari-btn-sheen:hover:not(:disabled)::before {
+  transform: translateX(130%);
+}
+
+.meshwari-btn-sheen:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Active nav underline animation */
+.meshwari-nav-link {
+  position: relative;
+  transition: color 200ms ease;
+}
+
+.meshwari-nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms var(--meshwari-ease);
+}
+
+.meshwari-nav-link:hover::after,
+.meshwari-nav-link[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+[dir='rtl'] .meshwari-nav-link::after {
+  transform-origin: left;
+}
+
+[dir='rtl'] .meshwari-nav-link:hover::after,
+[dir='rtl'] .meshwari-nav-link[data-active='true']::after {
+  transform-origin: right;
+}
+
+/* Hero entrance & 3D perspective card */
+.meshwari-rise-in {
+  animation: meshwari-rise-in 750ms var(--meshwari-ease) 140ms both;
+}
+
+.meshwari-rise-in-delayed {
+  animation: meshwari-rise-in 900ms var(--meshwari-ease) 280ms both;
+}
+
+.meshwari-hero-card {
+  transition:
+    transform 650ms var(--meshwari-ease),
+    box-shadow 650ms var(--meshwari-ease);
+}
+
+@media (min-width: 1024px) {
+  .meshwari-hero-card {
+    transform: perspective(1000px) rotateY(-2deg) rotateX(0.75deg);
+  }
+
+  .meshwari-hero-card:hover {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-4px);
+  }
+}
+
+.meshwari-progress-fill {
+  transform-origin: left;
+  animation: meshwari-progress-in 1.4s var(--meshwari-ease) 0.5s both;
+}
+
+/* Scroll reveal transition */
+.meshwari-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms var(--meshwari-ease),
+    transform 700ms var(--meshwari-ease);
+}
+
+.meshwari-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Surface hover elevation */
+.meshwari-card-lift {
+  transition:
+    transform 320ms var(--meshwari-ease),
+    box-shadow 320ms ease,
+    border-color 280ms ease;
+}
+
+.meshwari-card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Keyframes */
+@keyframes meshwari-wipe-away {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes meshwari-dot-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.84);
+    box-shadow: 0 0 0 rgba(164, 198, 57, 0);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 12px 2px rgba(164, 198, 57, 0.55);
+  }
+  68% {
+    opacity: 0.84;
+    transform: scale(0.96);
+    box-shadow: 0 0 6px 2px rgba(164, 198, 57, 0.3);
+  }
+}
+
+@keyframes meshwari-dot-ring {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.68);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes meshwari-progress-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes meshwari-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   INTERNATIONALIZATION, ARABIC TYPOGRAPHY & RTL SUPPORT
+   Uses Alexandria for Arabic headings & UI text, adjusts line-height and
+   removes Latin tracking/uppercase transforms, and mirrors directional visuals.
+   ========================================================================== */
+
+html[lang='ar'],
+html[dir='rtl'] {
+  --font-display: var(--font-arabic);
+  --font-sans: var(--font-arabic);
+
+  /* Optical Arabic font size & weight calibration for Alexandria:
+     Alexandria has a taller x-height and wider stroke geometry than Fira Sans / Outfit.
+     Scaling root font-size to 93.75% (15px base) and stepping display/UI weights down
+     one level creates balanced density and crisp legibility across all Arabic screens. */
+  font-size: 93.75%;
+  --ar-weight-extrabold: 700;
+  --ar-weight-bold: 600;
+  --ar-weight-semibold: 500;
+  --ar-weight-medium: 400;
+  --ar-weight-normal: 400;
+
+  /* Arabic-calibrated line-heights for Alexandria (weights 400–800):
+     Alexandria Bold/ExtraBold reaches ~1.01em above baseline on dotted letters
+     with shadda (e.g. فّ in ووفّر) and ~0.40em below baseline on descenders and
+     sub-dots (ي، ض، ر، و، ق، م), requiring >= 1.41em ink-to-ink clearance.
+     Values scale proportionally by heading hierarchy and viewport width so
+     multi-line Arabic headings never overlap or clip diacritics. */
+  --leading-hero: 1.52;          /* 44px bold hero headlines on mobile (320–639px) */
+  --leading-display: 1.56;       /* 30px–44px bold/extrabold display headlines on mobile */
+  --leading-page-title: 1.52;    /* 24px–34px workspace & page titles */
+  --leading-section-title: 1.55; /* 18px–28px section, centered & form headings */
+  --leading-card-title: 1.56;    /* 16px–22px card, dashboard & modal headings */
+  --leading-subheading: 1.58;    /* 14px–16px subheadings & list titles */
+  --leading-body: 1.7;           /* Standard Arabic UI & body copy */
+  --leading-body-relaxed: 1.8;   /* Subtitles, descriptions & long-form Arabic prose */
+
+  /* Zero letter-spacing preserves cursive Arabic ligature/letter joining */
+  --tracking-hero: 0;
+  --tracking-display: 0;
+  --tracking-heading: 0;
+  --tracking-subheading: 0;
+  --tracking-eyebrow: 0;
+  --tracking-button: 0;
+
+  /* Keep subtle highlight-span separation without compensating for line-height */
+  --display-line-gap: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  html[lang='ar'],
+  html[dir='rtl'] {
+    --leading-hero: 1.5;
+    --leading-display: 1.54;
+    --leading-page-title: 1.5;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[lang='ar'],
+  html[dir='rtl'] {
+    --leading-hero: 1.48;
+    --leading-display: 1.52;
+    --leading-page-title: 1.5;
+  }
+}
+
+html[lang='ar'] body,
+html[dir='rtl'] body {
+  line-height: var(--leading-body);
+  letter-spacing: 0;
+  font-weight: var(--ar-weight-normal);
+  font-synthesis-weight: none;
+}
+
+/* Calibrate Tailwind font-weight utilities in Arabic so Alexandria stays balanced and refined */
+html[lang='ar'] .font-extrabold:not(.msw-ltr-isolate),
+html[dir='rtl'] .font-extrabold:not(.msw-ltr-isolate) {
+  font-weight: var(--ar-weight-extrabold);
+}
+
+html[lang='ar'] .font-bold:not(.msw-ltr-isolate),
+html[dir='rtl'] .font-bold:not(.msw-ltr-isolate) {
+  font-weight: var(--ar-weight-bold);
+}
+
+html[lang='ar'] .font-semibold:not(.msw-ltr-isolate),
+html[dir='rtl'] .font-semibold:not(.msw-ltr-isolate) {
+  font-weight: var(--ar-weight-semibold);
+}
+
+html[lang='ar'] .font-medium:not(.msw-ltr-isolate),
+html[dir='rtl'] .font-medium:not(.msw-ltr-isolate) {
+  font-weight: var(--ar-weight-medium);
+}
+
+/* Defensive heading baselines in Arabic (beats Tailwind v4 named size utilities
+   like text-3xl/text-4xl/text-5xl that bundle tight Latin line-heights).
+   Semantic .msw-* classes below carry higher specificity (0,2,1 vs 0,1,2). */
+html[lang='ar'] h1,
+html[dir='rtl'] h1 {
+  line-height: var(--leading-page-title);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] h2,
+html[dir='rtl'] h2 {
+  line-height: var(--leading-section-title);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] h3,
+html[lang='ar'] h4,
+html[dir='rtl'] h3,
+html[dir='rtl'] h4 {
+  line-height: var(--leading-card-title);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] h5,
+html[lang='ar'] h6,
+html[dir='rtl'] h5,
+html[dir='rtl'] h6 {
+  line-height: var(--leading-subheading);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .font-display:not(.msw-ltr-isolate),
+html[dir='rtl'] .font-display:not(.msw-ltr-isolate) {
+  letter-spacing: 0;
+}
+
+/* Semantic typography primitives in Arabic */
+html[lang='ar'] .msw-hero-title,
+html[dir='rtl'] .msw-hero-title {
+  line-height: var(--leading-hero);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .msw-display-title,
+html[dir='rtl'] .msw-display-title {
+  line-height: var(--leading-display);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .msw-page-title,
+html[dir='rtl'] .msw-page-title {
+  font-weight: var(--ar-weight-extrabold);
+  line-height: var(--leading-page-title);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .msw-section-title,
+html[dir='rtl'] .msw-section-title {
+  font-weight: var(--ar-weight-bold);
+  line-height: var(--leading-section-title);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .msw-card-title,
+html[lang='ar'] .msw-modal-title,
+html[dir='rtl'] .msw-card-title,
+html[dir='rtl'] .msw-modal-title {
+  line-height: var(--leading-card-title);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .msw-subheading,
+html[dir='rtl'] .msw-subheading {
+  line-height: var(--leading-subheading);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .msw-eyebrow,
+html[dir='rtl'] .msw-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Calibrate Tailwind prose/heading leading utilities when rendered in Arabic */
+html[lang='ar'] .leading-relaxed,
+html[dir='rtl'] .leading-relaxed {
+  line-height: var(--leading-body-relaxed);
+}
+
+html[lang='ar'] .leading-snug,
+html[dir='rtl'] .leading-snug {
+  line-height: var(--leading-subheading);
+}
+
+html[lang='ar'] .leading-tight,
+html[dir='rtl'] .leading-tight {
+  line-height: var(--leading-section-title);
+}
+
+/* Prevent non-zero tracking and uppercase transforms from breaking Arabic cursive joining,
+   while preserving .msw-ltr-isolate numeric timers, codes, and IDs. */
+html[lang='ar'] button:not(.msw-ltr-isolate),
+html[lang='ar'] label:not(.msw-ltr-isolate),
+html[lang='ar'] legend:not(.msw-ltr-isolate),
+html[lang='ar'] dt:not(.msw-ltr-isolate),
+html[lang='ar'] th:not(.msw-ltr-isolate),
+html[lang='ar'] [class*="tracking-"]:not(.msw-ltr-isolate),
+html[dir='rtl'] button:not(.msw-ltr-isolate),
+html[dir='rtl'] label:not(.msw-ltr-isolate),
+html[dir='rtl'] legend:not(.msw-ltr-isolate),
+html[dir='rtl'] dt:not(.msw-ltr-isolate),
+html[dir='rtl'] th:not(.msw-ltr-isolate),
+html[dir='rtl'] [class*="tracking-"]:not(.msw-ltr-isolate) {
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .uppercase:not(.msw-ltr-isolate),
+html[dir='rtl'] .uppercase:not(.msw-ltr-isolate) {
+  text-transform: none;
+}
+
+/* Prevent overflow:hidden from .truncate and .line-clamp-* from clipping Arabic descenders or diacritics */
+html[lang='ar'] h1.truncate,
+html[lang='ar'] h2.truncate,
+html[lang='ar'] h3.truncate,
+html[lang='ar'] h4.truncate,
+html[lang='ar'] .font-display.truncate,
+html[dir='rtl'] h1.truncate,
+html[dir='rtl'] h2.truncate,
+html[dir='rtl'] h3.truncate,
+html[dir='rtl'] h4.truncate,
+html[dir='rtl'] .font-display.truncate {
+  padding-block: 0.1em;
+}
+
+html[lang='ar'] [class*="line-clamp-"],
+html[dir='rtl'] [class*="line-clamp-"] {
+  padding-block: 0.06em;
+}
+
+/* Directional icon mirroring in RTL */
+[dir='rtl'] .msw-rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Direction-independent isolated LTR tokens (phones, emails, URLs, booking IDs) */
+.msw-ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* RTL-aware sheen & progress animations */
+[dir='rtl'] .meshwari-btn-sheen::before {
+  transform: translateX(130%);
+}
+
+[dir='rtl'] .meshwari-btn-sheen:hover:not(:disabled)::before {
+  transform: translateX(-130%);
+}
+
+[dir='rtl'] .meshwari-progress-fill {
+  transform-origin: right;
+}
+
+@media (min-width: 1024px) {
+  [dir='rtl'] .meshwari-hero-card {
+    transform: perspective(1000px) rotateY(2deg) rotateX(0.75deg);
+  }
+
+  [dir='rtl'] .meshwari-hero-card:hover {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-4px);
+  }
+}
+
+
+/* ==========================================================================
+   MascotLoader — Fast Infinite Running Mascot Track with Door Portals & Ground Line
+   ========================================================================== */
+.msw-mascot-track {
+  --msw-mascot-track-bg: #f4f8f7;
+  --msw-mascot-wipe-bg: #a4c639;
+  --msw-mascot-door-color: #006d67;
+  --msw-mascot-run-duration: 1.45s;
+  --msw-mascot-frame-duration: 0.36s;
+  container-type: inline-size;
+  background-color: var(--msw-mascot-track-bg);
+  direction: ltr;
+}
+
+.dark .msw-mascot-track,
+[data-theme="dark"] .msw-mascot-track {
+  --msw-mascot-track-bg: #182e2c;
+  --msw-mascot-door-color: #a4c639;
+}
+
+.msw-mascot-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.msw-mascot-door {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 9999px;
+  background-color: var(--msw-mascot-door-color);
+  box-shadow: 0 0 8px rgba(0, 109, 103, 0.35);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.msw-mascot-door--left {
+  left: 6px;
+}
+
+.msw-mascot-door--right {
+  right: 6px;
+}
+
+.msw-mascot-ground {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: rgba(0, 109, 103, 0.14);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.dark .msw-mascot-ground,
+[data-theme="dark"] .msw-mascot-ground {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.msw-mascot-wipe {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(164, 198, 57, 0.15) 0%,
+    var(--msw-mascot-wipe-bg) 70%,
+    var(--msw-mascot-wipe-bg) 100%
+  );
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: msw-mascot-wipe var(--msw-mascot-run-duration) linear infinite;
+}
+
+.msw-mascot-runner {
+  position: absolute;
+  bottom: 9px;
+  left: 0;
+  transform: translate3d(-100%, 0, 0);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 15;
+  animation: msw-mascot-run var(--msw-mascot-run-duration) linear infinite;
+}
+
+.msw-mascot-runner--static {
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  animation: none;
+}
+
+.msw-mascot-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+  filter: drop-shadow(0 1px 2px rgba(24, 46, 44, 0.24));
+  animation: msw-mascot-frame var(--msw-mascot-frame-duration) steps(1, end) infinite;
+  animation-delay: calc(
+    -1 * var(--msw-mascot-frame-duration) * (12 - var(--msw-frame-index, 0)) / 12
+  );
+}
+
+.msw-mascot-frame--static {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes msw-mascot-run {
+  0% {
+    transform: translate3d(calc(-100% + 6px), 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100cqw - 6px), 0, 0);
+  }
+}
+
+@keyframes msw-mascot-wipe {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes msw-mascot-frame {
+  0% {
+    opacity: 1;
+  }
+  8.3334% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* ==========================================================================
+   ADMIN DASHBOARD MOTION SYSTEM
+   Subtle, GPU-composited transitions & keyframes (Light/Dark + RTL/LTR)
+   ========================================================================== */
+
+:root {
+  --msw-motion-fast: 160ms;
+  --msw-motion-base: 220ms;
+  --msw-motion-slow: 320ms;
+  --msw-ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* Page transitions */
+.msw-admin-page-enter {
+  animation: msw-admin-page-enter var(--msw-motion-base) var(--msw-ease-out) both;
+}
+
+@keyframes msw-admin-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* KPI card entrance & hover elevation */
+.msw-admin-card-enter {
+  animation: msw-admin-card-enter 260ms var(--msw-ease-out) both;
+  animation-delay: calc(var(--msw-stagger-idx, 0) * 55ms);
+}
+
+@keyframes msw-admin-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.msw-admin-card {
+  transition:
+    transform var(--msw-motion-base) var(--msw-ease-out),
+    box-shadow var(--msw-motion-base) var(--msw-ease-out),
+    border-color var(--msw-motion-base) ease,
+    background-color var(--msw-motion-base) ease;
+}
+
+.msw-admin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-border);
+}
+
+/* Dropdown & popover entrance */
+.msw-dropdown-enter {
+  transform-origin: bottom center;
+  animation: msw-dropdown-enter 180ms var(--msw-ease-out) both;
+}
+
+@keyframes msw-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile sidebar overlay & drawer */
+.msw-overlay-fade {
+  animation: msw-overlay-fade 180ms ease-out both;
+}
+
+@keyframes msw-overlay-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.msw-drawer-slide-in {
+  animation: msw-drawer-slide-ltr 240ms var(--msw-ease-out) both;
+}
+
+[dir='rtl'] .msw-drawer-slide-in {
+  animation-name: msw-drawer-slide-rtl;
+}
+
+@keyframes msw-drawer-slide-ltr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes msw-drawer-slide-rtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Modal backdrop & panel */
+.msw-modal-backdrop-enter {
+  animation: msw-overlay-fade 180ms ease-out both;
+}
+
+.msw-modal-panel-enter {
+  animation: msw-modal-panel-enter 200ms var(--msw-ease-out) both;
+}
+
+@keyframes msw-modal-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Notification & status banners */
+.msw-banner-enter {
+  animation: msw-banner-enter 200ms var(--msw-ease-out) both;
+}
+
+@keyframes msw-banner-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Chart tooltip */
+.msw-tooltip-enter {
+  animation: msw-tooltip-enter 140ms var(--msw-ease-out) both;
+}
+
+@keyframes msw-tooltip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Chart line draw & area fade */
+.msw-chart-line-draw {
+  animation: msw-chart-reveal 620ms var(--msw-ease-out) both;
+}
+
+.msw-chart-area-fade {
+  animation: msw-overlay-fade 480ms ease-out 140ms both;
+}
+
+@keyframes msw-chart-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Progress / distribution bar growth (RTL-aware) */
+.msw-bar-grow {
+  transform-origin: left center;
+  animation: msw-bar-grow 520ms var(--msw-ease-out) both;
+}
+
+[dir='rtl'] .msw-bar-grow {
+  transform-origin: right center;
+}
+
+@keyframes msw-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Gentle table body entrance */
+.msw-table-enter {
+  animation: msw-table-enter 220ms var(--msw-ease-out) both;
+}
+
+@keyframes msw-table-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .meshwari-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .meshwari-page-wipe {
+    display: none !important;
+  }
+
+  .meshwari-hero-card,
+  .meshwari-hero-card:hover {
+    transform: none !important;
+  }
+
+  .msw-mascot-wipe {
+    display: none !important;
+  }
+
+  .msw-mascot-runner {
+    left: 50% !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    animation: none !important;
+  }
+
+  .msw-mascot-frame {
+    opacity: 0 !important;
+    animation: none !important;
+  }
+
+  .msw-mascot-frame:first-child,
+  .msw-mascot-frame--static {
+    opacity: 1 !important;
+  }
+
+
+  .msw-admin-page-enter,
+  .msw-admin-card-enter,
+  .msw-dropdown-enter,
+  .msw-overlay-fade,
+  .msw-drawer-slide-in,
+  .msw-modal-backdrop-enter,
+  .msw-modal-panel-enter,
+  .msw-banner-enter,
+  .msw-tooltip-enter,
+  .msw-chart-area-fade,
+  .msw-table-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .msw-chart-line-draw {
+    animation: none !important;
+    clip-path: none !important;
+  }
+
+  .msw-bar-grow {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .msw-admin-card:hover {
+    transform: none !important;
+  }
+}

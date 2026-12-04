@@ -1,0 +1,703 @@
+{
+  "registration": {
+    "hero": {
+      "titleLine1": "Become an assistant.",
+      "titleLine2": "Earn by the hour.",
+      "subtitle": "Create your account to start your application. It takes a few minutes, and our dedicated team reviews every submission within 24 hours."
+    },
+    "benefits": {
+      "ariaLabel": "Assistant benefits",
+      "flexible-hours": {
+        "title": "Flexible hours",
+        "description": "You set your weekly availability."
+      },
+      "clear-tasks": {
+        "title": "Clear tasks",
+        "description": "Scope & budget upfront."
+      },
+      "fair-earnings": {
+        "title": "Fair earnings",
+        "description": "Every payout transparent."
+      }
+    },
+    "form": {
+      "ariaLabel": "Create your assistant account",
+      "heading": "Create your account",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "mobileLabel": "Mobile number",
+      "mobilePlaceholder": "+963999123456",
+      "mobileHint": "We'll use this number for urgent dispatch alerts.",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "passwordHint": "At least 8 characters.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "confirmPasswordLabel": "Confirm password",
+      "confirmPasswordPlaceholder": "••••••••",
+      "showConfirmPassword": "Show confirm password",
+      "hideConfirmPassword": "Hide confirm password",
+      "passwordsMatch": "Passwords match",
+      "agreePrefix": "I agree to the",
+      "termsLink": "Terms of Service",
+      "agreeAnd": "and",
+      "privacyLink": "Privacy Policy",
+      "agreeSuffix": ".",
+      "submitButton": "Create account",
+      "alreadyHaveAccount": "Already have an account?",
+      "logIn": "Log in",
+      "firstNameLabel": "First name",
+      "firstNamePlaceholder": "Maya",
+      "lastNameLabel": "Last name",
+      "lastNamePlaceholder": "Collins",
+      "submitLoading": "Creating account..."
+    },
+    "passwordStrength": {
+      "tooShort": "Too short",
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "validation": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address (for example, you@example.com).",
+      "mobileRequired": "Enter your mobile number for dispatch alerts.",
+      "mobileInvalid": "Enter a valid international phone number (e.g. +963999123456).",
+      "passwordRequired": "Create a password for your account.",
+      "passwordTooShort": "Password must be at least 8 characters.",
+      "confirmPasswordRequired": "Confirm your password.",
+      "passwordsMismatch": "Passwords do not match.",
+      "termsRequired": "Please agree to the Terms of Service and Privacy Policy to continue.",
+      "firstNameRequired": "Enter your first name.",
+      "firstNameMin": "First name must be at least 2 characters.",
+      "lastNameRequired": "Enter your last name.",
+      "lastNameMin": "Last name must be at least 2 characters."
+    },
+    "preview": {
+      "badge": "Frontend preview · Step 1 validated",
+      "heading": "Registration details ready",
+      "description": "Your inputs passed local validation. No account has been created yet because this standalone interface is not connected to the backend.",
+      "emailLabel": "Email address",
+      "mobileLabel": "Mobile number",
+      "nextStepLabel": "Next onboarding step",
+      "nextStepValue": "Step 2 of 6 · Personal info",
+      "continueButton": "Continue to Step 2",
+      "editButton": "Edit details",
+      "resetButton": "Reset"
+    },
+    "modals": {
+      "closeAria": "Close {{title}}",
+      "gotIt": "Got it",
+      "helpTitle": "Need help getting started?",
+      "helpSubtitle": "Answers to common assistant registration questions",
+      "helpTopics": {
+        "duration": {
+          "question": "How long does the assistant application take?",
+          "answer": "Creating your account and completing all 6 onboarding steps typically takes 5 to 8 minutes. Our team reviews every submission within 24 hours."
+        },
+        "mobile": {
+          "question": "Why do you need my mobile number right away?",
+          "answer": "Once approved, Meshwari sends urgent dispatch alerts and time-sensitive task confirmations via SMS so you never miss an accepted request."
+        },
+        "saveProgress": {
+          "question": "Can I save my progress and finish later?",
+          "answer": "Yes. Your account is created in Step 1 and your progress is saved after each step so you can return anytime using your phone number and password."
+        }
+      },
+      "legal": {
+        "terms": {
+          "title": "Terms of Service",
+          "updated": "Meshwari Assistant Onboarding Preview",
+          "sections": {
+            "independent": {
+              "heading": "1. Independent Assistant Relationship",
+              "body": "Assistants on Meshwari choose when to accept tasks and manage their own weekly availability while upholding Meshwari service and safety standards."
+            },
+            "payouts": {
+              "heading": "2. Transparent Scope & Payouts",
+              "body": "Every task displays its estimated duration, scope, and payout before you accept. Payouts are released according to the schedule configured in Step 5."
+            },
+            "verification": {
+              "heading": "3. Verification & Conduct",
+              "body": "Accurate contact details and identity verification are required prior to activation to protect both customers and assistants."
+            }
+          }
+        },
+        "privacy": {
+          "title": "Privacy Policy",
+          "updated": "Meshwari Assistant Onboarding Preview",
+          "sections": {
+            "collection": {
+              "heading": "1. Information We Collect",
+              "body": "We collect your name, mobile number, and onboarding profile details solely to verify your eligibility and coordinate dispatch communications."
+            },
+            "mobileUsage": {
+              "heading": "2. How Your Mobile Number Is Used",
+              "body": "Your mobile number is used for account verification and urgent dispatch alerts. We never sell or share your personal contact information with third-party marketers."
+            },
+            "dataControl": {
+              "heading": "3. Data Control",
+              "body": "You can update your contact preferences or request deletion of your application data at any time through Meshwari support."
+            }
+          }
+        }
+      }
+    },
+    "feedback": {
+      "dismissAria": "Dismiss message",
+      "networkErrorTitle": "Connection unavailable",
+      "networkErrorMessage": "Could not reach the registration server. Check your network and try again.",
+      "validationErrorTitle": "Invalid registration details",
+      "validationErrorMessage": "Please check your name, mobile number, and password format and try again.",
+      "phoneExistsTitle": "Phone number already registered",
+      "phoneExistsMessage": "An account with this phone number already exists. Try logging in instead.",
+      "rateLimitedTitle": "Too many attempts",
+      "rateLimitedMessage": "You have reached the limit of 5 registration attempts per minute. Please wait and try again.",
+      "serverErrorTitle": "Registration failed",
+      "serverErrorMessage": "Could not create your assistant account right now. Please try again."
+    }
+  },
+  "personalInfo": {
+    "hero": {
+      "titleLine1": "Tell us about",
+      "titleLine2": "yourself.",
+      "subtitle": "Customers see your first name, photo and short bio when you're matched with their requests. Your legal and contact details stay completely private."
+    },
+    "tip": {
+      "title": "Profile Tip",
+      "description": "Assistants with a clear, smiling photo and a friendly, concise bio get approved 40% faster and receive higher customer ratings."
+    },
+    "notices": {
+      "backNotice": "Step 1 navigation will connect once the full onboarding flow is integrated. Your entered details have been kept.",
+      "dismissAria": "Dismiss notice"
+    },
+    "form": {
+      "ariaLabel": "Assistant personal information",
+      "errorSummaryOne": "Please review the highlighted field below before continuing.",
+      "errorSummaryMany": "Please review the {{count}} highlighted fields below before continuing.",
+      "requiredSrOnly": "(required)",
+      "firstNameLabel": "First name",
+      "firstNamePlaceholder": "e.g. Ahmad",
+      "lastNameLabel": "Last name",
+      "lastNamePlaceholder": "e.g. Al-Mansoor",
+      "dobLabel": "Date of birth",
+      "dobHint": "You must be 18 years or older.",
+      "cityLabel": "Current city",
+      "cityPlaceholder": "e.g. Rotterdam",
+      "bioLabel": "Short bio",
+      "bioPlaceholder": "A few lines about your experience, punctuality, and how you like to help clients...",
+      "bioHint": "Up to {{max}} characters. Highlight reliability and how you help customers.",
+      "backButton": "Back",
+      "continueButton": "Continue",
+      "savingButton": "Saving step..."
+    },
+    "photo": {
+      "label": "Profile photo",
+      "previewAlt": "Uploaded profile preview",
+      "readyBadge": "Photo ready",
+      "customerFacingHint": "{{size}} · Customer-facing preview",
+      "changeButton": "Change",
+      "removeButton": "Remove",
+      "removeAria": "Remove profile photo",
+      "dropHere": "Drop your photo here",
+      "uploadPrompt": "Upload profile picture",
+      "uploadHint": "A clear, front-facing photo in good lighting. JPG or PNG up to {{maxMb}} MB.",
+      "kb": "{{value}} KB",
+      "mb": "{{value}} MB"
+    },
+    "validation": {
+      "firstNameRequired": "Please enter your first name.",
+      "firstNameMin": "First name must be at least 2 characters.",
+      "firstNameMax": "First name must be 50 characters or fewer.",
+      "lastNameRequired": "Please enter your last name.",
+      "lastNameMin": "Last name must be at least 2 characters.",
+      "lastNameMax": "Last name must be 50 characters or fewer.",
+      "dobRequired": "Please enter your date of birth.",
+      "dobInvalid": "Please enter a valid date of birth.",
+      "dobMinAge": "You must be {{minAge}} years or older to apply.",
+      "cityRequired": "Please enter your current city.",
+      "cityMin": "City name must be at least 2 characters.",
+      "cityMax": "City name must be 80 characters or fewer.",
+      "bioRequired": "Please write a short bio so customers can get to know you.",
+      "bioMin": "Please write at least {{min}} characters ({{remaining}} more needed).",
+      "bioMax": "Short bio cannot exceed {{max}} characters.",
+      "photoRequired": "Please upload a clear profile picture (JPG or PNG).",
+      "photoInvalidType": "Unsupported file format. Please upload a JPG or PNG image.",
+      "photoTooLarge": "File is too large. Maximum allowed size is {{maxMb}} MB."
+    },
+    "preview": {
+      "ariaLabel": "Step 2 completed preview",
+      "badge": "Step 2 details validated · Standalone preview",
+      "heading": "How customers will see your profile",
+      "description": "This is a frontend preview of your Step 2 details. No data has been sent to a backend yet.",
+      "photoAlt": "{{name}}'s profile",
+      "privateLabel": "Private details stored locally:",
+      "privateSummary": "{{firstName}} {{lastName}} · DOB {{dob}}. Never shown to customers.",
+      "editButton": "Edit details",
+      "readyNext": "Ready to connect to Step 3 (Identity verification)"
+    },
+    "help": {
+      "badge": "Assistant Onboarding Help",
+      "title": "Personal info guidelines",
+      "closeAria": "Close help dialog",
+      "gotIt": "Got it",
+      "faq": {
+        "privacy": {
+          "question": "What details can customers see?",
+          "answer": "Customers only see your first name, profile photo, city, and short bio when you are matched with their requests. Your last name and date of birth stay completely private."
+        },
+        "photo": {
+          "question": "What makes a good profile photo?",
+          "answer": "Use a clear, front-facing photo taken in good natural lighting against a simple background. Avoid sunglasses, group shots, or heavy filters. JPG or PNG up to 5 MB."
+        },
+        "age": {
+          "question": "Why do you ask for my date of birth?",
+          "answer": "All Meshwari assistants must be at least 18 years old to verify eligibility and maintain a trusted community."
+        },
+        "save": {
+          "question": "Can I update my bio or photo later?",
+          "answer": "Yes. You can review your details before final submission in Step 6, and update your public profile anytime from your Assistant Profile settings."
+        }
+      }
+    }
+  },
+  "identityVerification": {
+    "hero": {
+      "titleLine1": "Verify your",
+      "titleLine2": "identity.",
+      "subtitle": "Customers trust assistants with their belongings, so every assistant is ID-verified before joining."
+    },
+    "guidelines": {
+      "basics": {
+        "title": "Check the basics.",
+        "description": "Use a valid, unexpired document. Make sure all four corners and every detail are readable."
+      },
+      "privacy": {
+        "title": "Kept private.",
+        "description": "Your documents are only used for verification by our review team."
+      }
+    },
+    "form": {
+      "ariaLabel": "Identity verification document upload form",
+      "heading": "Upload your documents",
+      "requiredCount": "{{completed}} of {{total}} required",
+      "documentTypeLegend": "Document type",
+      "documentTypeAria": "Select identity document type",
+      "selfieLabel": "Selfie holding your document",
+      "selfieHint": "Your face and the document must both be visible.",
+      "backButton": "Back",
+      "continueButton": "Continue",
+      "dismissAria": "Dismiss message"
+    },
+    "documentTypes": {
+      "national_id": {
+        "label": "National ID",
+        "frontLabel": "Front of document",
+        "backLabel": "Back of document",
+        "frontHint": "JPG, PNG, or WebP · Max 5 MB",
+        "backHint": "JPG, PNG, or WebP · Max 5 MB"
+      },
+      "drivers_license": {
+        "label": "Driver's License",
+        "frontLabel": "Front of license",
+        "backLabel": "Back of license",
+        "frontHint": "JPG, PNG, or WebP · Max 5 MB",
+        "backHint": "JPG, PNG, or WebP · Max 5 MB"
+      },
+      "passport": {
+        "label": "Passport",
+        "frontLabel": "Passport photo page",
+        "backLabel": "Back of document",
+        "frontHint": "Main photo & details page · JPG, PNG",
+        "backHint": "Not needed for passports"
+      }
+    },
+    "upload": {
+      "optional": "Optional",
+      "readyBadge": "Ready for preview",
+      "previewAlt": "Preview of {{label}}",
+      "replaceButton": "Replace",
+      "removeButton": "Remove",
+      "removeAria": "Remove {{label}}",
+      "dropHere": "Drop image here",
+      "chooseFile": "Choose a file",
+      "chooseFileAria": "Choose a file for {{label}}. {{hint}}",
+      "bytes": "{{value}} B",
+      "kb": "{{value}} KB",
+      "mb": "{{value}} MB"
+    },
+    "validation": {
+      "selectFile": "Please select a file to upload.",
+      "unsupportedFormat": "Unsupported file format. Please upload a JPG, PNG, or WebP image.",
+      "fileTooLarge": "File is too large. Maximum allowed size is {{maxLabel}}.",
+      "missingFront": "Please upload the {{label}}.",
+      "missingBack": "Please upload the {{label}}.",
+      "missingSelfie": "Please upload a clear selfie holding your document.",
+      "missingAllRequired": "Please upload all required verification photos before continuing.",
+      "backNotice": "Standalone preview: in the integrated onboarding flow, \"Back\" navigates to Step {{step}} ({{stepTitle}}). Your selected files remain preserved here."
+    },
+    "help": {
+      "title": "Identity verification help",
+      "subtitle": "Quick tips to get your documents approved smoothly",
+      "closeAria": "Close help dialog",
+      "gotIt": "Got it",
+      "faq": {
+        "accepted-ids": {
+          "question": "Which identity documents are accepted?",
+          "answer": "You can verify your identity using a government-issued National ID card, Driver’s License, or valid Passport. Photocopies or screenshots of documents are not accepted."
+        },
+        "selfie-tips": {
+          "question": "How should I take the selfie holding my document?",
+          "answer": "Stand in a well-lit area, hold your ID next to your face without covering any text or your face, and make sure both your face and the document photo are sharp and easy to read."
+        },
+        "passport-back": {
+          "question": "Do I need to upload the back of my passport?",
+          "answer": "No. Select \"Passport\" above the upload area—only the main photo page and your selfie are required."
+        },
+        "privacy-handling": {
+          "question": "Who can see my uploaded documents?",
+          "answer": "Your ID photos are never shared with customers or shown on your public assistant profile. They are strictly reserved for our trust and safety review team."
+        }
+      }
+    },
+    "preview": {
+      "title": "Documents ready for Step {{step}}",
+      "selectedType": "Selected type: {{label}}",
+      "closeAria": "Close preview dialog",
+      "noticeTitle": "Frontend preview only:",
+      "noticeBody": "Your files passed local validation, but no files have been uploaded or verified by a backend service. When integrated into the onboarding flow, continuing will proceed to Step {{step}} ({{stepTitle}}).",
+      "editButton": "Edit documents",
+      "continueButton": "Continue to Step 4",
+      "doneButton": "Done"
+    }
+  },
+  "servicesSetup": {
+    "hero": {
+      "titleLine1": "What would you like",
+      "titleLine2": "to help with?",
+      "subtitle": "Select every service you're happy to offer. You'll only see task offers that match.",
+      "selectedCount": "{{selected}} of {{total}} selected",
+      "selectAll": "Select all",
+      "clearAll": "Clear all"
+    },
+    "services": {
+      "sectionAria": "Services you can offer",
+      "items": {
+        "shopping-errands": {
+          "title": "Shopping & Errands",
+          "description": "Shop from a list and return with receipts."
+        },
+        "pickup-dropoff": {
+          "title": "Pickup & Drop-off",
+          "description": "Collect an item and hand it over with photo proof."
+        }
+      },
+      "categoryHeading": "Category"
+    },
+    "skills": {
+      "heading": "Your skills",
+      "subtitle": "Optional. Pick any that apply.",
+      "selectedCount": "{{count}} selected",
+      "groupAria": "Optional assistant skills",
+      "items": {
+        "own-vehicle": "Own vehicle",
+        "carrying-heavy-items": "Carrying heavy items",
+        "handling-fragile-items": "Handling fragile items",
+        "comparing-prices": "Comparing prices",
+        "arabic": "Arabic",
+        "english": "English"
+      }
+    },
+    "experience": {
+      "heading": "Experience",
+      "subtitle": "Helps us tailor your initial errand offers.",
+      "levels": {
+        "just-starting-out": {
+          "label": "Just starting out",
+          "helper": "Great for getting started — we will prioritize straightforward single-stop errands first."
+        },
+        "under-1-year": {
+          "label": "Less than 1 year",
+          "helper": "You are comfortable with everyday pickups, shopping lists, and photo proof handoffs."
+        },
+        "1-to-3-years": {
+          "label": "1–3 years",
+          "helper": "Experienced with multi-item errands, price comparisons, and tighter time windows."
+        },
+        "3-plus-years": {
+          "label": "3+ years",
+          "helper": "Well suited for bundled tasks, high-trust errands, and recurring customer requests."
+        }
+      }
+    },
+    "footer": {
+      "backButton": "Back",
+      "continueButton": "Continue",
+      "selectAtLeastOne": "Select at least 1 service to continue",
+      "servicesReadyOne": "1 service ready",
+      "servicesReadyMany": "{{count}} services ready"
+    },
+    "validation": {
+      "selectService": "Please select at least one service you are happy to offer before continuing.",
+      "backNotice": "Standalone preview: \"Back\" will navigate to Step 3 (Identity verification) once connected to the onboarding router.",
+      "dismissAria": "Dismiss navigation notice"
+    },
+    "help": {
+      "title": "Services & skills help",
+      "subtitle": "Quick answers for Step 4 of assistant onboarding",
+      "closeAria": "Close help dialog",
+      "gotIt": "Got it",
+      "faq": {
+        "how-matching-works": {
+          "question": "How do my selected services affect task offers?",
+          "answer": "You will only receive task offers that match the services you select here. Selecting more services increases the variety of nearby errands shown to you."
+        },
+        "change-later": {
+          "question": "Can I update my services and skills later?",
+          "answer": "Yes. Once your assistant profile is active, you can adjust your offered services, skills, and experience level anytime from your profile settings."
+        },
+        "skills-optional": {
+          "question": "Are skills required to continue?",
+          "answer": "No. Skills are optional, but adding them helps customers and Meshwari match you with requests that fit your strengths—such as carrying heavy items or speaking both Arabic and English."
+        },
+        "custom-services-optional": {
+          "question": "Do I have to add custom services?",
+          "answer": "No. Selecting at least one category is enough to continue, and adding specific services (such as grocery shopping or pharmacy pickups) helps customers understand what you offer."
+        }
+      }
+    },
+    "preview": {
+      "title": "Step 4 selection preview",
+      "subtitle": "Frontend-only preview · Ready for Step 5 (Work area & availability)",
+      "closeAria": "Close selection preview",
+      "selectedServicesLabel": "Selected services ({{count}})",
+      "skillsLabel": "Skills",
+      "noSkills": "No optional skills selected.",
+      "experienceLabel": "Experience level",
+      "disclaimer": "No data has been submitted to a server. Connect the onboarding store or Step 5 route handler during integration.",
+      "resetButton": "Reset selections",
+      "editButton": "Edit selections",
+      "continueButton": "Continue to Step 5",
+      "customServicesLabel": "Added services",
+      "noCustomServices": "No custom services added."
+    },
+    "customServices": {
+      "heading": "Add your services",
+      "placeholder": "Shopping",
+      "inputAria": "Add a custom service",
+      "addButton": "Add",
+      "removeAria": "Remove {{service}}",
+      "count": "{{count}} added"
+    }
+  },
+  "availability": {
+    "hero": {
+      "titleLine1": "Set Your Work Area",
+      "titleLine2": "& Availability.",
+      "subtitle": "Choose your areas and the time blocks you're free. You'll only be offered tasks that fit. You can change this any time."
+    },
+    "summary": {
+      "ariaLabel": "Current availability summary",
+      "livePreferences": "Live Match Preferences",
+      "howMatchingWorks": "How Task Matching Works",
+      "workAreaDt": "Work area and radius",
+      "areaNotSet": "Area not set yet",
+      "weeklyDt": "Weekly availability summary",
+      "blocksCountOne": "1 block",
+      "blocksCountMany": "{{count}} blocks",
+      "daysCountOne": "1 day",
+      "daysCountMany": "{{count}} days",
+      "acrossSummary": "across {{days}} · {{hours}}/week",
+      "noBlocksSummary": "No time blocks selected yet · Target: {{hours}}/week"
+    },
+    "notices": {
+      "backNotice": "Standalone preview: the previous onboarding step (Step 4) is not connected yet. Your current entries remain preserved.",
+      "dismissAria": "Dismiss notice"
+    },
+    "form": {
+      "ariaLabel": "Work area and availability form",
+      "workAreaLabel": "Main Work Area",
+      "workAreaPlaceholder": "City or neighborhood",
+      "clearWorkAreaAria": "Clear work area",
+      "suggestedAreasAria": "Suggested work areas",
+      "maxTravelLabel": "Maximum Travel Distance",
+      "hoursPerWeekLabel": "Hours You'd Like Per Week",
+      "backButton": "Back",
+      "submitButton": "Submit application"
+    },
+    "suggestedAreas": {
+      "maadi": "Maadi, Cairo",
+      "zamalek": "Zamalek, Cairo",
+      "new-cairo": "New Cairo — 5th Settlement",
+      "nasr-city": "Nasr City, Cairo",
+      "heliopolis": "Heliopolis, Cairo",
+      "sheikh-zayed": "Sheikh Zayed, Giza",
+      "dokki-mohandessin": "Dokki & Mohandessin, Giza",
+      "october": "6th of October City",
+      "smouha": "Smouha, Alexandria",
+      "stanley": "Stanley, Alexandria"
+    },
+    "travelDistances": {
+      "5": "Up to 5 km",
+      "10": "Up to 10 km",
+      "15": "Up to 15 km",
+      "25": "Up to 25 km",
+      "35": "Up to 35 km (City-wide)"
+    },
+    "weeklyHours": {
+      "up-to-5": "Up to 5 hours",
+      "5-10": "5–10 hours",
+      "10-20": "10–20 hours",
+      "20-30": "20–30 hours",
+      "30-plus": "30+ hours (Full-time)"
+    },
+    "grid": {
+      "legend": "Weekly Availability",
+      "hint": "Tap the blocks you're usually free.",
+      "selectedOne": "1 block selected",
+      "selectedMany": "{{count}} blocks selected",
+      "presetsAria": "Quick availability presets",
+      "clearButton": "Clear",
+      "daySrOnly": "Day",
+      "toggleDayTitle": "Toggle all blocks for {{day}}",
+      "toggleDayAria": "Toggle all time blocks for {{day}}",
+      "slotAria": "{{day}} {{block}} ({{range}})",
+      "freeLabel": "Free"
+    },
+    "timeBlocks": {
+      "morning": {
+        "label": "Morning",
+        "range": "8 AM – 12 PM"
+      },
+      "afternoon": {
+        "label": "Afternoon",
+        "range": "12 PM – 5 PM"
+      },
+      "evening": {
+        "label": "Evening",
+        "range": "5 PM – 10 PM"
+      }
+    },
+    "presets": {
+      "weekdays-daytime": "Weekdays (Daytime)",
+      "evenings": "All Evenings",
+      "weekends": "Weekends"
+    },
+    "validation": {
+      "workAreaRequired": "Please enter your main city or neighborhood.",
+      "workAreaMin": "Work area must be at least 2 characters.",
+      "maxTravelRequired": "Please choose a maximum travel distance.",
+      "availabilityRequired": "Select at least one weekly time block when you are usually free.",
+      "hoursRequired": "Please select your preferred hours per week."
+    },
+    "help": {
+      "title": "Work Area & Availability Help",
+      "subtitle": "Quick answers for Step 5 of your assistant application",
+      "closeAria": "Close help dialog",
+      "gotIt": "Got it",
+      "faq": {
+        "work-area": {
+          "question": "How is my main work area used?",
+          "answer": "Meshwari prioritizes nearby errands centered around your chosen city or neighborhood so you spend less time commuting between tasks."
+        },
+        "change-later": {
+          "question": "Can I change my travel distance or schedule later?",
+          "answer": "Yes. Once your assistant account is active, you can update your preferred area, travel radius, and weekly availability anytime from your Assistant Profile."
+        },
+        "must-accept": {
+          "question": "Do I have to accept every task offered during my free blocks?",
+          "answer": "No. Marking a block simply tells Meshwari when you are usually available. You can still review each task’s details before choosing to accept it."
+        }
+      }
+    },
+    "preview": {
+      "title": "Application Details Validated",
+      "subtitle": "Step 5 of 6 · Work area & availability summary",
+      "closeAria": "Close application preview",
+      "noticeTitle": "Frontend preview only:",
+      "noticeBody": "Your selections passed validation, but no data has been sent to a backend server in this standalone view.",
+      "workAreaLabel": "Work Area & Radius",
+      "targetHoursLabel": "Target Weekly Hours",
+      "perWeekSuffix": "{{hours}} per week",
+      "weeklyLabelOne": "Weekly Availability (1 block)",
+      "weeklyLabelMany": "Weekly Availability ({{count}} blocks)",
+      "resetButton": "Reset Form",
+      "editButton": "Edit Details"
+    }
+  },
+  "applicationStatus": {
+    "hero": {
+      "titleLine1": "Thanks! We're",
+      "titleLine2": "reviewing your application.",
+      "notificationNote": "We'll notify you by email and in the app as soon as there's an update."
+    },
+    "summary": {
+      "eyebrow": "Current status",
+      "statusInReview": "Under Review",
+      "statusApproved": "Identity verified",
+      "statusRejected": "Application rejected",
+      "statusDescription": "Our team is checking your identity documents and details.",
+      "rejectionReason": "Reason: {{reason}}",
+      "referenceIdLabel": "Reference ID",
+      "copyButton": "Copy",
+      "copiedButton": "Copied",
+      "copyAria": "Copy application reference ID",
+      "copiedAria": "Application reference ID copied",
+      "submittedAt": "Submitted today · Est. review time 24–48 hours"
+    },
+    "timeline": {
+      "ariaLabel": "Application review timeline",
+      "activeBadge": "Active",
+      "viewSubmittedItems": "View submitted items",
+      "hideSubmittedItems": "Hide submitted items",
+      "steps": {
+        "submitted": {
+          "title": "Application submitted",
+          "description": "Your details, documents and availability are with us."
+        },
+        "identity-review": {
+          "title": "Identity and details review",
+          "description": "In progress."
+        },
+        "decision": {
+          "title": "Decision",
+          "description": "Approved, or we'll tell you what's missing."
+        }
+      },
+      "checklist": {
+        "personal-details": "Personal profile & contact information",
+        "identity-docs": "Government ID & verification documents",
+        "availability": "Weekly availability & preferred service areas"
+      }
+    },
+    "actions": {
+      "backToLogin": "Back to Login",
+      "standaloneNotice": "Standalone preview: this action will navigate to the Login page (/login) once integrated into app routing.",
+      "dismissAria": "Dismiss notice"
+    },
+    "help": {
+      "eyebrow": "Application Help",
+      "title": "Questions about your review?",
+      "closeAria": "Close help dialog",
+      "referenceIdLabel": "Your Reference ID",
+      "copyIdButton": "Copy ID",
+      "copiedButton": "Copied",
+      "footerNote": "Keep your reference ID handy if you reach out to Meshwari support. Direct support messaging will be enabled once backend services are connected.",
+      "faq": {
+        "review-duration": {
+          "question": "How long does the application review usually take?",
+          "answer": "Most Meshwari assistant applications are reviewed within 24 to 48 hours. You will receive an email and an in-app notification as soon as a decision is ready."
+        },
+        "missing-docs": {
+          "question": "What happens if a document is unclear or missing?",
+          "answer": "If our verification team needs a clearer photo or additional information, we'll email you with the exact item needed so you can update your application without starting over."
+        },
+        "after-approval": {
+          "question": "When can I start accepting errands?",
+          "answer": "Once your application is approved, sign in to your Meshwari account to access the Assistant Dashboard, browse nearby requests, and start accepting tasks."
+        }
+      }
+    }
+  }
+}

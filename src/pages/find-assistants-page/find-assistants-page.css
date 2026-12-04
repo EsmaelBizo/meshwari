@@ -1,0 +1,79 @@
+/*
+ * Page-local styles for FindAssistantsPage.
+ * Uses centralized semantic theme tokens defined in src/index.css.
+ */
+
+.find-assistants-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--color-primary-border) 0%,
+    var(--color-primary-border) var(--range-percent, 60%),
+    var(--color-border) var(--range-percent, 60%),
+    var(--color-border) 100%
+  );
+}
+
+[dir='rtl'] .find-assistants-range {
+  background: linear-gradient(
+    to left,
+    var(--color-primary-border) 0%,
+    var(--color-primary-border) var(--range-percent, 60%),
+    var(--color-border) var(--range-percent, 60%),
+    var(--color-border) 100%
+  );
+}
+
+.find-assistants-range:focus-visible {
+  box-shadow: var(--color-focus-ring-shadow);
+}
+
+.find-assistants-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--color-surface-elevated);
+  border: 2.5px solid var(--color-primary-border);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 180ms var(--meshwari-ease, ease), box-shadow 180ms ease;
+}
+
+.find-assistants-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+.find-assistants-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--color-surface-elevated);
+  border: 2.5px solid var(--color-primary-border);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 180ms var(--meshwari-ease, ease), box-shadow 180ms ease;
+}
+
+.find-assistants-range::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+/* Hide scrollbars cleanly on horizontal quick-filter chip strips on mobile */
+.find-assistants-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.find-assistants-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

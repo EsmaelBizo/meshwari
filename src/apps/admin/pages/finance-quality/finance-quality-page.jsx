@@ -1,0 +1,562 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  CheckCircle2,
+  Download,
+  RefreshCw,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Wallet,
+} from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import Badge from '../../../../components/ui/badge';
+import Button from '../../../../components/ui/button';
+import Card from '../../../../components/ui/card';
+import EmptyState from '../../../../components/ui/empty-state';
+import Modal from '../../../../components/ui/modal';
+import AdminKpiCard from '../../components/admin-kpi-card';
+import AdminPagination from '../../components/admin-pagination';
+import AdminStatusBadge from '../../components/admin-status-badge';
+import { formatCents } from '../../../../i18n/formatters';
+import {
+  useApprovePayment,
+  usePaymentsList,
+  useRejectPayment,
+} from '../../../../hooks/payments/use-payments';
+import {
+  useAdminFinanceSummary,
+  useAdminFinanceTransactions,
+  useAdminQuality,
+  useAdminSettlementsList,
+  useAdminSettlementsSummary,
+  usePaySettlement,
+} from '../../hooks/use-admin-dashboard';
+import { mapAdminTransactionRow } from '../../utils/admin-mappers';
+import { useAdminHeader } from '../../layouts/admin-layout/admin-header-context';
+import { downloadCsvFile } from '../../utils/export-csv';
+
+export function FinanceQualityPage() {
+  const { t } = useTranslation('admin');
+  const { setHeaderConfig } = useAdminHeader();
+
+  const [search, setSearch] = useState('');
+  const [typeFilter, setTypeFilter] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [isRuleModalOpen, setIsRuleModalOpen] = useState(false);
+  const [reconcileNotice, setReconcileNotice] = useState(false);
+
+  const financeSummaryQuery = useAdminFinanceSummary(30);
+  const settlementsSummaryQuery = useAdminSettlementsSummary();
+  const financeTxnsQuery = useAdminFinanceTransactions({
+    page: currentPage,
+    limit: 20,
+    type: typeFilter !== 'all' ? typeFilter.toUpperCase() : undefined,
+  });
+  const qualityQuery = useAdminQuality({ page: 1, limit: 10 });
+  const pendingPaymentsQuery = usePaymentsList({ status: 'PENDING', page: 1, limit: 10 });
+  const approvePaymentMutation = useApprovePayment();
+  const rejectPaymentMutation = useRejectPayment();
+  const pendingSettlementsQuery = useAdminSettlementsList({ status: 'PENDING', page: 1, limit: 10 });
+  const paySettlementMutation = usePaySettlement();
+
+  const financeSummary = financeSummaryQuery.data || {};
+  const settlementsSummary = settlementsSummaryQuery.data;
+  const qualityData = qualityQuery.data || {};
+  const paidSettlementCents = Array.isArray(settlementsSummary)
+    ? settlementsSummary
+        .filter((row) => String(row?.status || '').toUpperCase() === 'PAID')
+        .reduce((sum, row) => sum + Number(row?._sum?.amount ?? 0), 0)
+    : Number(settlementsSummary?.totalPaid ?? settlementsSummary?.paidAmount ?? 0);
+  const mappedTxns = useMemo(
+    () => (financeTxnsQuery.data?.items || []).map((tx) => mapAdminTransactionRow(tx)),
+    [financeTxnsQuery.data]
+  );
+
+  const filteredTxns = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return mappedTxns.filter((item) => {
+      if (statusFilter !== 'all' && item.status !== statusFilter) return false;
+      if (!q) return true;
+      return (
+        item.txnRef.toLowerCase().includes(q) ||
+        item.booking.toLowerCase().includes(q) ||
+        item.customer.toLowerCase().includes(q) ||
+        item.assistant.toLowerCase().includes(q)
+      );
+    });
+  }, [mappedTxns, search, statusFilter]);
+
+  const handleExport = () => {
+    downloadCsvFile(
+      'meshwari-finance-transactions.csv',
+      ['Txn Ref', 'Booking', 'Date', 'Type', 'Customer', 'Assistant', 'Gross', 'Fee', 'Net Payout', 'Status'],
+      filteredTxns.map((tx) => [
+        tx.txnRef,
+        tx.booking,
+        tx.dateTime,
+        tx.type,
+        tx.customer,
+        tx.assistant,
+        tx.gross.toFixed(2),
+        tx.fee.toFixed(2),
+        tx.netPayout.toFixed(2),
+        tx.status,
+      ])
+    );
+  };
+
+  useEffect(() => {
+    setHeaderConfig({
+      breadcrumb: t('finance.breadcrumb'),
+      actions: (
+        <Button variant="primary" size="xs" onClick={handleExport}>
+          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{t('common.exportCsv')}</span>
+        </Button>
+      ),
+    });
+    return () => setHeaderConfig({ breadcrumb: '', actions: null });
+  }, [t, filteredTxns]);
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-[var(--tracking-heading)] text-[var(--color-text-primary)]">
+            {t('finance.title')}
+          </h1>
+          <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+            {t('finance.subtitle')}
+          </p>
+        </div>
+        <Badge intent="neutral" size="sm">
+          {t('common.sampleBadge')}
+        </Badge>
+      </div>
+
+      {/* 3 Top KPI Cards */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <AdminKpiCard
+          layout="operations"
+          label={t('finance.kpis.platformFees')}
+          value={formatCents(financeSummary.platformFeesCents ?? financeSummary.platformFees ?? financeSummary.totalCommission ?? 0)}
+          delta={t('finance.kpis.platformFeesDelta')}
+          footer={t('finance.kpis.platformFeesFoot')}
+          icon={Wallet}
+          tone="teal"
+          animateIndex={0}
+        />
+        <AdminKpiCard
+          layout="operations"
+          label={t('finance.kpis.settlements')}
+          value={formatCents(paidSettlementCents)}
+          delta={t('finance.kpis.settlementsDelta')}
+          deltaTone="info"
+          footer={t('finance.kpis.settlementsFoot')}
+          icon={CheckCircle2}
+          tone="info"
+          animateIndex={1}
+        />
+        <AdminKpiCard
+          layout="operations"
+          label={t('finance.kpis.quality')}
+          value={`${Number(qualityData.averageRating ?? 0).toFixed(2)} / 5.0`}
+          delta={t('finance.kpis.qualityDelta')}
+          footer={t('finance.kpis.qualityFoot')}
+          icon={Sparkles}
+          tone="lime"
+          animateIndex={2}
+        />
+      </div>
+
+      {/* Funds Distribution */}
+      <Card variant="default" padding="lg">
+        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-subtle)]">
+          {t('finance.distribution.eyebrow')}
+        </p>
+        <p className="mt-1 font-display text-2xl font-bold text-[var(--color-text-primary)] msw-num">
+          $17,679.20
+        </p>
+        <p className="text-xs text-[var(--color-text-muted)]">
+          {t('finance.distribution.caption')}
+        </p>
+
+        <div className="mt-5 space-y-4">
+          <div>
+            <div className="flex items-center justify-between text-xs font-semibold">
+              <span className="text-[var(--color-text-primary)]">
+                {t('finance.distribution.payoutsLabel')}
+              </span>
+              <span className="font-mono text-[var(--color-text-primary)]">$15,557.70</span>
+            </div>
+            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--color-surface-muted)]">
+              <div className="msw-bar-grow h-full w-[88%] rounded-full bg-[var(--color-primary)]" />
+            </div>
+            <div className="mt-1 flex items-center justify-between text-[11px] text-[var(--color-text-muted)]">
+              <span>{t('finance.distribution.payoutsFootLeft')}</span>
+              <span>{t('finance.distribution.payoutsFootRight')}</span>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-xs font-semibold">
+              <span className="text-[var(--color-text-primary)]">
+                {t('finance.distribution.feeLabel')}
+              </span>
+              <span className="font-mono text-[var(--color-text-primary)]">$1,894.20</span>
+            </div>
+            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--color-surface-muted)]">
+              <div className="msw-bar-grow h-full w-[20%] rounded-full bg-amber-500" style={{ animationDelay: '90ms' }} />
+            </div>
+            <div className="mt-1 flex items-center justify-between text-[11px] text-[var(--color-text-muted)]">
+              <span>{t('finance.distribution.feeFootLeft')}</span>
+              <span>{t('finance.distribution.feeFootRight')}</span>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      {/* Standard Commission Rule */}
+      <Card
+        variant="default"
+        padding="lg"
+        className="border-[var(--color-success-border)] bg-[var(--color-primary-soft)]/50"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--color-text-primary)]">
+            {t('finance.commission.title')}
+            <ShieldCheck className="h-4 w-4 text-[var(--color-primary-text)]" aria-hidden="true" />
+          </span>
+          <Badge intent="success" size="sm" dot>
+            {t('finance.commission.active')}
+          </Badge>
+        </div>
+
+        <p className="mt-3 font-display text-3xl font-extrabold text-[var(--color-primary-text)] msw-num">
+          20%
+        </p>
+        <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--color-text-secondary)]">
+          {t('finance.commission.description')}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-divider)] pt-3">
+          <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
+            {t('finance.commission.contractLabel')}
+          </span>
+          <Button variant="outline" size="xs" onClick={() => setIsRuleModalOpen(true)}>
+            {t('finance.commission.configure')}
+          </Button>
+        </div>
+      </Card>
+
+      {/* Financial Transactions & Settlements */}
+      <div className="space-y-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-subtle)]">
+              {t('finance.ledger.eyebrow')}
+            </p>
+            <h2 className="font-display text-lg font-bold text-[var(--color-text-primary)]">
+              {t('finance.ledger.title')}
+            </h2>
+            <p className="text-xs text-[var(--color-text-muted)]">
+              {t('finance.ledger.subtitle')}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="xs" onClick={handleExport}>
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('common.exportCsv')}</span>
+            </Button>
+            <Button
+              variant="primary"
+              size="xs"
+              onClick={() => setReconcileNotice((prev) => !prev)}
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('finance.ledger.reconcile')}</span>
+            </Button>
+          </div>
+        </div>
+
+        {reconcileNotice && (
+          <div className="msw-banner-enter rounded-xl border border-[var(--color-info-border)] bg-[var(--color-info-bg)] px-3.5 py-2.5 text-xs text-[var(--color-info)]">
+            {t('finance.ledger.reconcileNotice')}
+          </div>
+        )}
+
+        <Card variant="default" padding="none" className="overflow-hidden">
+          <div className="space-y-4 border-b border-[var(--color-divider)] p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-subtle)]">
+                  {t('finance.ledger.journalEyebrow')}
+                </p>
+                <h3 className="mt-0.5 font-display text-base font-bold text-[var(--color-text-primary)]">
+                  {t('finance.ledger.journalTitle')}
+                </h3>
+              </div>
+              <Badge intent="neutral" size="sm">
+                {t('common.sampleEntries', { count: filteredTxns.length })}
+              </Badge>
+            </div>
+
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative flex-1 sm:max-w-sm">
+                <Search
+                  className="pointer-events-none absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--color-text-subtle)]"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={t('finance.ledger.searchPlaceholder')}
+                  className="msw-input h-9 w-full ps-9 pe-3 text-xs"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={typeFilter}
+                  onChange={(e) => setTypeFilter(e.target.value)}
+                  aria-label={t('finance.ledger.allTypes')}
+                  className="msw-input h-9 px-3 text-xs cursor-pointer"
+                >
+                  <option value="all">{t('finance.ledger.allTypes')}</option>
+                  <option value="feeCollection">{t('statuses.feeCollection')}</option>
+                  <option value="settlement">{t('statuses.settlement')}</option>
+                  <option value="refund">{t('statuses.refund')}</option>
+                </select>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  aria-label={t('finance.ledger.allStatuses')}
+                  className="msw-input h-9 px-3 text-xs cursor-pointer"
+                >
+                  <option value="all">{t('finance.ledger.allStatuses')}</option>
+                  <option value="settled">{t('statuses.settled')}</option>
+                  <option value="pending">{t('statuses.pending')}</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch('');
+                    setTypeFilter('all');
+                    setStatusFilter('all');
+                  }}
+                  className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
+                >
+                  {t('common.clearFilters')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {filteredTxns.length === 0 ? (
+            <div className="p-6">
+              <EmptyState icon={Wallet} title={t('finance.ledger.empty')} />
+            </div>
+          ) : (
+            <div className="overflow-x-auto msw-table-enter">
+              <table className="w-full min-w-[920px] text-start text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--color-divider)] bg-[var(--color-background-secondary)] text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.txnRef')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.booking')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.dateTime')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.type')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.parties')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.gross')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.fee')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.net')}</th>
+                    <th className="px-4 py-3 text-start">{t('finance.ledger.columns.status')}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--color-divider)]">
+                  {filteredTxns.map((tx) => (
+                    <tr key={tx.txnRef} className="transition-colors hover:bg-[var(--color-hover-bg)]">
+                      <td className="px-4 py-3.5 font-mono font-semibold text-[var(--color-text-primary)]">
+                        {tx.txnRef}
+                      </td>
+                      <td className="px-4 py-3.5 font-mono font-semibold text-[var(--color-primary-text)]">
+                        {tx.booking}
+                      </td>
+                      <td className="px-4 py-3.5 text-[var(--color-text-muted)]">{tx.dateTime}</td>
+                      <td className="px-4 py-3.5">
+                        <AdminStatusBadge statusKey={tx.type} showDot={false} />
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <div className="flex items-center gap-2">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-[10px] font-bold text-[var(--color-primary-text)]">
+                            {tx.customerInitials}
+                          </span>
+                          <div>
+                            <p className="font-semibold text-[var(--color-text-primary)]">
+                              {tx.customer}
+                            </p>
+                            <p className="text-[11px] text-[var(--color-text-muted)]">
+                              → {tx.assistant}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td
+                        className={`px-4 py-3.5 font-mono font-semibold ${
+                          tx.gross < 0 ? 'text-[var(--color-error)]' : 'text-[var(--color-text-primary)]'
+                        }`}
+                      >
+                        {tx.gross < 0 ? `-$${Math.abs(tx.gross).toFixed(2)}` : `$${tx.gross.toFixed(2)}`}
+                      </td>
+                      <td className="px-4 py-3.5 font-mono font-semibold text-[var(--color-success)]">
+                        {tx.fee > 0 ? `+$${tx.fee.toFixed(2)}` : '$0.00'}
+                      </td>
+                      <td
+                        className={`px-4 py-3.5 font-mono font-semibold ${
+                          tx.netPayout < 0
+                            ? 'text-[var(--color-error)]'
+                            : 'text-[var(--color-text-primary)]'
+                        }`}
+                      >
+                        {tx.netPayout < 0
+                          ? `-$${Math.abs(tx.netPayout).toFixed(2)}`
+                          : `$${tx.netPayout.toFixed(2)}`}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <AdminStatusBadge statusKey={tx.status} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-3 border-t border-[var(--color-divider)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <p className="text-xs text-[var(--color-text-muted)]">
+              {t('finance.ledger.showing', { shown: filteredTxns.length, total: '1,092' })}
+            </p>
+            <AdminPagination
+              currentPage={currentPage}
+              totalPages={3}
+              onPageChange={setCurrentPage}
+            />
+          </div>
+        </Card>
+      </div>
+
+      {/* Overall Quality & Ratings */}
+      <Card variant="default" padding="lg">
+        <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--color-text-subtle)]">
+          {t('finance.quality.eyebrow')}
+        </p>
+        <h2 className="mt-0.5 font-display text-lg font-bold text-[var(--color-text-primary)]">
+          {t('finance.quality.title')}
+        </h2>
+        <p className="text-xs text-[var(--color-text-muted)]">
+          {t('finance.quality.subtitle')}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <span className="font-display text-4xl font-extrabold text-[var(--color-text-primary)] msw-num">
+            {Number(qualityData.averageRating ?? 0).toFixed(2)}
+          </span>
+          <div>
+            <div className="text-amber-500 text-sm">
+              {'★'.repeat(Math.round(Number(qualityData.averageRating ?? 0)))}
+            </div>
+            <p className="text-xs font-bold text-[var(--color-text-primary)]">
+              {t('finance.quality.ratingLabel')}
+            </p>
+            <p className="text-[11px] text-[var(--color-text-muted)]">
+              {t('finance.quality.reviewsCount', { count: Number(qualityData.totalReviews ?? 0) })}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 space-y-2.5">
+          {[5, 4, 3, '1_2'].map((key, idx) => {
+            const distribution = qualityData.distribution || {};
+            const total = Number(qualityData.totalReviews ?? 0);
+            const count =
+              key === '1_2'
+                ? Number(distribution[1] ?? 0) + Number(distribution[2] ?? 0)
+                : Number(distribution[key] ?? 0);
+            const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+            return (
+              <div key={key} className="flex items-center gap-3 text-xs">
+                <span className="w-16 shrink-0 text-[var(--color-text-muted)]">
+                  {t(`finance.quality.stars.${key}`)}
+                </span>
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--color-surface-muted)]">
+                  <div
+                    className="msw-bar-grow h-full rounded-full bg-amber-400"
+                    style={{ width: `${percent}%`, animationDelay: `${idx * 45}ms` }}
+                  />
+                </div>
+                <span className="w-10 text-end font-semibold text-[var(--color-text-primary)] msw-num">
+                  {percent}%
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-5 space-y-2.5 border-t border-[var(--color-divider)] pt-4">
+          {(qualityData.items || []).length === 0 ? (
+            <p className="text-xs text-[var(--color-text-muted)]">{t('finance.ledger.empty')}</p>
+          ) : (
+            qualityData.items.map((rev) => {
+              const author = rev.client?.fullName || '—';
+              const initials = author
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0])
+                .join('')
+                .toUpperCase();
+              return (
+                <div
+                  key={rev.id}
+                  className="flex items-start gap-3 rounded-xl bg-[var(--color-background-secondary)] p-3.5"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs font-bold text-[var(--color-primary-text)]">
+                    {initials || '—'}
+                  </span>
+                  <div className="min-w-0 flex-1 text-xs">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-bold text-[var(--color-text-primary)]">{author}</span>
+                      <span className="text-amber-500">{'★'.repeat(Number(rev.rating) || 0)}</span>
+                    </div>
+                    {rev.comment && (
+                      <p className="mt-1 italic text-[var(--color-text-secondary)]">“{rev.comment}”</p>
+                    )}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </Card>
+
+      <Modal
+        isOpen={isRuleModalOpen}
+        onClose={() => setIsRuleModalOpen(false)}
+        title={t('finance.commission.modalTitle')}
+        size="sm"
+        footer={
+          <Button variant="primary" size="sm" onClick={() => setIsRuleModalOpen(false)}>
+            {t('common.close')}
+          </Button>
+        }
+      >
+        <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">
+          {t('finance.commission.modalBody')}
+        </p>
+      </Modal>
+    </div>
+  );
+}
+
+export default FinanceQualityPage;

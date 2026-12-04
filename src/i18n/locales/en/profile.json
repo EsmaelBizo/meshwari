@@ -1,0 +1,295 @@
+{
+  "customer": {
+    "title": "Profile & support",
+    "subtitle": "Manage your personal details, appearance, and help requests in one place.",
+    "header": {
+      "navNotice": "{{label}} navigation is wired during main app integration.",
+      "dismiss": "Dismiss",
+      "notificationsUnreadAria": "Notifications, {{count}} unread",
+      "recentNotificationsAria": "Recent notifications",
+      "accountMenuAria": "Account menu for {{name}}",
+      "customerFallback": "Customer",
+      "mobileNavAria": "Mobile customer navigation",
+      "currentBadge": "Current",
+      "notifications": {
+        "notif1": {
+          "title": "Booking confirmed",
+          "message": "Your grocery pickup errand with Tareq is confirmed for today at 4:00 PM.",
+          "time": "12m ago"
+        },
+        "notif2": {
+          "title": "Assistant on the way",
+          "message": "Lina has started heading to the pharmacy pickup location.",
+          "time": "1h ago"
+        },
+        "notif3": {
+          "title": "Receipt ready",
+          "message": "Your summary for order #MSH-2041 is ready to review.",
+          "time": "Yesterday"
+        }
+      }
+    },
+    "personalInfo": {
+      "title": "Personal information",
+      "subtitle": "Keep your contact details up to date.",
+      "fullNameLabel": "Full name",
+      "fullNamePlaceholder": "Enter your full name",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Not added",
+      "phoneHint": "Used by your assistant to coordinate active errands.",
+      "savedNotice": "Profile changes saved locally for this preview. Backend sync will connect in integration.",
+      "validation": {
+        "fullNameRequired": "Please enter your full name.",
+        "fullNameMinLength": "Full name must be at least 2 characters.",
+        "phoneInvalid": "Enter a valid phone number (7–20 digits) or leave blank."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "Quick answers about using Meshwari.",
+      "notFoundPrompt": "Didn't find what you need?",
+      "askSupportButton": "Send a message to support",
+      "items": {
+        "bookingConfirmation": {
+          "question": "When is my booking confirmed?",
+          "answer": "Your booking is confirmed as soon as a verified Meshwari assistant accepts your request. You will receive an in-app notification with your assistant’s profile and estimated arrival window."
+        },
+        "combineTasks": {
+          "question": "Can I combine more than one task?",
+          "answer": "Yes. You can include multiple stops or related errands inside a single request as long as they are listed clearly in your task notes so your assistant can plan the route and time estimate accurately."
+        },
+        "changeBooking": {
+          "question": "How do I change a booking?",
+          "answer": "Open My Bookings and select your active request to adjust instructions or timing before an assistant starts the errand. Once a task is in progress, contact support using the form on this page for urgent changes."
+        }
+      }
+    },
+    "contactSupport": {
+      "title": "Contact support",
+      "subtitle": "Send a question about your account or a booking.",
+      "topicLabel": "Topic",
+      "topics": {
+        "bookingQuestion": "Booking question",
+        "accountProfile": "Account & profile",
+        "pricingBilling": "Pricing & billing",
+        "assistantFeedback": "Assistant feedback",
+        "other": "Other question"
+      },
+      "messageLabel": "Message",
+      "messagePlaceholder": "How can we help?",
+      "sendButton": "Send message",
+      "confirmationNotice": "Message recorded locally in this frontend preview. Live support submission will be enabled after backend integration.",
+      "availabilityTitle": "Support availability",
+      "marketNotice": "Support response channels and service hours will be configured for the launch market.",
+      "previewQueueTitle": "Local preview queue ({{count}})",
+      "notSentBadge": "Not sent to server",
+      "removePreviewAria": "Remove local message preview",
+      "validation": {
+        "messageRequired": "Please enter a message describing how we can help.",
+        "messageMinLength": "Please include at least {{min}} characters so support has enough context."
+      }
+    }
+  },
+  "assistant": {
+    "header": {
+      "title": "Profile & Settings",
+      "subtitle": "Manage general profile details, work zones, notifications, and confirmed security updates."
+    },
+    "signedOut": {
+      "title": "Signed out of preview session",
+      "description": "This is a frontend-only sign-out state. Once authentication routing is integrated, confirming sign out will redirect to the login page.",
+      "goToLogin": "Go to Login",
+      "returnToSettings": "Return to Profile & Settings"
+    },
+    "feedback": {
+      "dismissAria": "Dismiss notification",
+      "editsDiscarded": "Unsaved profile edits were discarded.",
+      "fixHighlightedFields": "Please fix the highlighted fields before saving.",
+      "profileSavedLocal": "Profile changes saved locally for this preview (not synced to a live account).",
+      "appearanceUpdated": "Profile appearance updated locally.",
+      "serviceEnabled": "{{service}} enabled in local preferences.",
+      "servicePaused": "{{service}} paused in local preferences.",
+      "workAreaUpdated": "Work area & availability updated locally.",
+      "notificationOn": "{{notification}} notifications turned on.",
+      "notificationOff": "{{notification}} notifications turned off.",
+      "passwordValidated": "Password update validated locally (no live authentication backend connected).",
+      "sessionRemoved": "Session removed from local preview list.",
+      "otherSessionsSignedOut": "All other active sessions have been signed out.",
+      "signedOutPreview": "Signed out of local preview session. No live account was affected.",
+      "previewRestored": "Preview session restored.",
+      "otherSessionsError": "Could not sign out other sessions. Please try again."
+    },
+    "profileDetails": {
+      "fallbackName": "Meshwari Assistant",
+      "verifiedAssistant": "Verified assistant",
+      "memberSince": "Member since {{year}}",
+      "ratingCount": "({{count}} task ratings)",
+      "editPhoto": "Edit photo",
+      "firstNameLabel": "First name",
+      "lastNameLabel": "Last name",
+      "emailLabel": "Email address",
+      "phoneLabel": "Phone number",
+      "preferredLanguageLabel": "Preferred language",
+      "languageOptions": {
+        "en": "English",
+        "ar": "Arabic (العربية)",
+        "bilingual": "English & Arabic"
+      },
+      "cityLabel": "City or town",
+      "cityPlaceholder": "Your city",
+      "unsavedNotice": "You have unsaved local edits. Changes are stored only in this preview session.",
+      "previewNotice": "Changes are not saved to a live account.",
+      "saving": "Saving...",
+      "validation": {
+        "firstNameRequired": "First name is required.",
+        "lastNameRequired": "Last name is required.",
+        "emailRequired": "Email address is required.",
+        "emailInvalid": "Enter a valid email address.",
+        "phoneRequired": "Phone number is required.",
+        "phoneInvalid": "Enter a valid phone number."
+      }
+    },
+    "editPhoto": {
+      "title": "Edit profile photo",
+      "description": "Upload a local preview image or choose a Meshwari initials badge style.",
+      "previewAlt": "Profile preview",
+      "uploadImage": "Upload image",
+      "chooseBadgeColor": "Or choose an initials badge color",
+      "applyPhoto": "Apply photo",
+      "themes": {
+        "mint": "Mint Teal",
+        "teal": "Deep Teal",
+        "lime": "Fresh Lime",
+        "pine": "Dark Pine"
+      },
+      "errors": {
+        "invalidType": "Please select a valid image file (PNG, JPG, or WebP).",
+        "tooLarge": "Please choose an image smaller than 2 MB."
+      }
+    },
+    "services": {
+      "title": "Services & work preferences",
+      "description": "Manage what you want to be offered.",
+      "toggleAria": "Toggle {{service}}",
+      "items": {
+        "shoppingAssistance": {
+          "title": "Shopping assistance",
+          "description": "Grocery runs, pharmacy pickups, and everyday retail errands"
+        },
+        "pickupDropoff": {
+          "title": "Pickup & drop-off",
+          "description": "Document delivery, parcels, and scheduled local drop-offs"
+        }
+      }
+    },
+    "workArea": {
+      "title": "Work area & availability",
+      "rowDescription": "Review days, hours, and travel distance",
+      "modalDescription": "Adjust the days, hours, and maximum travel radius for incoming task offers.",
+      "availableDays": "Available days",
+      "startTime": "Start time",
+      "endTime": "End time",
+      "maxDistance": "Maximum travel distance",
+      "distanceKm": "{{distance}} km",
+      "primaryZoneLabel": "Primary neighborhood or zone",
+      "primaryZonePlaceholder": "e.g., Central District",
+      "saveButton": "Save availability",
+      "summary": {
+        "notConfigured": "No availability configured",
+        "noDaysSelected": "No days selected",
+        "everyDay": "Every day",
+        "weekdays": "Mon–Fri",
+        "upToKm": "Up to {{distance}} km",
+        "format": "{{days}} · {{start}}–{{end}} · {{distance}}"
+      },
+      "errors": {
+        "noDaysSelected": "Select at least one available working day.",
+        "invalidTimeRange": "End time must be later than start time."
+      }
+    },
+    "notifications": {
+      "description": "Choose which account updates you would like to receive.",
+      "toggleAria": "Toggle {{notification}}",
+      "items": {
+        "taskOffers": {
+          "title": "Task offers",
+          "description": "When a new offer matches your preferences"
+        },
+        "taskStatusUpdates": {
+          "title": "Task status updates",
+          "description": "When a task status changes"
+        },
+        "productUpdates": {
+          "title": "Product updates",
+          "description": "Tips and platform announcements"
+        }
+      }
+    },
+    "security": {
+      "title": "Security",
+      "description": "Protect access to your account.",
+      "changePassword": {
+        "title": "Change password",
+        "description": "Update your account password"
+      },
+      "activeSessions": {
+        "title": "Active sessions",
+        "description": "Review where you are signed in"
+      },
+      "signOut": {
+        "description": "End this session"
+      }
+    },
+    "changePassword": {
+      "title": "Change password",
+      "description": "Frontend preview validation only — no live authentication credentials are sent.",
+      "currentPasswordLabel": "Current password",
+      "newPasswordLabel": "New password",
+      "newPasswordPlaceholder": "At least 8 characters",
+      "confirmPasswordLabel": "Confirm new password",
+      "showPasswords": "Show passwords",
+      "hidePasswords": "Hide passwords",
+      "updateButton": "Update password",
+      "errors": {
+        "currentRequired": "Enter your current password.",
+        "newMinLength": "New password must be at least 8 characters long.",
+        "sameAsCurrent": "New password must be different from your current password.",
+        "mismatch": "New password and confirmation do not match."
+      }
+    },
+    "activeSessions": {
+      "title": "Active sessions",
+      "description": "Review devices currently signed in to your Meshwari account.",
+      "thisDevice": "This device",
+      "signOutAllOthers": "Sign out all other devices ({{count}})",
+      "onlyCurrentActive": "Only your current browser session is active.",
+      "sessions": {
+        "current": {
+          "location": "Current browser session",
+          "lastActive": "Active now"
+        },
+        "mobile": {
+          "location": "Last seen 2 hours ago",
+          "lastActive": "2h ago"
+        },
+        "tablet": {
+          "location": "Last seen 3 days ago",
+          "lastActive": "3d ago"
+        }
+      },
+      "loading": "Loading active sessions...",
+      "loadError": "Could not load active sessions. Please try again.",
+      "retry": "Retry",
+      "empty": "No active sessions found.",
+      "unknownDevice": "Unknown device",
+      "signedInAt": "Signed in {{date}}",
+      "expiresAt": "Expires {{date}}"
+    },
+    "signOutModal": {
+      "title": "Sign out of Meshwari?",
+      "description": "You will end your current session and return to the login screen.",
+      "staySignedIn": "Stay signed in",
+      "confirmSignOut": "Confirm sign out"
+    }
+  }
+}
