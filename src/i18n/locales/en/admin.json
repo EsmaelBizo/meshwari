@@ -12,6 +12,8 @@
     "requestsBookingsDesc": "Track and assign work",
     "usersAssistants": "Users & Assistants",
     "usersAssistantsDesc": "Accounts and verification",
+    "categoriesSupport": "Categories & Support",
+    "categoriesSupportDesc": "Service catalog and tickets",
     "openSidebar": "Open admin navigation",
     "closeSidebar": "Close admin navigation",
     "accountMenu": "Admin account options",
@@ -78,7 +80,7 @@
   },
   "overview": {
     "breadcrumb": "Executive Overview",
-    "systemHealthy": "System Healthy · 99.98%",
+    "systemHealthy": "Live Operations",
     "timeframes": {
       "7d": "Last 7 days",
       "30d": "Last 30 days",
@@ -87,32 +89,32 @@
     "title": "Performance & Growth Overview",
     "subtitle": "Cross-regional demand, fulfillment rates, and platform commission breakdown.",
     "syncCycle": "Sync Cycle:",
-    "justUpdated": "Just updated",
+    "justUpdated": "Live",
     "kpis": {
       "totalRequests": "Total Order Requests",
-      "totalRequestsFoot": "Vol: 416 req/day avg",
+      "totalRequestsFoot": "Selected period volume",
       "completed": "Fulfillment / Completed",
-      "completedFoot": "Success Rate: 94.2%",
+      "completedFoot": "Completion rate: {{rate}}%",
       "gmv": "Gross Booking Volume",
-      "gmvFoot": "Avg Basket: $48.0",
+      "gmvFoot": "Completed booking gross",
       "netRevenue": "Platform Net Revenue",
-      "netRevenueFoot": "Take Rate: 20%"
+      "netRevenueFoot": "Platform commission earnings"
     },
     "chart": {
       "title": "Demand & Fulfillment Trajectory",
-      "badge": "Interactive Line Graph",
-      "subtitle": "Tracking daily inbound demand against fulfilled rides & errands.",
+      "badge": "Activity Trend",
+      "subtitle": "Tracking inbound demand against fulfilled rides & errands.",
       "inbound": "Inbound Requests",
       "completed": "Completed Trips",
-      "peakNote": "Highest Peak: 582 requests/day on Damascus Central Corridor",
-      "latency": "Avg Match Latency: 2.1m",
+      "peakNote": "Live data from platform operations",
+      "latency": "Period: {{days}}d",
       "fullReport": "Full report"
     },
     "ledger": {
       "title": "Recent Operations & Dispatches",
-      "subtitle": "Live transaction ledger with continuous matching, dispatch updates & fulfillment telemetry.",
+      "subtitle": "Live transaction ledger with continuous matching, dispatch updates & fulfillment status.",
       "searchPlaceholder": "Search ID, courier, customer...",
-      "allStatuses": "All Statuses (84)",
+      "allStatuses": "All Statuses",
       "columns": {
         "requestId": "REQUEST ID",
         "service": "SERVICE CATEGORY",
@@ -121,8 +123,8 @@
         "value": "VALUE ($)",
         "status": "STATUS"
       },
-      "footerSummary": "Showing {{shown}} of {{total}} active orders today",
-      "sla": "96.8% On-Time SLA",
+      "footerSummary": "Showing {{shown}} of {{total}} matching requests",
+      "sla": "Live API",
       "empty": "No matching dispatches found for the selected filters."
     }
   },
@@ -223,10 +225,12 @@
         "actions": "ACTIONS"
       },
       "showing": "Showing {{count}} accounts",
+      "liveCount": "{{count}} accounts",
       "empty": "No accounts match the active filters."
     },
     "actions": {
       "view": "Details",
+      "verify": "Verify",
       "block": "Block",
       "unban": "Unban"
     },
@@ -244,7 +248,8 @@
       "processing": "Applying...",
       "blockSuccess": "User {{id}} has been blocked successfully.",
       "unbanSuccess": "User {{id}} has been unbanned successfully.",
-      "listingPending": "Block and unban call the live account endpoints. Identity decisions are made from the application review."
+      "verifySuccess": "Assistant {{name}} has been verified directly.",
+      "listingPending": "Account listing, identity verification, force verification, and block/unban actions are connected to the live backend."
     },
     "review": {
       "open": "Review identity",
@@ -286,42 +291,87 @@
     "subtitle": "Monitor platform fees, settlements, dispute resolutions, and customer satisfaction ratings.",
     "kpis": {
       "platformFees": "Total Platform Fees",
-      "platformFeesDelta": "+14.8% vs last month",
-      "platformFeesFoot": "20% platform take rate",
+      "platformFeesDelta": "{{count}} ledger records",
+      "platformFeesFoot": "Live period platform commission",
       "settlements": "Completed Settlements",
-      "settlementsDelta": "1,092 bookings settled",
-      "settlementsFoot": "100% assistants paid",
+      "settlementsDelta": "{{count}} pending requests",
+      "settlementsFoot": "Verified assistant payouts",
       "quality": "Quality Score",
-      "qualityDelta": "Based on 842 reviews",
-      "qualityFoot": "96.4% 5-star rating"
+      "qualityDelta": "{{count}} verified reviews",
+      "qualityFoot": "{{count}} five-star ratings"
     },
     "distribution": {
       "eyebrow": "FUNDS DISTRIBUTION",
       "caption": "Gross Transaction Value (GMV)",
-      "payoutsLabel": "Assistant Payouts (88%)",
-      "payoutsFootLeft": "1,092 transfers executed",
-      "payoutsFootRight": "0 pending payouts",
-      "feeLabel": "Mashwari Platform Fee (20%)",
-      "feeFootLeft": "Retained gross margin",
-      "feeFootRight": "Instant split on completion"
+      "payoutsLabel": "Assistant Payouts ({{pct}}%)",
+      "payoutsFootLeft": "Settled / earned assistant share",
+      "payoutsFootRight": "{{count}} pending payout requests",
+      "feeLabel": "Meshwari Platform Fee ({{pct}}%)",
+      "feeFootLeft": "Retained platform commission",
+      "feeFootRight": "Credited upon payment verification"
+    },
+    "paymentsQueue": {
+      "eyebrow": "SHAM CASH VERIFICATION",
+      "title": "Pending Payment Proofs",
+      "subtitle": "Inspect transfer receipts submitted by clients, then approve or reject.",
+      "count": "{{count}} pending",
+      "empty": "No Sham Cash payment proofs are waiting for review.",
+      "columns": {
+        "paymentId": "PAYMENT ID",
+        "booking": "BOOKING",
+        "client": "CLIENT",
+        "reference": "REFERENCE",
+        "amount": "AMOUNT",
+        "actions": "ACTIONS"
+      },
+      "viewProof": "View proof",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveSuccess": "Payment #{{id}} approved and assistant wallet credited.",
+      "rejectSuccess": "Payment #{{id}} rejected.",
+      "proofModalTitle": "Payment Proof — #{{id}}",
+      "proofModalSubtitle": "Transfer reference: {{reference}}",
+      "proofError": "Could not load payment proof image.",
+      "rejectModalTitle": "Reject Payment — #{{id}}",
+      "rejectReasonLabel": "Rejection reason",
+      "rejectReasonPlaceholder": "Explain why the payment proof is rejected...",
+      "rejectReasonRequired": "Please enter a rejection reason."
+    },
+    "settlementsQueue": {
+      "eyebrow": "ASSISTANT PAYOUTS",
+      "title": "Pending Settlement Requests",
+      "subtitle": "Review payout requests submitted by assistants and mark them as paid.",
+      "count": "{{count}} pending",
+      "empty": "No settlement requests are waiting for payout.",
+      "columns": {
+        "id": "SETTLEMENT ID",
+        "assistant": "ASSISTANT",
+        "amount": "AMOUNT",
+        "requestedAt": "REQUESTED",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "markPaid": "Mark as Paid",
+      "paySuccess": "Settlement #{{id}} marked as paid."
     },
     "commission": {
       "title": "Standard Commission Rule",
       "active": "System Active",
       "description": "Applied transparently to every completed booking value. Zero hidden fees, zero cash-handling surcharges for assistants.",
-      "contractLabel": "AUTOMATED SETTLEMENT SMART CONTRACT",
+      "contractLabel": "AUTOMATED SETTLEMENT WORKFLOW",
       "configure": "Configure Rule",
       "modalTitle": "Standard Commission Rule",
-      "modalBody": "Commission configuration requires a backend finance configuration endpoint, which is currently pending. The 20% rate shown reflects the design specification."
+      "modalBody": "Commission configuration requires a backend finance configuration endpoint, which is currently pending. Platform commission is calculated server-side on payment approval."
     },
     "ledger": {
       "eyebrow": "LEDGER LOGS",
       "title": "Financial Transactions & Settlements",
-      "subtitle": "Every booking fee, payout to assistant, and customer refund recorded in real-time.",
-      "reconcile": "Reconcile Now",
-      "reconcileNotice": "Live reconciliation requires a backend finance endpoint (pending).",
-      "journalEyebrow": "RECONCILED TRANSACTIONS",
+      "subtitle": "Wallet earnings, platform commissions, and settlement entries recorded by the server.",
+      "reconcile": "Refresh Ledger",
+      "reconcileNotice": "Ledger refreshed from server.",
+      "journalEyebrow": "LIVE TRANSACTIONS",
       "journalTitle": "Transaction Journal",
+      "totalCount": "{{count}} total transactions",
       "searchPlaceholder": "Search by Transaction ID, Request, or Assistant...",
       "allTypes": "All Types",
       "allStatuses": "All Statuses",
@@ -332,7 +382,7 @@
         "type": "TYPE",
         "parties": "PARTIES INVOLVED",
         "gross": "GROSS AMOUNT",
-        "fee": "PLATFORM FEE (12%)",
+        "fee": "PLATFORM FEE",
         "net": "NET PAYOUT",
         "status": "STATUS"
       },
@@ -342,8 +392,8 @@
     "quality": {
       "eyebrow": "CUSTOMER FEEDBACK",
       "title": "Overall Quality & Ratings",
-      "subtitle": "Aggregated customer satisfaction across all service categories in Damascus.",
-      "ratingLabel": "Exceptional Service Rating",
+      "subtitle": "Aggregated customer satisfaction across all service categories.",
+      "ratingLabel": "Service Quality Rating",
       "reviewsCount": "{{count}} verified reviews",
       "stars": {
         "5": "5 Stars",
@@ -353,11 +403,80 @@
       }
     }
   },
+  "categoriesSupport": {
+    "categories": {
+      "eyebrow": "SERVICE CATALOG",
+      "title": "Service Categories",
+      "subtitle": "Create, update, activate/deactivate, or remove errand categories.",
+      "addButton": "Add Category",
+      "count": "{{count}} categories",
+      "empty": "No categories found.",
+      "columns": {
+        "id": "ID",
+        "name": "CATEGORY NAME",
+        "hourlyRate": "HOURLY RATE",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "statusActive": "Active",
+      "statusInactive": "Inactive",
+      "actions": {
+        "edit": "Edit",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "delete": "Delete"
+      },
+      "modal": {
+        "createTitle": "Create Service Category",
+        "editTitle": "Edit Service Category",
+        "nameLabel": "Category name",
+        "namePlaceholder": "e.g. Grocery Shopping",
+        "rateLabel": "Hourly rate (USD)",
+        "ratePlaceholder": "e.g. 12.00",
+        "submitCreate": "Create Category",
+        "submitSave": "Save Changes",
+        "nameRequired": "Category name is required.",
+        "rateInvalid": "Enter a valid hourly rate greater than 0."
+      },
+      "feedback": {
+        "created": "Category \"{{name}}\" created.",
+        "updated": "Category \"{{name}}\" updated.",
+        "deleted": "Category deleted.",
+        "deleteConflict": "This category cannot be deleted because existing tasks reference it. Deactivate it instead."
+      }
+    },
+    "tickets": {
+      "eyebrow": "CUSTOMER SUPPORT",
+      "title": "Support Tickets",
+      "subtitle": "Review user support inquiries and update ticket status.",
+      "allStatuses": "All statuses",
+      "empty": "No support tickets match the selected status.",
+      "columns": {
+        "id": "TICKET ID",
+        "user": "USER",
+        "topic": "TOPIC",
+        "message": "MESSAGE",
+        "createdAt": "CREATED",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "actions": {
+        "markAnswered": "Mark Answered",
+        "closeTicket": "Close",
+        "reopen": "Reopen"
+      },
+      "feedback": {
+        "updated": "Ticket #{{id}} status updated to {{status}}."
+      }
+    }
+  },
   "statuses": {
     "inProgress": "In Progress",
     "matching": "Matching",
     "delivered": "Delivered",
     "completed": "Completed",
+    "cancelled": "Cancelled",
+    "rejected": "Rejected",
     "awaitingDropoff": "Awaiting Dropoff Confirmation",
     "awaitingConfirmation": "Awaiting confirmation",
     "awaitingAssignment": "Awaiting assignment",
@@ -366,9 +485,15 @@
     "suspended": "Suspended",
     "verified": "Verified",
     "pending": "Pending",
+    "paid": "Paid",
     "feeCollection": "Fee Collection",
     "settlement": "Settlement",
     "refund": "Refund",
-    "settled": "Settled"
+    "settled": "Settled",
+    "EARNING": "Earning",
+    "COMMISSION": "Commission",
+    "OPEN": "Open",
+    "ANSWERED": "Answered",
+    "CLOSED": "Closed"
   }
 }

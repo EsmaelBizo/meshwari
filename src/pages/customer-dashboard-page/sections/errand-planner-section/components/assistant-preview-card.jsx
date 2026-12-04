@@ -5,29 +5,57 @@ import { formatNumber } from '../../../../../i18n/formatters';
 
 export function AssistantPreviewCard({
   assistant,
-  assistantIndex,
-  totalAssistants,
+  isLoading = false,
+  assistantIndex = 0,
+  totalAssistants = 0,
   onSelectPrevious,
   onSelectNext,
 }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
 
-  const name = t(`customerDashboard.planner.assistants.${assistant.id}.name`, {
-    defaultValue: assistant.name,
-  });
-  const badgeLabel = t(`customerDashboard.planner.assistants.${assistant.id}.badgeLabel`, {
-    defaultValue: assistant.badgeLabel,
-  });
-  const specialty = t(`customerDashboard.planner.assistants.${assistant.id}.specialty`, {
-    defaultValue: assistant.specialty,
-  });
-  const statusNote = t(`customerDashboard.planner.assistants.${assistant.id}.statusNote`, {
-    defaultValue: assistant.statusNote,
-  });
-  const responseTime = t(`customerDashboard.planner.assistants.${assistant.id}.responseTime`, {
-    defaultValue: assistant.responseTime,
-  });
+  if (isLoading) {
+    return (
+      <div
+        aria-hidden="true"
+        className="w-full max-w-[360px] animate-pulse rounded-[24px] border border-[var(--meshwari-border-subtle)] bg-[var(--color-surface)] p-5 shadow-[0_14px_38px_rgba(0,60,57,0.06)] sm:p-6"
+      >
+        <div className="flex items-center gap-3.5">
+          <div className="h-12 w-12 rounded-full bg-[var(--color-background-secondary)]" />
+          <div className="flex-1 space-y-2">
+            <div className="h-4 w-32 rounded bg-[var(--color-background-secondary)]" />
+            <div className="h-3 w-24 rounded bg-[var(--color-background-secondary)]" />
+          </div>
+        </div>
+        <div className="mt-4 h-16 rounded-2xl bg-[var(--color-background-secondary)]" />
+      </div>
+    );
+  }
+
+  if (!assistant) {
+    return (
+      <article className="w-full max-w-[360px] rounded-[24px] border border-dashed border-[var(--meshwari-border-subtle)] bg-[var(--color-surface)] p-5 text-center sm:p-6">
+        <p className="text-sm font-medium text-[var(--color-text-secondary)]">
+          {t('customerDashboard.planner.assistantCard.noAssistants', {
+            defaultValue: 'No verified assistants are currently online.',
+          })}
+        </p>
+      </article>
+    );
+  }
+
+  const name = assistant.name;
+  const badgeLabel =
+    assistant.availabilityLabel ||
+    t('common:status.available', { defaultValue: 'Available' });
+  const specialty = assistant.specialty || assistant.area || '';
+  const statusNote = assistant.area
+    ? `${t('customerDashboard.planner.assistantCard.verifiedAvailable', {
+        defaultValue: 'Verified · Ready in',
+      })} ${assistant.area}`
+    : t('customerDashboard.planner.assistantCard.verifiedReady', {
+        defaultValue: 'Verified & available today',
+      });
 
   return (
     <article
@@ -106,8 +134,8 @@ export function AssistantPreviewCard({
             </p>
             <p className="mt-0.5 truncate text-[11px] text-[var(--color-text-muted)]">
               {t('customerDashboard.planner.assistantCard.specialtyTasks', {
-                specialty,
-                count: formatNumber(assistant.completedTasks, { language }),
+                specialty: specialty || t('common:roles.assistant', { defaultValue: 'Assistant' }),
+                count: formatNumber(assistant.completedTasks ?? 0, { language }),
               })}
             </p>
           </div>
@@ -116,8 +144,7 @@ export function AssistantPreviewCard({
       </div>
 
       {totalAssistants > 1 && (
-        <p className="mt-3 flex items-center justify-between text-[11px] text-[var(--color-text-muted)]">
-          <span>{responseTime}</span>
+        <p className="mt-3 flex items-center justify-end text-[11px] text-[var(--color-text-muted)]">
           <span className="font-medium text-[var(--color-primary-text)]">
             {t('customerDashboard.planner.assistantCard.readyRatio', {
               current: formatNumber(assistantIndex + 1, { language }),

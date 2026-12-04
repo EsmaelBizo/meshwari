@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { THEME_MODES, useTheme } from '../../context/theme-context';
+import { THEME_MODES, useTheme } from '../../context/theme-state';
 
 const THEME_OPTIONS = [
   { value: THEME_MODES.LIGHT, labelKey: 'theme.light', icon: Sun },

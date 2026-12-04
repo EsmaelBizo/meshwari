@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import {
+  AlertCircle,
   ArrowRight,
   Calendar,
   CheckCircle2,
+  ClipboardList,
   Clock,
   DollarSign,
   Info,
@@ -19,6 +21,10 @@ import { formatDisplayDate } from '../../../data/create-request-data';
 export function RequestReviewModal({
   isOpen,
   assistant,
+  selectedCategory,
+  estimatedServiceFee = null,
+  isShoppingCategory = false,
+  submitError = '',
   values,
   isSubmitting,
   onConfirm,
@@ -37,12 +43,12 @@ export function RequestReviewModal({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, isSubmitting, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !assistant) return null;
 
-  const serviceName = t(
-    `createRequest.mockAssistants.${assistant.id}.serviceName`,
-    { defaultValue: assistant.serviceName }
-  );
+  const serviceName =
+    selectedCategory?.name ||
+    assistant.specialty ||
+    t('createRequest.sidebar.notSelected');
   const startTimeLabel = t(
     `createRequest.schedule.timeSlots.${values.preferredStartTime}`,
     { defaultValue: values.preferredStartTime }
@@ -54,8 +60,18 @@ export function RequestReviewModal({
   const formattedBudget = formatCurrency(values.estimatedBudget, {
     language: i18n.language,
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   });
+  const formattedServiceFee =
+    estimatedServiceFee != null && Number.isFinite(Number(estimatedServiceFee))
+      ? formatCurrency(estimatedServiceFee, {
+          language: i18n.language,
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2,
+        })
+      : null;
+
+  const DetailsIcon = isShoppingCategory ? ShoppingBag : ClipboardList;
 
   return (
     <div
@@ -79,7 +95,7 @@ export function RequestReviewModal({
             </h2>
             <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
               {t('createRequest.reviewModal.subtitle', {
-                name: assistant.fullName,
+                name: assistant.fullName || assistant.name,
               })}
             </p>
           </div>
@@ -104,7 +120,7 @@ export function RequestReviewModal({
               </span>
               <div>
                 <p className="text-sm font-bold text-[var(--color-text-primary)]">
-                  {assistant.fullName}
+                  {assistant.fullName || assistant.name}
                 </p>
                 <p className="text-xs text-[var(--color-text-muted)]">{serviceName}</p>
               </div>
@@ -114,11 +130,15 @@ export function RequestReviewModal({
             </span>
           </div>
 
-          {/* Shopping list */}
+          {/* Task description / shopping list */}
           <div>
             <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-              <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-              {t('createRequest.reviewModal.shoppingList')}
+              <DetailsIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              {isShoppingCategory
+                ? t('createRequest.reviewModal.shoppingList')
+                : t('createRequest.reviewModal.taskDetails', {
+                    defaultValue: 'Task details',
+                  })}
             </h3>
             <pre className="mt-1.5 whitespace-pre-wrap rounded-xl border border-[var(--color-divider)] bg-[var(--color-background)] p-3.5 font-sans text-sm leading-relaxed text-[var(--color-text-primary)]">
               {values.itemsList}
@@ -135,10 +155,18 @@ export function RequestReviewModal({
               <p className="mt-1 text-sm font-semibold text-[var(--color-text-primary)]">
                 {values.deliveryAddress}
               </p>
-              {values.preferredStore && (
+              {values.pickupAddress?.trim() && (
+                <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
+                  {t('createRequest.reviewModal.pickupPrefix', {
+                    address: values.pickupAddress.trim(),
+                    defaultValue: `Pickup: ${values.pickupAddress.trim()}`,
+                  })}
+                </p>
+              )}
+              {values.preferredStore?.trim() && (
                 <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
                   {t('createRequest.reviewModal.storePrefix', {
-                    store: values.preferredStore,
+                    store: values.preferredStore.trim(),
                   })}
                 </p>
               )}
@@ -166,14 +194,27 @@ export function RequestReviewModal({
 
           {/* Budget & Preferences */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--color-divider)] px-4 py-3">
-            <div className="flex items-center gap-2">
-              <DollarSign className="h-4 w-4 text-[var(--color-primary-text)]" aria-hidden="true" />
-              <span className="text-sm text-[var(--color-text-muted)]">
-                {t('createRequest.reviewModal.estimatedBudget')}
-              </span>
-              <span className="font-display text-base font-bold text-[var(--color-primary-text)]">
-                {formattedBudget}
-              </span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <div className="flex items-center gap-2">
+                <DollarSign className="h-4 w-4 text-[var(--color-primary-text)]" aria-hidden="true" />
+                <span className="text-sm text-[var(--color-text-muted)]">
+                  {t('createRequest.reviewModal.estimatedBudget')}
+                </span>
+                <span className="font-display text-base font-bold text-[var(--color-primary-text)]">
+                  {formattedBudget}
+                </span>
+              </div>
+              {formattedServiceFee && (
+                <span className="text-xs text-[var(--color-text-muted)]">
+                  ({t('createRequest.sidebar.estimatedServiceFee', {
+                    defaultValue: 'Estimated service fee',
+                  })}:{' '}
+                  <strong className="text-[var(--color-text-primary)]">
+                    {formattedServiceFee}
+                  </strong>
+                  )
+                </span>
+              )}
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
               <CheckCircle2
@@ -199,12 +240,29 @@ export function RequestReviewModal({
             </div>
           )}
 
-          {/* Demo disclosure */}
+          {submitError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-xl border border-[var(--color-error-border)] bg-[var(--color-error-bg)] px-3.5 py-2.5 text-xs font-medium text-[var(--color-error)]"
+            >
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{submitError}</span>
+            </div>
+          )}
+
+          {/* Live confirmation notice */}
           <div className="flex items-start gap-2 rounded-xl border border-[var(--color-info-border)] bg-[var(--color-info-bg)] px-3.5 py-2.5 text-xs text-[var(--color-info)]">
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-info)]" aria-hidden="true" />
             <p>
-              <strong>{t('createRequest.reviewModal.demoDisclosureStrong')}</strong>{' '}
-              {t('createRequest.reviewModal.demoDisclosureText')}
+              <strong>
+                {t('createRequest.reviewModal.liveNoticeStrong', {
+                  defaultValue: 'No upfront charge:',
+                })}
+              </strong>{' '}
+              {t('createRequest.reviewModal.liveNoticeText', {
+                defaultValue:
+                  'Your request is sent directly to the assistant for review. Payment is only uploaded after the task is completed.',
+              })}
             </p>
           </div>
         </div>
@@ -232,7 +290,9 @@ export function RequestReviewModal({
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                {t('createRequest.reviewModal.sendingPreview')}
+                {t('createRequest.reviewModal.sendingRequest', {
+                  defaultValue: 'Sending request...',
+                })}
               </>
             ) : (
               <>

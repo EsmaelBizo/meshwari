@@ -6,7 +6,7 @@ import { ApiError } from './error-handler';
  */
 export function unwrapApiResponse(response) {
   const body = response?.data;
-  if (!body || body.success === false) {
+  if (!body || typeof body !== 'object' || body.success === false) {
     throw new ApiError({
       statusCode: response?.status || 500,
       code: 'INVALID_RESPONSE',

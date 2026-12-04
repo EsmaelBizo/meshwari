@@ -1,8 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertCircle, CheckCircle2, ClipboardX, X } from 'lucide-react';
-import { getPersonDisplayName } from '../../components/auth/auth-navigation';
+import {
+  getPersonDisplayName,
+  getUserInitials,
+} from '../../components/auth/auth-navigation';
 import Reveal from '../../components/shared/reveal';
+import TaskChatDrawer from '../../components/shared/task-chat-drawer';
 import Button from '../../components/ui/button';
 import {
   useCompleteTask,
@@ -23,8 +27,6 @@ import TaskInstructionsPanel from './components/task-instructions-panel';
 import UpdateStatusModal from './components/update-status-modal';
 import {
   ASSISTANT_NAV_ITEMS,
-  ASSISTANT_PROFILE,
-  INITIAL_NOTIFICATIONS,
   TASK_STATUS_OPTIONS,
 } from './data/active-task-data';
 import { useTaskTimer } from './hooks/use-task-timer';
@@ -112,10 +114,20 @@ export function ActiveTaskPage({
   const updateStepMutation = useUpdateTaskStep(liveTaskId);
   const completeTaskMutation = useCompleteTask(liveTaskId);
 
+  const user = useAuthStore((state) => state.user);
+  const assistantProfile = useMemo(() => {
+    const name = getPersonDisplayName(user, t('common:roles.assistant', { defaultValue: 'Assistant' }));
+    return {
+      name,
+      initials: getUserInitials(name),
+    };
+  }, [t, user]);
+
   const [localTaskOverrides, setLocalTaskOverrides] = useState({});
-  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
+  const [notifications, setNotifications] = useState([]);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [isCompletionModalOpen, setIsCompletionModalOpen] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const [completionRecord, setCompletionRecord] = useState(null);
   const [feedbackBanner, setFeedbackBanner] = useState(null);
 
@@ -147,15 +159,16 @@ export function ActiveTaskPage({
     );
   }, [task?.status]);
 
+  const taskSteps = task?.steps;
   const completedStepsCount = useMemo(() => {
-    if (!task?.steps?.length) return 0;
-    return task.steps.filter((step) => step.completed).length;
-  }, [task?.steps]);
+    if (!taskSteps?.length) return 0;
+    return taskSteps.filter((step) => step.completed).length;
+  }, [taskSteps]);
 
   const progressPercent = useMemo(() => {
-    if (!task?.steps?.length) return 0;
-    return Math.round((completedStepsCount / task.steps.length) * 100);
-  }, [completedStepsCount, task?.steps?.length]);
+    if (!taskSteps?.length) return 0;
+    return Math.round((completedStepsCount / taskSteps.length) * 100);
+  }, [completedStepsCount, taskSteps]);
 
   const getCurrentTimeLabel = () =>
     formatTime(new Date(), { language, hour: 'numeric', minute: '2-digit' });
@@ -305,7 +318,7 @@ export function ActiveTaskPage({
           onSelectNav={handleSelectNav}
           notifications={notifications}
           onMarkAllNotificationsRead={handleMarkAllNotificationsRead}
-          profile={ASSISTANT_PROFILE}
+          profile={assistantProfile}
         />
       )}
 
@@ -406,6 +419,7 @@ export function ActiveTaskPage({
               isTimerRunning={isRunning}
               isCompleted={isCompleted}
               onToggleTimer={toggleRunning}
+              onOpenChat={shouldFetchLive && task?.id ? () => setIsChatOpen(true) : undefined}
             />
 
             <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
@@ -453,6 +467,16 @@ export function ActiveTaskPage({
           existingRecord={completionRecord}
           onClose={() => setIsCompletionModalOpen(false)}
           onSubmitCompletion={handleSubmitCompletion}
+        />
+      )}
+
+      {task && (
+        <TaskChatDrawer
+          isOpen={isChatOpen}
+          onClose={() => setIsChatOpen(false)}
+          taskId={task.id}
+          taskCode={task.code}
+          participantName={clientName}
         />
       )}
     </div>

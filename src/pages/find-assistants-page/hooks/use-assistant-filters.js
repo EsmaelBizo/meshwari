@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency, formatNumber } from '../../../i18n/formatters';
 import {
@@ -53,10 +53,10 @@ export function useAssistantFilters(assistants = []) {
 
   const activeQuickFilter = useMemo(() => deriveQuickFilter(filters), [filters]);
 
-  const updateFilter = (updater) => {
+  const updateFilter = useCallback((updater) => {
     setFilters((prev) => (typeof updater === 'function' ? updater(prev) : { ...prev, ...updater }));
     setCurrentPage(1);
-  };
+  }, []);
 
   const handleSearchInputChange = (value) => {
     setSearchInput(value);
@@ -68,17 +68,20 @@ export function useAssistantFilters(assistants = []) {
     updateFilter({ searchQuery: searchInput.trim() });
   };
 
-  const toggleService = (serviceId) => {
-    updateFilter((prev) => {
-      const exists = prev.services.includes(serviceId);
-      return {
-        ...prev,
-        services: exists
-          ? prev.services.filter((id) => id !== serviceId)
-          : [...prev.services, serviceId],
-      };
-    });
-  };
+  const toggleService = useCallback(
+    (serviceId) => {
+      updateFilter((prev) => {
+        const exists = prev.services.includes(serviceId);
+        return {
+          ...prev,
+          services: exists
+            ? prev.services.filter((id) => id !== serviceId)
+            : [...prev.services, serviceId],
+        };
+      });
+    },
+    [updateFilter]
+  );
 
   const selectQuickFilter = (quickId) => {
     if (quickId === 'all') {
@@ -319,7 +322,7 @@ export function useAssistantFilters(assistants = []) {
     }
 
     return chips;
-  }, [filters, i18n.language, t]);
+  }, [filters, i18n.language, t, toggleService, updateFilter]);
 
   const activeFilterCount = activeFilterChips.length;
 

@@ -12,6 +12,7 @@ export function BookingSidebarSection({
   copiedReference,
   onCopyReference,
   onViewAssistantProfile,
+  onOpenChat,
   onOpenSupport,
 }) {
   const { t } = useTranslation(['dashboard', 'common']);
@@ -24,6 +25,7 @@ export function BookingSidebarSection({
       <AssistantCard
         assistant={booking.assistant}
         onViewProfile={onViewAssistantProfile}
+        onOpenChat={onOpenChat}
       />
 
       <BookingSummaryCard

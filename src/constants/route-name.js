@@ -45,6 +45,7 @@ export const ROUTES = {
   ADMIN_OVERVIEW: '/admin/overview',
   ADMIN_REQUESTS: '/admin/requests',
   ADMIN_USERS: '/admin/users',
+  ADMIN_CATEGORIES_SUPPORT: '/admin/categories-support',
   ADMIN_FINANCE_QUALITY: '/admin/finance-quality',
 };
 

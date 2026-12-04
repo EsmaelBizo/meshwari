@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
+import { AlertCircle, CreditCard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { getPersonDisplayName } from '../../components/auth/auth-navigation';
 import MascotLoader from '../../components/shared/mascot-loader/mascot-loader';
 import Reveal from '../../components/shared/reveal';
+import Button from '../../components/ui/button';
+import { ROUTES } from '../../constants/route-name';
 import { useTaskDetail } from '../../hooks/tasks/use-tasks';
-import { getPersonDisplayName } from '../../components/auth/auth-navigation';
-import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import { centsToUnits, formatDate } from '../../i18n/formatters';
-import { MOCK_BOOKING_PAYMENT } from './data/booking-payment-data';
+import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import PaymentMethodSection from './sections/payment-method-section/payment-method-section';
 import AmountDueCard from './sections/payment-summary-section/components/amount-due-card';
 import BookingDetailsCard from './sections/payment-summary-section/components/booking-details-card';
@@ -32,13 +35,14 @@ function getInitials(name) {
  */
 export function BookingPaymentPage({
   bookingId,
-  booking = MOCK_BOOKING_PAYMENT,
+  booking: initialBooking = null,
   onPaymentSubmitted,
   onPayLater,
   onViewTaskDetails,
   onViewConfirmation,
 }) {
   const { t, i18n } = useTranslation('dashboard');
+  const navigate = useNavigate();
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const lang = i18n.resolvedLanguage || i18n.language;
 
@@ -49,6 +53,8 @@ export function BookingPaymentPage({
     const task = taskDetailQuery.data;
     if (task) {
       const assistantName = getPersonDisplayName(task.assistant, '');
+      const assistantProfile = task.assistant?.assistantProfile || {};
+      const ratingCount = Number(assistantProfile.ratingCount ?? 0);
       const hours = Number(task.hours ?? 1);
       const hourlyRateUnits = centsToUnits(task.hourlyRate ?? 0);
       const serviceFeeUnits = centsToUnits((task.hourlyRate ?? 0) * hours);
@@ -86,38 +92,37 @@ export function BookingPaymentPage({
         : [];
 
       return {
-        ...booking,
         isDemoValue: false,
+        currency: 'USD',
         taskId: task.id,
         bookingReference: `MW-${task.id}`,
-        statusKey: 'common:status.completed',
+        statusKey: `common:status.${String(task.status || 'completed').toLowerCase()}`,
         totalAmount: totalUnits,
         hourlyRate: hourlyRateUnits,
         hours,
         expensesTotal: expensesUnits,
         lineItems,
-        completedOnKey: undefined,
         completedOn: completedDate
           ? formatDate(completedDate, { language: lang })
           : '—',
         assistant: {
-          name: assistantName,
+          name: assistantName || t('common:roles.assistant', { defaultValue: 'Assistant' }),
           initials: getInitials(assistantName),
-          serviceCategory: task.category?.name || booking.assistant.serviceCategory,
+          serviceCategory: task.category?.name || '',
           verifiedLabelKey: 'bookingPayment.bookingDetails.assistant.verifiedLabel',
-          rating: task.assistant?.assistantProfile?.ratingAvg
-            ? Number(task.assistant.assistantProfile.ratingAvg).toFixed(1)
-            : '5.0',
-          completedTasks:
-            task.assistant?.assistantProfile?.completedTasksCount ?? 0,
+          rating:
+            ratingCount > 0 && Number.isFinite(Number(assistantProfile.ratingAvg))
+              ? Number(assistantProfile.ratingAvg).toFixed(1)
+              : null,
+          completedTasks: Number(assistantProfile.completedTasksCount ?? 0) || 0,
         },
         assistantName,
-        serviceTitle: task.category?.name || booking.serviceTitle,
-        taskDescription: task.description || booking.taskDescription,
+        serviceTitle: task.category?.name || '',
+        taskDescription: task.description || '',
         scheduledDate: task.scheduledAt
           ? formatDate(task.scheduledAt, { language: lang })
-          : booking.scheduledDate,
-        address: task.address || booking.address,
+          : '—',
+        address: task.address || '—',
         taskDetails: {
           title: task.category?.name || t('bookingPayment.taskModal.title'),
           pickupLocation: task.pickupAddress || task.preferredStore || task.address || '—',
@@ -129,16 +134,15 @@ export function BookingPaymentPage({
           purchasedItems: approvedExpenses,
         },
         shamCashWallet: {
-          ...booking.shamCashWallet,
+          accountHolderKey: 'bookingPayment.methods.shamCash.accountHolderValue',
+          accountNumber: '—',
           isDemoAccount: false,
         },
       };
     }
 
-    return bookingId
-      ? { ...booking, taskId, bookingReference: bookingId }
-      : booking;
-  }, [booking, bookingId, lang, t, taskDetailQuery.data]);
+    return initialBooking;
+  }, [initialBooking, lang, t, taskDetailQuery.data]);
 
   const handleViewTaskDetails = () => {
     if (onViewTaskDetails) {
@@ -151,10 +155,20 @@ export function BookingPaymentPage({
   if (taskId && taskDetailQuery.isError) {
     return (
       <div className="bg-[var(--color-background)] text-[var(--color-text-primary)]">
-        <div className="msw-container py-12">
-          <p className="text-sm text-[var(--color-error)]">
+        <div className="msw-container py-12 text-center">
+          <AlertCircle className="mx-auto h-8 w-8 text-[var(--color-error)]" aria-hidden="true" />
+          <p className="mt-3 text-sm text-[var(--color-error)]">
             {getLocalizedApiErrorMessage(taskDetailQuery.error, t)}
           </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => taskDetailQuery.refetch()}
+            className="mt-4"
+          >
+            {t('common:actions.retry', { defaultValue: 'Retry' })}
+          </Button>
         </div>
       </div>
     );
@@ -165,6 +179,33 @@ export function BookingPaymentPage({
       <div className="bg-[var(--color-background)] text-[var(--color-text-primary)]">
         <div className="msw-container py-12">
           <MascotLoader size="medium" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!resolvedBooking) {
+    return (
+      <div className="bg-[var(--color-background)] text-[var(--color-text-primary)]">
+        <div className="msw-container py-16 text-center">
+          <CreditCard className="mx-auto h-10 w-10 text-[var(--color-primary-text)]" aria-hidden="true" />
+          <h1 className="mt-4 font-display text-xl font-bold text-[var(--color-text-primary)]">
+            {t('bookingPayment.page.emptyTitle', { defaultValue: 'Booking not found' })}
+          </h1>
+          <p className="mt-2 text-sm text-[var(--color-text-muted)]">
+            {t('bookingPayment.page.emptySubtitle', {
+              defaultValue: 'Select a booking awaiting payment from My Bookings.',
+            })}
+          </p>
+          <Button
+            type="button"
+            variant="primary"
+            size="sm"
+            onClick={() => navigate(ROUTES.CUSTOMER_BOOKINGS)}
+            className="mt-5"
+          >
+            {t('common:nav.myBookings', { defaultValue: 'My Bookings' })}
+          </Button>
         </div>
       </div>
     );

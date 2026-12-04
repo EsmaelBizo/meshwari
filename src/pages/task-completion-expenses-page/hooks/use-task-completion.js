@@ -12,9 +12,6 @@ import {
 import { getPersonDisplayName } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatCurrency, formatDate, formatTime } from '../../../i18n/formatters';
 import {
-  INITIAL_CHECKLIST_STEPS,
-  INITIAL_EXPENSES,
-  INITIAL_TASK_SUMMARY,
   NOTES_MAX_LENGTH,
   PROOF_CONSTRAINTS,
   RECEIPT_CONSTRAINTS,
@@ -78,30 +75,28 @@ export function useTaskCompletion() {
   }, []);
 
   const taskSummary = useMemo(() => {
-    if (!activeTask) return INITIAL_TASK_SUMMARY;
+    if (!activeTask) return null;
     const clientName = getPersonDisplayName(activeTask.client, '');
     return {
-      ...INITIAL_TASK_SUMMARY,
       id: activeTask.id,
-      taskCode: `TSK-${activeTask.id}`,
-      title: activeTask.category?.name || activeTask.description || INITIAL_TASK_SUMMARY.title,
+      taskCode: `MW-${activeTask.id}`,
+      title: activeTask.category?.name || activeTask.description || `Task #${activeTask.id}`,
       clientName,
-      address: activeTask.address || INITIAL_TASK_SUMMARY.address,
+      address: activeTask.address || '—',
       scheduledDate: activeTask.scheduledAt
         ? formatDate(activeTask.scheduledAt, { language })
-        : INITIAL_TASK_SUMMARY.scheduledDate,
+        : '—',
       hourlyRate: centsToUnits(activeTask.hourlyRate ?? 0),
       hours: Number(activeTask.hours ?? 1),
       status: String(activeTask.status || 'IN_PROGRESS').toLowerCase(),
     };
   }, [activeTask, language]);
 
-  const taskStatus = taskSummary.status;
+  const taskStatus = taskSummary?.status || 'none';
   const isSubmitted = taskStatus === 'pending_client_review' || Boolean(submittedDate);
 
   const steps = useMemo(() => {
-    const apiSteps = stepsQuery.data;
-    if (!apiSteps || apiSteps.length === 0) return INITIAL_CHECKLIST_STEPS;
+    const apiSteps = stepsQuery.data || [];
     return apiSteps.map((s) => ({
       id: s.id,
       title: s.title,
@@ -110,8 +105,7 @@ export function useTaskCompletion() {
   }, [stepsQuery.data]);
 
   const expenses = useMemo(() => {
-    const apiExpenses = expensesQuery.data;
-    if (!apiExpenses) return INITIAL_EXPENSES;
+    const apiExpenses = expensesQuery.data || [];
     return apiExpenses.map((e) => ({
       id: e.id,
       description: e.description,
@@ -126,14 +120,14 @@ export function useTaskCompletion() {
     [steps]
   );
 
-  const allStepsCompleted = steps.length > 0 && completedStepsCount === steps.length;
+  const allStepsCompleted = steps.length === 0 || completedStepsCount === steps.length;
 
   const totalExpenses = useMemo(
     () => expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0),
     [expenses]
   );
 
-  const isReadyToSubmit = allStepsCompleted && Boolean(proofPhoto);
+  const isReadyToSubmit = Boolean(taskId) && allStepsCompleted && Boolean(proofPhoto);
 
   const toggleStep = useCallback(
     (stepId) => {
@@ -175,7 +169,6 @@ export function useTaskCompletion() {
   );
 
   const useSampleProofPhoto = useCallback(() => {
-    // Disabled in live mode; user must select an actual image file
     setProofErrorKey('errorMissing');
   }, []);
 
@@ -333,6 +326,9 @@ export function useTaskCompletion() {
     : null;
 
   return {
+    isLoading: activeTasksQuery.isLoading,
+    error: activeTasksQuery.error,
+    refetch: activeTasksQuery.refetch,
     taskSummary,
     taskStatus,
     isSubmitted,

@@ -1,16 +1,40 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useBrowseAssistants } from '../../../hooks/assistants/use-assistants';
+import { useActiveCategories } from '../../../hooks/categories/use-categories';
 import { useCreateTask } from '../../../hooks/tasks/use-tasks';
+import { useMyProfile } from '../../../hooks/users/use-my-profile';
 import { centsToUnits, formatCurrency, formatTime } from '../../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
 import {
-  INITIAL_FORM_VALUES,
+  DURATION_HOURS_MAP,
+  buildScheduledIsoDate,
+  createInitialFormValues,
   SAMPLE_SHOPPING_LIST,
 } from '../data/create-request-data';
 
-const MIN_BUDGET = 5;
+const MIN_BUDGET = 1;
 const MAX_BUDGET = 10000;
+
+function normalizeAssistantService(service) {
+  if (!service) return null;
+  if (typeof service === 'string' || typeof service === 'number') {
+    return {
+      id: String(service),
+      name: '',
+      hourlyRate: null,
+    };
+  }
+  const cat = service.category || service;
+  const id = cat.id ?? service.categoryId ?? service.id;
+  if (id == null) return null;
+  const rateCents = Number(cat.hourlyRate ?? service.hourlyRate);
+  return {
+    id: String(id),
+    name: String(cat.name || service.name || '').trim(),
+    hourlyRate: Number.isFinite(rateCents) ? centsToUnits(rateCents) : null,
+  };
+}
 
 function mapAssistantFromApi(item) {
   const user = item?.user || item || {};
@@ -22,14 +46,32 @@ function mapAssistantFromApi(item) {
       .join(' ') ||
     item?.name ||
     'Assistant';
-  const services = Array.isArray(item?.services) ? item.services : [];
-  const serviceRate = services.find((service) => Number.isFinite(Number(service?.hourlyRate)))
-    ?.hourlyRate;
-  const hourlyCents = Number.isFinite(Number(item?.hourlyRate))
-    ? Number(item.hourlyRate)
-    : Number(serviceRate);
-  const ratingCount = Number(item?.ratingCount ?? 0);
+  const firstName =
+    (typeof user?.firstName === 'string' && user.firstName.trim()) ||
+    (typeof item?.firstName === 'string' && item.firstName.trim()) ||
+    fullName.split(/\s+/).filter(Boolean)[0] ||
+    fullName;
+
+  const normalizedServices = (Array.isArray(item?.services) ? item.services : [])
+    .map(normalizeAssistantService)
+    .filter(Boolean);
+
+  const serviceRate = normalizedServices.find((service) =>
+    Number.isFinite(Number(service?.hourlyRate))
+  )?.hourlyRate;
+  const hourlyCents = Number(item?.hourlyRate);
+  const hourlyRate = Number.isFinite(hourlyCents)
+    ? centsToUnits(hourlyCents)
+    : serviceRate ?? null;
+
+  const ratingCount = Number(item?.ratingCount ?? item?.reviewCount ?? item?.reviewsCount ?? 0);
   const ratingRaw = item?.ratingAvg ?? item?.averageRating ?? item?.rating;
+  const rating =
+    ratingCount > 0 && Number.isFinite(Number(ratingRaw)) ? Number(ratingRaw) : null;
+
+  const completedJobs =
+    Number(item?.tasksDone ?? item?.completedTasksCount ?? item?.completedJobs ?? 0) || 0;
+
   const initials = fullName
     .split(/\s+/)
     .filter(Boolean)
@@ -38,21 +80,41 @@ function mapAssistantFromApi(item) {
     .join('')
     .toUpperCase();
 
+  const area = item?.workArea || item?.city || '';
+  const serviceNames = normalizedServices.map((s) => s.name).filter(Boolean);
+  const specialty =
+    serviceNames.length > 0
+      ? serviceNames.join(' · ')
+      : area || '';
+
   return {
     id: String(item.userId ?? item.id),
     name: fullName,
+    fullName,
+    firstName,
     initials: initials || 'A',
-    rating:
-      ratingCount > 0 && Number.isFinite(Number(ratingRaw)) ? Number(ratingRaw) : null,
-    completedJobs: Number(item.tasksDone ?? item.completedTasksCount ?? item.completedJobs ?? 0) || 0,
-    hourlyRate: Number.isFinite(hourlyCents) ? centsToUnits(hourlyCents) : null,
-    area: item.workArea || item.city || '',
-    services: item.services || [],
+    rating,
+    reviewCount: Number.isFinite(ratingCount) ? ratingCount : 0,
+    completedJobs,
+    completedTasks: completedJobs,
+    hourlyRate,
+    area,
+    workArea: area,
+    verified: Boolean(item?.isVerified ?? true),
+    isOnline: Boolean(item?.isAvailable ?? true),
+    specialty,
+    services: normalizedServices,
   };
 }
 
 function validateFormValues(values, t, language) {
   const errors = {};
+
+  if (!values.categoryId) {
+    errors.categoryId = t('createRequest.validation.categoryRequired', {
+      defaultValue: 'Please select a service category.',
+    });
+  }
 
   if (!values.itemsList.trim()) {
     errors.itemsList = t('createRequest.validation.itemsRequired');
@@ -72,6 +134,16 @@ function validateFormValues(values, t, language) {
 
   if (!values.preferredStartTime) {
     errors.preferredStartTime = t('createRequest.validation.timeRequired');
+  } else if (values.preferredDate) {
+    const scheduled = buildScheduledIsoDate(
+      values.preferredDate,
+      values.preferredStartTime
+    );
+    if (!scheduled || scheduled.getTime() <= Date.now()) {
+      errors.preferredDate = t('createRequest.validation.dateMustBeFuture', {
+        defaultValue: 'Please choose a future date and time.',
+      });
+    }
   }
 
   const budgetNumber = Number(values.estimatedBudget);
@@ -98,9 +170,16 @@ function validateFormValues(values, t, language) {
   return errors;
 }
 
-export function useCreateRequestForm(initialAssistantId = null, initialCategoryId = null) {
+export function useCreateRequestForm(
+  initialAssistantId = null,
+  initialCategoryId = null,
+  initialCategoryTitle = null,
+  initialDraft = null
+) {
   const { t, i18n } = useTranslation(['services', 'common']);
   const assistantsQuery = useBrowseAssistants({ availableOnly: true, limit: 50 });
+  const categoriesQuery = useActiveCategories();
+  const profileQuery = useMyProfile();
   const createTaskMutation = useCreateTask();
 
   const availableAssistants = useMemo(
@@ -108,7 +187,23 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
     [assistantsQuery.data]
   );
 
-  const [formValues, setFormValues] = useState(INITIAL_FORM_VALUES);
+  const categories = useMemo(
+    () =>
+      (categoriesQuery.data || []).map((cat) => ({
+        id: String(cat.id),
+        name: String(cat.name || '').trim(),
+        hourlyRateCents: Number(cat.hourlyRate ?? 0),
+        hourlyRate: centsToUnits(cat.hourlyRate ?? 0),
+      })),
+    [categoriesQuery.data]
+  );
+
+  const [formValues, setFormValues] = useState(() =>
+    createInitialFormValues({
+      ...initialDraft,
+      serviceId: initialCategoryId || initialDraft?.serviceId || '',
+    })
+  );
   const [selectedAssistantId, setSelectedAssistantId] = useState(
     initialAssistantId ? String(initialAssistantId) : ''
   );
@@ -120,15 +215,7 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
 
   const selectedAssistant = useMemo(() => {
     if (availableAssistants.length === 0) {
-      return {
-        id: selectedAssistantId || '',
-        name: '',
-        initials: 'A',
-        rating: 5,
-        completedJobs: 0,
-        hourlyRate: 10,
-        area: '',
-      };
+      return null;
     }
     return (
       availableAssistants.find(
@@ -137,7 +224,69 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
     );
   }, [availableAssistants, selectedAssistantId]);
 
-  const allErrors = validateFormValues(formValues, t, i18n.language);
+  const resolvedCategoryId = useMemo(() => {
+    if (formValues.categoryId) {
+      const exists = categories.some((c) => c.id === String(formValues.categoryId));
+      if (exists || categories.length === 0) return String(formValues.categoryId);
+    }
+    if (initialCategoryId) return String(initialCategoryId);
+    if (initialCategoryTitle) {
+      const normalizedTitle = initialCategoryTitle.trim().toLowerCase();
+      const byTitle = categories.find(
+        (c) => c.name.toLowerCase() === normalizedTitle
+      );
+      if (byTitle) return byTitle.id;
+    }
+    const assistantFirstService = selectedAssistant?.services?.[0]?.id;
+    if (assistantFirstService && categories.some((c) => c.id === assistantFirstService)) {
+      return assistantFirstService;
+    }
+    return categories[0]?.id || '';
+  }, [
+    formValues.categoryId,
+    initialCategoryId,
+    initialCategoryTitle,
+    categories,
+    selectedAssistant,
+  ]);
+
+  const selectedCategory = useMemo(
+    () => categories.find((cat) => cat.id === resolvedCategoryId) || null,
+    [categories, resolvedCategoryId]
+  );
+
+  const effectiveFormValues = useMemo(
+    () => ({
+      ...formValues,
+      categoryId: resolvedCategoryId,
+    }),
+    [formValues, resolvedCategoryId]
+  );
+
+  const categoryNameLower = String(
+    selectedCategory?.name || initialCategoryTitle || ''
+  ).toLowerCase();
+
+  const isShoppingCategory = /shop|grocer|buy|market|supermarket|تسوق|بقال|شراء/.test(
+    categoryNameLower
+  );
+  const isPickupCategory = /pick|deliver|drop|parcel|courier|package|توصيل|استلام|طرد/.test(
+    categoryNameLower
+  );
+
+  const estimatedHours = DURATION_HOURS_MAP[effectiveFormValues.estimatedDuration] || 2;
+  const activeHourlyRate =
+    selectedCategory?.hourlyRate ?? selectedAssistant?.hourlyRate ?? null;
+  const estimatedServiceFee =
+    activeHourlyRate != null ? activeHourlyRate * estimatedHours : null;
+
+  const customerSavedAddress =
+    profileQuery.data?.address ||
+    profileQuery.data?.city ||
+    profileQuery.data?.assistantProfile?.workArea ||
+    '';
+
+  const allErrors = validateFormValues(effectiveFormValues, t, i18n.language);
   const visibleErrors = {};
   Object.keys(allErrors).forEach((key) => {
     if (hasAttemptedSubmit || touchedFields[key]) {
@@ -145,7 +294,8 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
     }
   });
 
-  const isSection1Complete = !allErrors.itemsList && !allErrors.deliveryAddress;
+  const isSection1Complete =
+    !allErrors.categoryId && !allErrors.itemsList && !allErrors.deliveryAddress;
   const isSection2Complete = !allErrors.preferredDate && !allErrors.preferredStartTime;
   const isSection3Complete = !allErrors.estimatedBudget;
   const completedSectionsCount = [
@@ -179,6 +329,15 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
     }
     setHasAttemptedSubmit(true);
 
+    if (!selectedAssistant) {
+      setSubmitError(
+        t('createRequest.validation.assistantRequired', {
+          defaultValue: 'Please select an available assistant first.',
+        })
+      );
+      return false;
+    }
+
     if (Object.keys(allErrors).length > 0) {
       const firstErrorKey = Object.keys(allErrors)[0];
       const fieldElement = document.getElementById(`create-request-${firstErrorKey}`);
@@ -194,39 +353,66 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
     return true;
   };
 
-  const handleConfirmDemoSend = async () => {
+  const handleConfirmSend = async () => {
     if (createTaskMutation.isPending) return;
     setSubmitError('');
 
-    const firstService = selectedAssistant?.services?.[0];
-    const resolvedCategoryId =
-      Number(initialCategoryId) ||
-      Number(firstService?.categoryId) ||
-      Number(firstService?.category?.id) ||
-      Number(firstService?.id);
-
-    if (!Number.isFinite(resolvedCategoryId) || resolvedCategoryId <= 0) {
-      setSubmitError(t('createRequest.validation.categoryRequired', {
-        defaultValue: 'Choose a service before sending the request.',
-      }));
+    if (!selectedAssistant?.id) {
+      setSubmitError(
+        t('createRequest.validation.assistantRequired', {
+          defaultValue: 'Please select an available assistant first.',
+        })
+      );
       return;
     }
 
-    const scheduledIso = new Date(
-      `${formValues.preferredDate}T${formValues.preferredStartTime}:00`
-    ).toISOString();
+    const numericCategoryId = Number(resolvedCategoryId);
+    if (!Number.isFinite(numericCategoryId) || numericCategoryId <= 0) {
+      setSubmitError(
+        t('createRequest.validation.categoryRequired', {
+          defaultValue: 'Please select a service category.',
+        })
+      );
+      return;
+    }
+
+    const scheduledDate = buildScheduledIsoDate(
+      effectiveFormValues.preferredDate,
+      effectiveFormValues.preferredStartTime
+    );
+
+    if (!scheduledDate || scheduledDate.getTime() <= Date.now()) {
+      setSubmitError(
+        t('createRequest.validation.dateMustBeFuture', {
+          defaultValue: 'Please choose a future date and time.',
+        })
+      );
+      return;
+    }
+
+    const baseDescription = effectiveFormValues.itemsList.trim();
+    const extraNotes = effectiveFormValues.additionalInstructions?.trim();
+    const combinedDescription = extraNotes
+      ? `${baseDescription}\n\n${t('createRequest.reviewModal.additionalInstructions')}: ${extraNotes}`
+      : baseDescription;
 
     const payload = {
       assistantId: Number(selectedAssistant.id),
-      categoryId: resolvedCategoryId,
-      description: formValues.itemsList.trim(),
-      address: formValues.deliveryAddress.trim(),
-      preferredStore: formValues.preferredStore?.trim() || undefined,
-      estimatedBudget: Math.round(Number(formValues.estimatedBudget) * 100),
-      sendProgressUpdates: Boolean(formValues.sendProgressUpdates ?? true),
-      scheduledAt: scheduledIso,
-      hours: Number(formValues.hours || 2),
+      categoryId: numericCategoryId,
+      description: combinedDescription,
+      address: effectiveFormValues.deliveryAddress.trim(),
+      estimatedBudget: Math.round(Number(effectiveFormValues.estimatedBudget) * 100),
+      sendProgressUpdates: Boolean(effectiveFormValues.sendProgressUpdates ?? true),
+      scheduledAt: scheduledDate.toISOString(),
+      hours: estimatedHours,
     };
+
+    if (effectiveFormValues.preferredStore?.trim()) {
+      payload.preferredStore = effectiveFormValues.preferredStore.trim();
+    }
+    if (effectiveFormValues.pickupAddress?.trim()) {
+      payload.pickupAddress = effectiveFormValues.pickupAddress.trim();
+    }
 
     try {
       const created = await createTaskMutation.mutateAsync(payload);
@@ -236,7 +422,9 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
         referenceCode: created?.id ? `MW-${created.id}` : 'MW-NEW',
         submittedAt: formatTime(new Date(), { language: i18n.language }),
         assistant: selectedAssistant,
-        values: { ...formValues },
+        category: selectedCategory,
+        values: { ...effectiveFormValues },
+        estimatedServiceFee,
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
@@ -246,15 +434,26 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
 
   const handleCreateAnother = () => {
     setSubmittedRequest(null);
-    setFormValues(INITIAL_FORM_VALUES);
+    setFormValues(createInitialFormValues({ serviceId: resolvedCategoryId }));
     setTouchedFields({});
     setHasAttemptedSubmit(false);
     setSubmitError('');
   };
 
   return {
-    formValues,
+    formValues: effectiveFormValues,
     availableAssistants,
+    assistantsLoading: assistantsQuery.isLoading,
+    assistantsError: assistantsQuery.isError ? assistantsQuery.error : null,
+    refetchAssistants: assistantsQuery.refetch,
+    categories,
+    categoriesLoading: categoriesQuery.isLoading,
+    selectedCategory,
+    isShoppingCategory,
+    isPickupCategory,
+    estimatedHours,
+    estimatedServiceFee,
+    customerSavedAddress,
     selectedAssistant,
     visibleErrors,
     allErrors,
@@ -267,7 +466,7 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
       totalCount: 3,
     },
     isReviewModalOpen,
-    isSubmittingDemo: createTaskMutation.isPending,
+    isSubmitting: createTaskMutation.isPending,
     submitError,
     submittedRequest,
     setSelectedAssistantId,
@@ -276,7 +475,7 @@ export function useCreateRequestForm(initialAssistantId = null, initialCategoryI
     handleFieldBlur,
     handleFillSampleList,
     handleOpenReview,
-    handleConfirmDemoSend,
+    handleConfirmSend,
     handleCreateAnother,
   };
 }

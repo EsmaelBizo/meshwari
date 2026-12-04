@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Check, Star } from 'lucide-react';
+import { Check, MessageSquare, Star } from 'lucide-react';
 import Button from '../../../../../components/ui/button';
 import { formatNumber } from '../../../../../i18n/formatters';
 
@@ -12,7 +12,7 @@ const SPECIALTY_KEY_MAP = {
  * Displays the assigned assistant's identity, service area, selected badge,
  * rating, short bio, and action to preview their full profile.
  */
-export function AssistantCard({ assistant, onViewProfile }) {
+export function AssistantCard({ assistant, onViewProfile, onOpenChat }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
 
@@ -105,15 +105,26 @@ export function AssistantCard({ assistant, onViewProfile }) {
         {assistantBio}
       </p>
 
-      <div className="mt-5">
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <Button
           variant="outline"
           size="sm"
           onClick={onViewProfile}
-          className="w-full"
+          className="w-full flex-1"
         >
           {t('bookingTracking.sidebar.assistant.viewProfile')}
         </Button>
+        {onOpenChat && (
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={onOpenChat}
+            className="w-full flex-1"
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" />
+            <span>{t('taskChat.buttonLabel')}</span>
+          </Button>
+        )}
       </div>
     </section>
   );

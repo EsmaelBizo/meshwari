@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, ClipboardList, Users } from 'lucide-react';
+import { ChevronRight, ClipboardList, Layers, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '../../../constants/route-name';
 
@@ -23,10 +23,18 @@ export function AdminOperationsSwitcher({ activeTab }) {
       icon: Users,
       iconBg: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300',
     },
+    {
+      id: 'categoriesSupport',
+      to: ROUTES.ADMIN_CATEGORIES_SUPPORT,
+      title: t('nav.categoriesSupport'),
+      subtitle: t('nav.categoriesSupportDesc'),
+      icon: Layers,
+      iconBg: 'bg-[var(--color-accent-soft)] text-[var(--color-accent-text)]',
+    },
   ];
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => {
         const Icon = item.icon;
         const isActive = activeTab === item.id;

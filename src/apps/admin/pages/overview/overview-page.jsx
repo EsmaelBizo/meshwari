@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -25,7 +25,7 @@ import {
   useAdminOverview,
 } from '../../hooks/use-admin-dashboard';
 import { mapAdminRequestRow } from '../../utils/admin-mappers';
-import { useAdminHeader } from '../../layouts/admin-layout/admin-header-context';
+import { useAdminHeader } from '../../layouts/admin-layout/admin-header-store';
 import { downloadCsvFile } from '../../utils/export-csv';
 
 const SERVICE_BADGE_COLORS = {
@@ -34,6 +34,13 @@ const SERVICE_BADGE_COLORS = {
   purple: 'bg-purple-500/10 text-purple-700 dark:text-purple-300',
   warning: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)]',
   lime: 'bg-[var(--color-accent-soft)] text-[var(--color-accent-text)]',
+};
+
+const OVERVIEW_STATUS_TO_BACKEND = {
+  matching: 'PENDING',
+  inProgress: 'IN_PROGRESS',
+  awaitingConfirmation: 'PENDING_CLIENT_REVIEW',
+  completed: 'COMPLETED',
 };
 
 function buildSmoothPath(points) {
@@ -65,6 +72,7 @@ export function OverviewPage() {
   const requestsQuery = useAdminOperationsRequests({
     page: currentPage,
     limit: pageSize,
+    status: statusFilter !== 'all' ? OVERVIEW_STATUS_TO_BACKEND[statusFilter] : undefined,
     search: search.trim() || undefined,
   });
 
@@ -88,21 +96,24 @@ export function OverviewPage() {
         { label: '-', inbound: 0, completed: 0 },
       ];
 
-  const mappedRequests = useMemo(
+  const filteredRequests = useMemo(
     () => (requestsQuery.data?.items || []).map((item) => mapAdminRequestRow(item)),
     [requestsQuery.data]
   );
 
-  const filteredRequests = useMemo(() => {
-    if (statusFilter === 'all') return mappedRequests;
-    return mappedRequests.filter((item) => item.status === statusFilter);
-  }, [mappedRequests, statusFilter]);
-
+  const serverTotal = requestsQuery.data?.total ?? filteredRequests.length;
   const totalPages = requestsQuery.data?.totalPages || 1;
   const safePage = Math.min(currentPage, totalPages);
   const pagedRequests = filteredRequests;
 
-  const handleExport = () => {
+  const totalRequestsCount = Number(overviewData.totalRequests ?? overviewData.requestsCount ?? 0);
+  const completedRequestsCount = Number(
+    overviewData.completedRequests ?? overviewData.completedTasks ?? overviewData.completedCount ?? 0
+  );
+  const completionRate =
+    totalRequestsCount > 0 ? Math.round((completedRequestsCount / totalRequestsCount) * 100) : 0;
+
+  const handleExport = useCallback(() => {
     downloadCsvFile(
       `meshwari-overview-${timeframe}.csv`,
       ['Request ID', 'Service', 'Customer', 'Location', 'Captain', 'Value ($)', 'Status'],
@@ -116,7 +127,7 @@ export function OverviewPage() {
         r.status,
       ])
     );
-  };
+  }, [filteredRequests, timeframe]);
 
   useEffect(() => {
     setHeaderConfig({
@@ -144,7 +155,7 @@ export function OverviewPage() {
       ),
     });
     return () => setHeaderConfig({ breadcrumb: '', actions: null });
-  }, [timeframe, t, filteredRequests]);
+  }, [handleExport, setHeaderConfig, timeframe, t]);
 
   // SVG chart geometry
   const chartW = 860;
@@ -182,14 +193,9 @@ export function OverviewPage() {
       {/* Page Title & Sync Pill */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-[var(--tracking-heading)] text-[var(--color-text-primary)]">
-              {t('overview.title')}
-            </h1>
-            <Badge intent="neutral" size="sm">
-              {t('common.sampleBadge')}
-            </Badge>
-          </div>
+          <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-[var(--tracking-heading)] text-[var(--color-text-primary)]">
+            {t('overview.title')}
+          </h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
             {t('overview.subtitle')}
           </p>
@@ -208,8 +214,7 @@ export function OverviewPage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <AdminKpiCard
           label={t('overview.kpis.totalRequests')}
-          value={String(overviewData.totalRequests ?? overviewData.requestsCount ?? 0)}
-          delta="^ +14.8%"
+          value={String(totalRequestsCount)}
           footer={t('overview.kpis.totalRequestsFoot')}
           icon={ClipboardList}
           tone="teal"
@@ -219,9 +224,8 @@ export function OverviewPage() {
         />
         <AdminKpiCard
           label={t('overview.kpis.completed')}
-          value={String(overviewData.completedRequests ?? overviewData.completedTasks ?? overviewData.completedCount ?? 0)}
-          delta="^ +11.2%"
-          footer={t('overview.kpis.completedFoot')}
+          value={String(completedRequestsCount)}
+          footer={t('overview.kpis.completedFoot', { rate: completionRate })}
           icon={CheckCircle2}
           tone="lime"
           showCornerWash={false}
@@ -231,8 +235,6 @@ export function OverviewPage() {
         <AdminKpiCard
           label={t('overview.kpis.gmv')}
           value={formatCents(overviewData.grossBookingVolumeCents ?? overviewData.totalGmv ?? overviewData.gmv ?? 0)}
-          delta="^ +18.4%"
-          deltaTone="info"
           footer={t('overview.kpis.gmvFoot')}
           icon={DollarSign}
           tone="info"
@@ -243,8 +245,6 @@ export function OverviewPage() {
         <AdminKpiCard
           label={t('overview.kpis.netRevenue')}
           value={formatCents(overviewData.platformNetRevenueCents ?? overviewData.netRevenue ?? overviewData.platformRevenue ?? 0)}
-          delta="^ +16.2%"
-          deltaTone="purple"
           footer={t('overview.kpis.netRevenueFoot')}
           icon={Wallet}
           tone="purple"
@@ -302,10 +302,11 @@ export function OverviewPage() {
                 </linearGradient>
               </defs>
 
-              {[0, 150, 300, 450, 600].map((tick) => {
+              {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+                const tick = Math.round(maxVal * ratio);
                 const y = padT + innerH - (tick / maxVal) * innerH;
                 return (
-                  <g key={tick}>
+                  <g key={ratio}>
                     <line
                       x1={padL}
                       y1={y}
@@ -437,7 +438,7 @@ export function OverviewPage() {
           </div>
           <div className="flex items-center gap-4">
             <span className="font-mono text-[11px] font-semibold text-[var(--color-primary-text)]">
-              {t('overview.chart.latency')}
+              {t('overview.chart.latency', { days })}
             </span>
             <Link
               to={ROUTES.ADMIN_FINANCE_QUALITY}
@@ -625,7 +626,7 @@ export function OverviewPage() {
             <span>
               {t('overview.ledger.footerSummary', {
                 shown: pagedRequests.length,
-                total: filteredRequests.length,
+                total: serverTotal,
               })}
             </span>
             <Badge intent="success" size="sm" dot>

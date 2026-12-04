@@ -20,7 +20,8 @@ import { ROUTES } from '../../../../constants/route-name';
 import { useLogout } from '../../../../hooks/auth/use-logout';
 import { useAuthStore } from '../../../../store/auth-store';
 import AdminSessionsModal from '../../components/admin-sessions-modal';
-import { AdminHeaderProvider, useAdminHeader } from './admin-header-context';
+import { AdminHeaderProvider } from './admin-header-context';
+import { useAdminHeader } from './admin-header-store';
 
 function AdminLayoutShell() {
   const { t } = useTranslation('admin');
@@ -37,7 +38,8 @@ function AdminLayoutShell() {
 
   const isOperationsActive =
     location.pathname.startsWith(ROUTES.ADMIN_REQUESTS) ||
-    location.pathname.startsWith(ROUTES.ADMIN_USERS);
+    location.pathname.startsWith(ROUTES.ADMIN_USERS) ||
+    location.pathname.startsWith(ROUTES.ADMIN_CATEGORIES_SUPPORT);
 
   const navItems = [
     {
@@ -56,15 +58,9 @@ function AdminLayoutShell() {
       to: ROUTES.ADMIN_FINANCE_QUALITY,
       label: t('nav.financeQuality'),
       icon: DollarSign,
-      badge: '84',
       isActiveOverride: location.pathname === ROUTES.ADMIN_FINANCE_QUALITY,
     },
   ];
-
-  useEffect(() => {
-    setIsMobileSidebarOpen(false);
-    setIsAccountMenuOpen(false);
-  }, [location.pathname]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -123,6 +119,10 @@ function AdminLayoutShell() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                onClick={() => {
+                  setIsMobileSidebarOpen(false);
+                  setIsAccountMenuOpen(false);
+                }}
                 className={`group flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] ${
                   active
                     ? 'bg-[var(--color-primary)] text-[var(--color-primary-foreground)] shadow-[var(--shadow-sm)] font-semibold'

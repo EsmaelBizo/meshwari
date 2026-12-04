@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   Ban,
@@ -22,6 +22,7 @@ import { formatDate } from '../../../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../../../services/api/error-handler';
 import AdminKpiCard from '../../components/admin-kpi-card';
 import AdminOperationsSwitcher from '../../components/admin-operations-switcher';
+import AdminPagination from '../../components/admin-pagination';
 import AdminStatusBadge from '../../components/admin-status-badge';
 import {
   useAdminAccounts,
@@ -29,13 +30,14 @@ import {
 } from '../../hooks/use-admin-dashboard';
 import {
   useApproveVerification,
+  useForceVerifyAssistant,
   useRejectVerification,
   useVerificationRequests,
 } from '../../../../hooks/verification/use-verification';
 import { VerificationReviewModal } from './verification-review-modal';
 import { mapAdminAccountRow } from '../../utils/admin-mappers';
 import { useBlockUser, useUnbanUser } from '../../hooks/use-admin-user-moderation';
-import { useAdminHeader } from '../../layouts/admin-layout/admin-header-context';
+import { useAdminHeader } from '../../layouts/admin-layout/admin-header-store';
 import { downloadCsvFile } from '../../utils/export-csv';
 
 function readFiniteNumber(value) {
@@ -64,6 +66,7 @@ export function UsersAssistantsPage() {
   const [activeTab, setActiveTab] = useState('assistants');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [currentPage, setCurrentPage] = useState(1);
   const [directoryOverrides, setDirectoryOverrides] = useState({});
 
   const [detailUser, setDetailUser] = useState(null);
@@ -76,10 +79,11 @@ export function UsersAssistantsPage() {
 
   const blockMutation = useBlockUser();
   const unbanMutation = useUnbanUser();
+  const forceVerifyMutation = useForceVerifyAssistant();
 
   const accountsSummaryQuery = useAdminAccountsSummary();
   const accountsQuery = useAdminAccounts({
-    page: 1,
+    page: currentPage,
     limit: 20,
     role: activeTab === 'assistants' ? 'ASSISTANT' : 'CLIENT',
     status: statusFilter !== 'all' ? (statusFilter === 'suspended' ? 'BANNED' : 'ACTIVE') : undefined,
@@ -90,7 +94,11 @@ export function UsersAssistantsPage() {
     limit: 1,
     role: 'ASSISTANT',
   });
-  const verificationsQuery = useVerificationRequests({ status: 'PENDING', page: 1, limit: 20 });
+  const verificationsQuery = useVerificationRequests({
+    status: 'PENDING',
+    page: activeTab === 'applications' ? currentPage : 1,
+    limit: 20,
+  });
   const approveVerificationMutation = useApproveVerification();
   const rejectVerificationMutation = useRejectVerification();
 
@@ -177,7 +185,7 @@ export function UsersAssistantsPage() {
     });
   }, [pendingVerifications, search, statusFilter]);
 
-  const handleExport = () => {
+  const handleExport = useCallback(() => {
     if (activeTab === 'applications') {
       downloadCsvFile(
         'meshwari-applications.csv',
@@ -206,7 +214,7 @@ export function UsersAssistantsPage() {
         u.verification,
       ])
     );
-  };
+  }, [activeTab, filteredApplications, filteredUsers]);
 
   useEffect(() => {
     setHeaderConfig({
@@ -219,7 +227,27 @@ export function UsersAssistantsPage() {
       ),
     });
     return () => setHeaderConfig({ breadcrumb: '', actions: null });
-  }, [t, filteredUsers, filteredApplications, activeTab]);
+  }, [handleExport, setHeaderConfig, t]);
+
+  const executeForceVerify = async (row) => {
+    setModerationBanner(null);
+    try {
+      await forceVerifyMutation.mutateAsync(row.id);
+      setDirectoryOverrides((prev) => ({
+        ...prev,
+        [row.id]: { ...(prev[row.id] || {}), verification: 'verified' },
+      }));
+      setModerationBanner({
+        type: 'success',
+        text: t('admin:users.moderation.verifySuccess', { name: row.name || row.id }),
+      });
+    } catch (error) {
+      setModerationBanner({
+        type: 'error',
+        text: getLocalizedApiErrorMessage(error, t),
+      });
+    }
+  };
 
   const executeModeration = async (targetId, action) => {
     setModerationBanner(null);
@@ -340,7 +368,7 @@ export function UsersAssistantsPage() {
         <AdminKpiCard
           layout="operations"
           label={t('admin:users.kpis.customers')}
-          value={String(accountsSummary.totalClients ?? accountsSummary.clientsCount ?? 0)}
+          value={String(accountsSummary.customers ?? accountsSummary.totalClients ?? accountsSummary.clientsCount ?? 0)}
           footer={t('admin:users.kpis.customersFoot')}
           footerDot
           icon={Users}
@@ -350,7 +378,7 @@ export function UsersAssistantsPage() {
         <AdminKpiCard
           layout="operations"
           label={t('admin:users.kpis.assistants')}
-          value={String(accountsSummary.totalAssistants ?? accountsSummary.assistantsCount ?? 0)}
+          value={String(accountsSummary.verifiedAssistants ?? accountsSummary.totalAssistants ?? accountsSummary.assistantsCount ?? 0)}
           footer={t('admin:users.kpis.assistantsFoot')}
           footerDot
           icon={IdCard}
@@ -360,7 +388,7 @@ export function UsersAssistantsPage() {
         <AdminKpiCard
           layout="operations"
           label={t('admin:users.kpis.applications')}
-          value={String(accountsSummary.pendingVerifications ?? pendingVerifications.length ?? 0)}
+          value={String(accountsSummary.pendingApplications ?? accountsSummary.pendingVerifications ?? pendingVerifications.length ?? 0)}
           footer={t('admin:users.kpis.applicationsFoot')}
           footerDot
           icon={FileText}
@@ -414,7 +442,11 @@ export function UsersAssistantsPage() {
               </p>
             </div>
             <Badge intent="success" size="sm" dot>
-              {t('admin:common.sampleRecords', { count: currentList.length })}
+              {t('admin:users.directory.liveCount', {
+                count: isApplicationsTab
+                  ? (readPagedTotal(verificationsQuery.data) ?? filteredApplications.length)
+                  : (readPagedTotal(accountsQuery.data) ?? filteredUsers.length),
+              })}
             </Badge>
           </div>
 
@@ -440,6 +472,7 @@ export function UsersAssistantsPage() {
                   onClick={() => {
                     setActiveTab(tab.id);
                     setStatusFilter('all');
+                    setCurrentPage(1);
                   }}
                   className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.98] ${
                     active
@@ -475,7 +508,10 @@ export function UsersAssistantsPage() {
               <input
                 type="search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setCurrentPage(1);
+                }}
                 placeholder={t('admin:users.directory.searchPlaceholder')}
                 className="msw-input h-9 w-full ps-9 pe-3 text-xs"
               />
@@ -484,7 +520,10 @@ export function UsersAssistantsPage() {
             <div className="flex items-center gap-2.5">
               <select
                 value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
                 aria-label={t('admin:users.directory.allStatuses')}
                 className="msw-input h-9 px-3 text-xs cursor-pointer"
               >
@@ -499,6 +538,7 @@ export function UsersAssistantsPage() {
                 onClick={() => {
                   setSearch('');
                   setStatusFilter('all');
+                  setCurrentPage(1);
                 }}
                 className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
               >
@@ -676,7 +716,7 @@ export function UsersAssistantsPage() {
                       <AdminStatusBadge statusKey={row.verification} />
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <Button
                           variant="ghost"
                           size="xs"
@@ -684,6 +724,17 @@ export function UsersAssistantsPage() {
                         >
                           {t('admin:users.actions.view')}
                         </Button>
+                        {activeTab === 'assistants' && row.verification !== 'verified' && (
+                          <Button
+                            variant="secondary"
+                            size="xs"
+                            disabled={forceVerifyMutation.isPending}
+                            onClick={() => executeForceVerify(row)}
+                          >
+                            <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                            <span>{t('admin:users.actions.verify')}</span>
+                          </Button>
+                        )}
                         {row.status === 'suspended' ? (
                           <Button
                             variant="secondary"
@@ -716,12 +767,21 @@ export function UsersAssistantsPage() {
           </div>
         )}
 
-        <div className="border-t border-[var(--color-divider)] px-4 py-3.5 sm:px-5">
+        <div className="flex flex-col gap-3 border-t border-[var(--color-divider)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <p className="text-xs text-[var(--color-text-muted)]">
             {t('admin:users.directory.showing', {
               count: isApplicationsTab ? filteredApplications.length : filteredUsers.length,
             })}
           </p>
+          <AdminPagination
+            currentPage={currentPage}
+            totalPages={
+              isApplicationsTab
+                ? verificationsQuery.data?.totalPages || 1
+                : accountsQuery.data?.totalPages || 1
+            }
+            onPageChange={setCurrentPage}
+          />
         </div>
       </Card>
 

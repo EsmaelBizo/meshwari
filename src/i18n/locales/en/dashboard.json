@@ -1540,5 +1540,17 @@
         }
       }
     }
+  },
+  "taskChat": {
+    "buttonLabel": "Message",
+    "title": "Task Conversation",
+    "titleWithPerson": "Chat with {{name}}",
+    "subtitle": "Direct messaging for this booking",
+    "subtitleWithCode": "Booking {{code}} · Updates automatically",
+    "emptyTitle": "No messages yet",
+    "emptySubtitle": "Send a message to coordinate pickup details or delivery updates.",
+    "you": "You",
+    "inputPlaceholder": "Type a message...",
+    "send": "Send"
   }
 }

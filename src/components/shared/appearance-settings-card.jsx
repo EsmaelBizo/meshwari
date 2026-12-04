@@ -1,6 +1,6 @@
 import { Globe, Palette } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../context/theme-context';
+import { useTheme } from '../../context/theme-state';
 import LanguageSwitcher from './language-switcher';
 import ThemeToggle from './theme-toggle';
 

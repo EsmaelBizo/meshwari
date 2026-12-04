@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Navigate,
@@ -14,6 +14,7 @@ import {
   buildPaymentCompleteRoute,
   ROUTES,
 } from '../constants/route-name';
+import MascotLoader from '../components/shared/mascot-loader/mascot-loader';
 import ServiceSelectionModal from '../components/shared/service-selection-modal/service-selection-modal';
 import { getPersonDisplayName, getUserInitials } from '../components/auth/auth-navigation';
 import { getLocalizedApiErrorMessage } from '../services/api/error-handler';
@@ -31,38 +32,78 @@ import { useCreateReview, useAssistantReviews } from '../hooks/reviews/use-revie
 import { useTaskDetail } from '../hooks/tasks/use-tasks';
 import { centsToUnits, formatDate } from '../i18n/formatters';
 
-// Public & Auth Pages
-import LandingPage from '../pages/landing-page/landing-page';
-import LoginPage from '../pages/login-page/login-page';
-import SignUpPage from '../pages/sign-up-page/sign-up-page';
-import NotFoundPage from '../pages/not-found-page/not-found-page';
-import AdminApp from '../apps/admin/admin-app';
+// Public & Auth Pages (lazy-loaded per route)
+const LandingPage = lazy(() => import('../pages/landing-page/landing-page'));
+const LoginPage = lazy(() => import('../pages/login-page/login-page'));
+const SignUpPage = lazy(() => import('../pages/sign-up-page/sign-up-page'));
+const NotFoundPage = lazy(() => import('../pages/not-found-page/not-found-page'));
+const AdminApp = lazy(() => import('../apps/admin/admin-app'));
 
 // Assistant Onboarding Flow (Steps 1–6)
-import AssistantRegistration from '../pages/assistant-registration-page/assistant-registration-page';
-import AssistantPersonalInfoPage from '../pages/assistant-personal-info-page/assistant-personal-info-page';
-import IdentityVerificationPage from '../pages/identity-verification-page/identity-verification-page';
-import AssistantServicesSetupPage from '../pages/assistant-services-setup-page/assistant-services-setup-page';
-import AssistantAvailabilityPage from '../pages/assistant-availability-page/assistant-availability-page';
-import ApplicationStatusPage from '../pages/application-status-page/application-status-page';
+const AssistantRegistration = lazy(() =>
+  import('../pages/assistant-registration-page/assistant-registration-page')
+);
+const AssistantPersonalInfoPage = lazy(() =>
+  import('../pages/assistant-personal-info-page/assistant-personal-info-page')
+);
+const IdentityVerificationPage = lazy(() =>
+  import('../pages/identity-verification-page/identity-verification-page')
+);
+const AssistantServicesSetupPage = lazy(() =>
+  import('../pages/assistant-services-setup-page/assistant-services-setup-page')
+);
+const AssistantAvailabilityPage = lazy(() =>
+  import('../pages/assistant-availability-page/assistant-availability-page')
+);
+const ApplicationStatusPage = lazy(() =>
+  import('../pages/application-status-page/application-status-page')
+);
 
 // Customer Workspace Pages
-import CustomerDashboardPage from '../pages/customer-dashboard-page/customer-dashboard-page';
-import FindAssistantsPage from '../pages/find-assistants-page/find-assistants-page';
-import AssistantProfilePage from '../pages/assistant-profile-page/assistant-profile-page';
-import CreateRequestPage from '../pages/create-request-page/create-request-page';
-import BookingTrackingPage from '../pages/booking-tracking-page/booking-tracking-page';
-import BookingPaymentPage from '../pages/booking-payment-page/booking-payment-page';
-import PaymentCompletePage from '../pages/payment-complete-page/payment-complete-page';
-import CustomerNotificationsPage from '../pages/customer-notifications-page/customer-notifications-page';
-import CustomerProfileSupportPage from '../pages/customer-profile-support-page/customer-profile-support-page';
+const CustomerDashboardPage = lazy(() =>
+  import('../pages/customer-dashboard-page/customer-dashboard-page')
+);
+const FindAssistantsPage = lazy(() =>
+  import('../pages/find-assistants-page/find-assistants-page')
+);
+const AssistantProfilePage = lazy(() =>
+  import('../pages/assistant-profile-page/assistant-profile-page')
+);
+const CreateRequestPage = lazy(() =>
+  import('../pages/create-request-page/create-request-page')
+);
+const BookingTrackingPage = lazy(() =>
+  import('../pages/booking-tracking-page/booking-tracking-page')
+);
+const BookingPaymentPage = lazy(() =>
+  import('../pages/booking-payment-page/booking-payment-page')
+);
+const PaymentCompletePage = lazy(() =>
+  import('../pages/payment-complete-page/payment-complete-page')
+);
+const CustomerNotificationsPage = lazy(() =>
+  import('../pages/customer-notifications-page/customer-notifications-page')
+);
+const CustomerProfileSupportPage = lazy(() =>
+  import('../pages/customer-profile-support-page/customer-profile-support-page')
+);
 
 // Assistant Workspace Pages
-import AssistantDashboard from '../pages/assistant-dashboard-page/assistant-dashboard';
-import ActiveTaskPage from '../pages/active-task-page/active-task-page';
-import TaskCompletionExpensesPage from '../pages/task-completion-expenses-page/task-completion-expenses-page';
-import EarningsSettlementsPage from '../pages/earnings-settlements-page/earnings-settlements-page';
-import AssistantProfileSettingsPage from '../pages/assistant-profile-settings-page/assistant-profile-settings-page';
+const AssistantDashboard = lazy(() =>
+  import('../pages/assistant-dashboard-page/assistant-dashboard')
+);
+const ActiveTaskPage = lazy(() =>
+  import('../pages/active-task-page/active-task-page')
+);
+const TaskCompletionExpensesPage = lazy(() =>
+  import('../pages/task-completion-expenses-page/task-completion-expenses-page')
+);
+const EarningsSettlementsPage = lazy(() =>
+  import('../pages/earnings-settlements-page/earnings-settlements-page')
+);
+const AssistantProfileSettingsPage = lazy(() =>
+  import('../pages/assistant-profile-settings-page/assistant-profile-settings-page')
+);
 
 function readAssistantMetrics(item) {
   const services = Array.isArray(item?.services) ? item.services : [];
@@ -479,7 +520,10 @@ function CreateRequestRoute() {
   return (
     <CreateRequestPage
       showHeader={false}
-      initialAssistantId={routeState.assistantId}
+      initialAssistantId={routeState.assistantId ?? null}
+      initialCategoryId={routeState.serviceId ?? null}
+      initialCategoryTitle={routeState.serviceTitle ?? null}
+      initialDraft={routeState}
       onBackToProfile={(assistant) =>
         navigate(
           assistant?.id
@@ -608,9 +652,18 @@ function TaskCompletionRoute() {
   );
 }
 
+function RouteLoadingFallback() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center p-8">
+      <MascotLoader isLoading size="large" />
+    </div>
+  );
+}
+
 export function AppRoutes() {
   return (
-    <Routes>
+    <Suspense fallback={<RouteLoadingFallback />}>
+      <Routes>
       {/* Public Marketing Routes */}
       <Route element={<PublicLayout />}>
         <Route path={ROUTES.LANDING} element={<LandingPage />} />
@@ -733,7 +786,8 @@ export function AppRoutes() {
       <Route element={<PublicLayout />}>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
 

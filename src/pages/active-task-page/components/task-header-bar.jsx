@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Clock, Pause, Play, Timer, User } from 'lucide-react';
+import { Clock, MessageSquare, Pause, Play, Timer, User } from 'lucide-react';
 import StatusDot from '../../../components/ui/status-dot';
 
 /**
@@ -15,6 +15,7 @@ export function TaskHeaderBar({
   isTimerRunning,
   isCompleted,
   onToggleTimer,
+  onOpenChat,
 }) {
   const { t } = useTranslation(['dashboard', 'common']);
 
@@ -72,6 +73,17 @@ export function TaskHeaderBar({
             <Clock className="h-4 w-4 shrink-0 text-[var(--color-primary-text)]" aria-hidden="true" />
             <span>{slotLabel}</span>
           </span>
+
+          {onOpenChat && (
+            <button
+              type="button"
+              onClick={onOpenChat}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary-border)]/40 bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-primary-text)] transition-colors hover:bg-[var(--color-primary-soft-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] cursor-pointer"
+            >
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('taskChat.buttonLabel')}</span>
+            </button>
+          )}
         </div>
       </div>
 

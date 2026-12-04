@@ -144,9 +144,11 @@ export function useLoginForm() {
       routeState.sessionExpired ||
       routeState.logoutWarning
     ) {
-      window.history.replaceState({}, document.title);
+      navigate(location.pathname, { replace: true, state: null });
     }
   }, [
+    location.pathname,
+    navigate,
     routeState.logoutWarning,
     routeState.registeredSuccess,
     routeState.sessionExpired,

@@ -3,7 +3,6 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Reveal from '../../components/shared/reveal';
 import { formatNumber } from '../../i18n/formatters';
-import { MOCK_ASSISTANTS } from './data/assistants-data';
 import { useAssistantFilters } from './hooks/use-assistant-filters';
 import CustomerHeaderSection from './sections/customer-header-section/customer-header-section';
 import FiltersSection from './sections/filters-section/filters-section';
@@ -15,7 +14,7 @@ import './find-assistants-page.css';
  */
 export function FindAssistantsPage({
   showHeader = true,
-  assistants = MOCK_ASSISTANTS,
+  assistants = [],
   isLoading = false,
   onSelectAssistant,
   onViewFullProfile,

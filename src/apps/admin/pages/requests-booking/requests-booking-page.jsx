@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   ClipboardList,
@@ -23,8 +23,18 @@ import {
   useAdminOperationsSummary,
 } from '../../hooks/use-admin-dashboard';
 import { mapAdminRequestRow } from '../../utils/admin-mappers';
-import { useAdminHeader } from '../../layouts/admin-layout/admin-header-context';
+import { useAdminHeader } from '../../layouts/admin-layout/admin-header-store';
 import { downloadCsvFile } from '../../utils/export-csv';
+
+const UI_STATUS_TO_BACKEND = {
+  matching: 'PENDING',
+  awaitingAssignment: 'PENDING',
+  scheduled: 'ACCEPTED',
+  inProgress: 'IN_PROGRESS',
+  awaitingConfirmation: 'PENDING_CLIENT_REVIEW',
+  completed: 'COMPLETED',
+  cancelled: 'CANCELLED',
+};
 
 export function RequestsBookingPage() {
   const { t } = useTranslation('admin');
@@ -44,6 +54,8 @@ export function RequestsBookingPage() {
   const requestsQuery = useAdminOperationsRequests({
     page: currentPage,
     limit: pageSize,
+    status: statusFilter !== 'all' ? UI_STATUS_TO_BACKEND[statusFilter] : undefined,
+    categoryId: serviceFilter !== 'all' ? Number(serviceFilter) : undefined,
     area: areaFilter !== 'all' ? areaFilter : undefined,
     search: search.trim() || undefined,
   });
@@ -53,8 +65,8 @@ export function RequestsBookingPage() {
     [requestsQuery.data]
   );
 
-  const uniqueServices = useMemo(
-    () => (categoriesQuery.data || []).map((c) => c.name),
+  const categoryOptions = useMemo(
+    () => (categoriesQuery.data || []).map((c) => ({ id: String(c.id), name: c.name })),
     [categoriesQuery.data]
   );
   const uniqueAreas = useMemo(
@@ -62,20 +74,14 @@ export function RequestsBookingPage() {
     [allMappedRequests]
   );
 
-  const filteredRequests = useMemo(() => {
-    return allMappedRequests.filter((item) => {
-      if (statusFilter !== 'all' && item.status !== statusFilter) return false;
-      if (serviceFilter !== 'all' && item.service !== serviceFilter) return false;
-      return true;
-    });
-  }, [allMappedRequests, statusFilter, serviceFilter]);
-
+  const filteredRequests = allMappedRequests;
+  const serverTotal = requestsQuery.data?.total ?? filteredRequests.length;
   const totalPages = requestsQuery.data?.totalPages || 1;
   const safePage = Math.min(currentPage, totalPages);
   const paged = filteredRequests;
   const opsSummary = summaryQuery.data || {};
 
-  const handleExport = () => {
+  const handleExport = useCallback(() => {
     downloadCsvFile(
       'meshwari-requests-bookings.csv',
       ['Request ID', 'Customer', 'Location', 'Service', 'Assistant', 'Value (USD)', 'Status'],
@@ -89,7 +95,7 @@ export function RequestsBookingPage() {
         r.status,
       ])
     );
-  };
+  }, [filteredRequests]);
 
   useEffect(() => {
     setHeaderConfig({
@@ -102,7 +108,7 @@ export function RequestsBookingPage() {
       ),
     });
     return () => setHeaderConfig({ breadcrumb: '', actions: null });
-  }, [t, filteredRequests]);
+  }, [handleExport, setHeaderConfig, t]);
 
   const toggleAllVisible = () => {
     const visibleIds = paged.map((r) => r.id);
@@ -123,8 +129,8 @@ export function RequestsBookingPage() {
     });
   };
 
-  const fromIdx = filteredRequests.length === 0 ? 0 : (safePage - 1) * pageSize + 1;
-  const toIdx = Math.min(safePage * pageSize, filteredRequests.length);
+  const fromIdx = serverTotal === 0 ? 0 : (safePage - 1) * pageSize + 1;
+  const toIdx = serverTotal === 0 ? 0 : Math.min(fromIdx + paged.length - 1, serverTotal);
 
   return (
     <div className="space-y-6">
@@ -149,9 +155,6 @@ export function RequestsBookingPage() {
             {t('requests.sectionSubtitle')}
           </p>
         </div>
-        <Badge intent="neutral" size="sm">
-          {t('requests.samplePill')}
-        </Badge>
       </div>
 
       {/* 4 KPI Cards */}
@@ -214,7 +217,7 @@ export function RequestsBookingPage() {
               </p>
             </div>
             <Badge intent="success" size="sm" dot>
-              {filteredRequests.length} {t('common.results')}
+              {serverTotal} {t('common.results')}
             </Badge>
           </div>
 
@@ -250,7 +253,7 @@ export function RequestsBookingPage() {
               <option value="matching">{t('statuses.matching')}</option>
               <option value="completed">{t('statuses.completed')}</option>
               <option value="awaitingConfirmation">{t('statuses.awaitingConfirmation')}</option>
-              <option value="awaitingAssignment">{t('statuses.awaitingAssignment')}</option>
+              <option value="cancelled">{t('statuses.cancelled')}</option>
               <option value="scheduled">{t('statuses.scheduled')}</option>
             </select>
 
@@ -264,9 +267,9 @@ export function RequestsBookingPage() {
               className="msw-input h-9 px-3 text-xs cursor-pointer"
             >
               <option value="all">{t('requests.queue.allServices')}</option>
-              {uniqueServices.map((svc) => (
-                <option key={svc} value={svc}>
-                  {svc}
+              {categoryOptions.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
                 </option>
               ))}
             </select>
@@ -410,7 +413,7 @@ export function RequestsBookingPage() {
             {t('requests.queue.footerPrefix', {
               from: fromIdx,
               to: toIdx,
-              total: filteredRequests.length,
+              total: serverTotal,
             })}
           </p>
           <AdminPagination

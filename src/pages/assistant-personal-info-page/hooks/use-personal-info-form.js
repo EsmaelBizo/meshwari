@@ -143,28 +143,34 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
   const updateMyProfileMutation = useUpdateMyProfile();
   const updateAssistantProfileMutation = useUpdateMyAssistantProfile();
 
-  const [values, setValues] = useState(INITIAL_FORM_VALUES);
+  const [draftOverrides, setDraftOverrides] = useState({});
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [photoPreviewUrl, setPhotoPreviewUrl] = useState('');
   const [showBackNotice, setShowBackNotice] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-  useEffect(() => {
+  const apiDefaults = useMemo(() => {
     const profile = myProfileQuery.data;
-    if (!profile) return;
+    if (!profile) return INITIAL_FORM_VALUES;
     const ap = profile.assistantProfile || {};
-    setValues((prev) => ({
-      ...prev,
-      firstName: prev.firstName || profile.firstName || '',
-      lastName: prev.lastName || profile.lastName || '',
-      dateOfBirth:
-        prev.dateOfBirth ||
-        (ap.dateOfBirth ? String(ap.dateOfBirth).slice(0, 10) : ''),
-      currentCity: prev.currentCity || ap.city || '',
-      shortBio: prev.shortBio || ap.bio || '',
-    }));
+    return {
+      ...INITIAL_FORM_VALUES,
+      firstName: profile.firstName || '',
+      lastName: profile.lastName || '',
+      dateOfBirth: ap.dateOfBirth ? String(ap.dateOfBirth).slice(0, 10) : '',
+      currentCity: ap.city || '',
+      shortBio: ap.bio || '',
+    };
   }, [myProfileQuery.data]);
+
+  const values = useMemo(
+    () => ({
+      ...apiDefaults,
+      ...draftOverrides,
+    }),
+    [apiDefaults, draftOverrides]
+  );
 
   const { maxBirthDate, minBirthDate } = useMemo(() => {
     const today = new Date();
@@ -197,7 +203,7 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
       const nextValue =
         name === 'shortBio' ? rawValue.slice(0, BIO_MAX_LENGTH) : rawValue;
 
-      setValues((prev) => ({ ...prev, [name]: nextValue }));
+      setDraftOverrides((prev) => ({ ...prev, [name]: nextValue }));
       setShowBackNotice(false);
       setSubmitError('');
 
@@ -209,14 +215,14 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
     [touched]
   );
 
-  const handleFieldBlur = useCallback((name) => {
-    setTouched((prev) => ({ ...prev, [name]: true }));
-    setValues((currentValues) => {
-      const errorDescriptor = validateFieldValue(name, currentValues[name]);
+  const handleFieldBlur = useCallback(
+    (name) => {
+      setTouched((prev) => ({ ...prev, [name]: true }));
+      const errorDescriptor = validateFieldValue(name, values[name]);
       setErrors((prev) => ({ ...prev, [name]: errorDescriptor }));
-      return currentValues;
-    });
-  }, []);
+    },
+    [values]
+  );
 
   const handlePhotoSelect = useCallback((file) => {
     if (!file) return;
@@ -235,7 +241,7 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
       if (prevUrl) URL.revokeObjectURL(prevUrl);
       return nextPreviewUrl;
     });
-    setValues((prev) => ({ ...prev, profilePhoto: file }));
+    setDraftOverrides((prev) => ({ ...prev, profilePhoto: file }));
     setErrors((prev) => ({ ...prev, profilePhoto: null }));
   }, []);
 
@@ -244,7 +250,7 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
       if (prevUrl) URL.revokeObjectURL(prevUrl);
       return '';
     });
-    setValues((prev) => ({ ...prev, profilePhoto: null }));
+    setDraftOverrides((prev) => ({ ...prev, profilePhoto: null }));
     setTouched((prev) => ({ ...prev, profilePhoto: true }));
     setErrors((prev) => ({
       ...prev,

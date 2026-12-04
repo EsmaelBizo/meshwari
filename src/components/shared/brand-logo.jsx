@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LANDING_ANCHORS } from '../../constants/route-name';
-import { useTheme } from '../../context/theme-context';
+import { useTheme } from '../../context/theme-state';
 import logoMarkLight from '../../assets/logos/logo-mark-light.svg';
 import logoMarkDark from '../../assets/logos/logo-mark-dark.svg';
 

@@ -1540,5 +1540,17 @@
         }
       }
     }
+  },
+  "taskChat": {
+    "buttonLabel": "مراسلة",
+    "title": "محادثة المهمة",
+    "titleWithPerson": "محادثة مع {{name}}",
+    "subtitle": "مراسلة مباشرة لهذا الحجز",
+    "subtitleWithCode": "الحجز {{code}} · تتحدث تلقائياً",
+    "emptyTitle": "لا توجد رسائل بعد",
+    "emptySubtitle": "أرسل رسالة لتنسيق تفاصيل الاستلام أو التسليم.",
+    "you": "أنت",
+    "inputPlaceholder": "اكتب رسالة...",
+    "send": "إرسال"
   }
 }

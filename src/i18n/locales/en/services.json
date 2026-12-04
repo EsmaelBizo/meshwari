@@ -660,17 +660,37 @@
         }
       }
     },
+    "pageTitleGeneric": "Create a task request",
+    "pageSubtitleGeneric": "Select a service, share clear details, and choose your preferred schedule.",
     "submitted": {
-      "demoPreview": "Demo preview · {{code}}",
-      "heading": "Request ready for {{firstName}}",
-      "description": "In the integrated app, this request would now be sent to {{fullName}} for review. Once accepted, you would receive the final service fee to confirm or cancel the booking.",
+      "referenceBadge": "Request sent · {{code}}",
+      "demoPreview": "Request sent · {{code}}",
+      "heading": "Request sent to {{firstName}}",
+      "description": "Your request has been sent to {{fullName}} for review. Once accepted, you can track progress and manage booking expenses.",
+      "liveDescription": "Your request has been sent to {{fullName}} for review. Once accepted, you can track progress and manage booking expenses.",
       "service": "Service",
       "preferredTiming": "Preferred timing",
       "preferredTimingAt": "{{date}} at {{time}}",
       "deliveryAddress": "Delivery address",
       "estimatedBudget": "Estimated task budget",
       "backToProfile": "Back to profile",
+      "trackBooking": "Track booking",
       "createAnother": "Create another request"
+    },
+    "taskDetails": {
+      "title": "Task details",
+      "subtitle": "Choose the service and share clear instructions for your assistant.",
+      "categoryLabel": "Service category",
+      "noCategories": "No active services available",
+      "hourShort": "hr",
+      "descriptionLabel": "What do you need help with?",
+      "descriptionPlaceholder": "Describe the task, key stops, or specific items/documents your assistant should handle.",
+      "descriptionHint": "Clear details help your assistant accept faster and estimate timing accurately.",
+      "preferredLocation": "Preferred place or store",
+      "preferredLocationPlaceholder": "e.g. nearest branch or specific office",
+      "pickupAddress": "Pickup address",
+      "pickupAddressPlaceholder": "Where should the assistant pick up from?",
+      "taskAddress": "Delivery / destination address"
     },
     "shopping": {
       "title": "Shopping details",
@@ -687,8 +707,7 @@
       "deliveryAddress": "Delivery address",
       "useSaved": "Use saved",
       "deliveryAddressPlaceholder": "Street, building, area",
-      "sampleList": "• Milk — 2 cartons (full cream)\n• Whole-wheat bread — 1 loaf\n• Fresh apples — 6 pieces\n• Free-range eggs — 1 dozen",
-      "savedAddress": "42 Al-Noor Street, Bldg 4, Apt 12, Downtown"
+      "sampleList": "• Milk — 2 cartons (full cream)\n• Whole-wheat bread — 1 loaf\n• Fresh apples — 6 pieces\n• Free-range eggs — 1 dozen"
     },
     "schedule": {
       "title": "When do you need help?",
@@ -749,11 +768,14 @@
       "sendRequest": "Send request"
     },
     "validation": {
-      "itemsRequired": "Please list at least one item you would like to buy.",
-      "itemsTooShort": "Add a little more detail so your assistant knows what to pick up.",
-      "addressRequired": "Please enter a delivery address (street, building, and area).",
-      "addressTooShort": "Please include enough address detail for a smooth drop-off.",
+      "categoryRequired": "Please select a service category.",
+      "assistantRequired": "Please select an available assistant first.",
+      "itemsRequired": "Please describe what you need help with.",
+      "itemsTooShort": "Add a little more detail so your assistant knows what is needed.",
+      "addressRequired": "Please enter a delivery or destination address (street, building, and area).",
+      "addressTooShort": "Please include enough address detail for a smooth task.",
       "dateRequired": "Please choose your preferred date.",
+      "dateMustBeFuture": "Please choose a future date and time.",
       "timeRequired": "Please select a preferred start time.",
       "budgetRequired": "Please enter an estimated task budget.",
       "budgetMin": "Estimated budget must be at least {{min}}.",
@@ -772,28 +794,34 @@
       "startTime": "Start time",
       "duration": "Duration",
       "itemsListed": "Items listed",
+      "estimatedServiceFee": "Estimated service fee",
       "taskBudget": "Task budget",
       "noBookingYet": "No booking is confirmed yet. You'll review the complete request before sending it.",
       "importantNoticeAria": "Important booking notice",
       "importantNoticeTitle": "Important Notice:",
-      "importantNoticeBody": "This is a booking request, not an instant confirmed order. The provider will review your requirements and may respond with a final agreed rate or slight time adjustment. You will have full authority to confirm or cancel."
+      "importantNoticeBody": "This is a booking request, not an instant confirmed order. The provider will review your requirements and may confirm or decline before the task begins."
     },
     "pickerModal": {
       "title": "Change assistant",
-      "subtitle": "Choose another verified assistant for your shopping request.",
+      "subtitle": "Choose another verified assistant for your task request.",
+      "subtitleGeneric": "Choose another verified assistant for your task request.",
       "closeAria": "Close assistant picker",
-      "searchPlaceholder": "Search by name or specialty...",
+      "searchPlaceholder": "Search by name, area, or service...",
       "searchAria": "Search assistants",
       "noMatches": "No assistants match \"{{query}}\"",
+      "empty": "No available assistants found right now.",
       "clearSearch": "Clear search",
       "verifiedAria": "Verified assistant",
+      "jobsCount": "{{count}} tasks",
       "selected": "Selected"
     },
     "reviewsModal": {
       "closeAria": "Close reviews dialog",
       "verifiedAria": "Verified assistant",
+      "tasksCompletedLine": "{{count}} completed tasks",
       "statsLine": "{{count}} completed tasks · {{responseTime}}",
       "basedOnReviews": "based on {{count}} reviews",
+      "noReviews": "No customer reviews yet.",
       "topRated": "Top rated"
     },
     "reviewModal": {
@@ -802,62 +830,20 @@
       "closeAria": "Close review modal",
       "requestOnly": "Request only",
       "shoppingList": "Shopping list",
-      "deliveryAddress": "Delivery address",
-      "storePrefix": "Store: {{store}}",
+      "taskDetails": "Task details",
+      "deliveryAddress": "Delivery / destination address",
+      "pickupPrefix": "Pickup: {{address}}",
+      "storePrefix": "Store / place: {{store}}",
       "preferredTiming": "Preferred timing",
       "estimatedBudget": "Estimated task budget:",
       "progressUpdatesOn": "Progress updates enabled",
       "progressUpdatesOff": "Progress updates off",
       "additionalInstructions": "Additional instructions",
-      "demoDisclosureStrong": "Interactive preview:",
-      "demoDisclosureText": "Confirming displays a local demo confirmation without sending a real backend request or charging any payment.",
+      "liveNoticeStrong": "No upfront charge:",
+      "liveNoticeText": "Your request is sent directly to the assistant for review. Payment is only uploaded after the task is completed.",
       "editDetails": "Edit details",
-      "sendingPreview": "Sending preview...",
+      "sendingRequest": "Sending request...",
       "confirmSend": "Confirm & send request"
-    },
-    "mockAssistants": {
-      "asst-maya-collins": {
-        "serviceName": "Shopping Assistance",
-        "specialty": "Shopping · Pickup & drop-off",
-        "responseTime": "Usually responds in ~15 min",
-        "reviews": {
-          "rev-1": {
-            "comment": "Picked the freshest produce and messaged me right away when my usual bread was out of stock. Super organized!"
-          },
-          "rev-2": {
-            "comment": "Fast, polite, and kept the receipt clearly itemized. Delivered right on time."
-          },
-          "rev-3": {
-            "comment": "Great communication throughout the shopping run. Will definitely book Maya again."
-          }
-        }
-      },
-      "asst-tariq-hassan": {
-        "serviceName": "Shopping Assistance",
-        "specialty": "Groceries · Heavy lifting · Multi-store",
-        "responseTime": "Usually responds in ~20 min",
-        "reviews": {
-          "rev-4": {
-            "comment": "Handled a large weekly grocery order across two stores effortlessly. Everything arrived cold and intact."
-          },
-          "rev-5": {
-            "comment": "Very reliable and careful with fragile items. Smooth drop-off."
-          }
-        }
-      },
-      "asst-layla-nasser": {
-        "serviceName": "Shopping & Errands",
-        "specialty": "Organic groceries · Pharmacy · Returns",
-        "responseTime": "Usually responds in ~10 min",
-        "reviews": {
-          "rev-6": {
-            "comment": "Double-checked every brand and expiration date. Easily the best errand experience I have had."
-          },
-          "rev-7": {
-            "comment": "Thoughtful progress updates and zero missing items."
-          }
-        }
-      }
     }
   }
 }

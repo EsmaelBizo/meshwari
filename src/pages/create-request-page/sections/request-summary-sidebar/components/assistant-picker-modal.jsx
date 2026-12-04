@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Check, Clock, Search, ShieldCheck, Star, X } from 'lucide-react';
+import { Check, Loader2, MapPin, Search, ShieldCheck, Star, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '../../../../../i18n/formatters';
-import { MOCK_ASSISTANTS } from '../../../data/create-request-data';
+import { formatCurrency, formatNumber } from '../../../../../i18n/formatters';
 
 export function AssistantPickerModal({
   isOpen,
+  assistants = [],
+  isLoading = false,
   selectedAssistantId,
   onSelect,
   onClose,
@@ -27,22 +28,18 @@ export function AssistantPickerModal({
   if (!isOpen) return null;
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
-  const filteredAssistants = MOCK_ASSISTANTS.filter((assistant) => {
+  const filteredAssistants = assistants.filter((assistant) => {
     if (!normalizedQuery) return true;
-    const translatedSpecialty = t(
-      `createRequest.mockAssistants.${assistant.id}.specialty`,
-      { defaultValue: assistant.specialty }
-    );
-    const translatedService = t(
-      `createRequest.mockAssistants.${assistant.id}.serviceName`,
-      { defaultValue: assistant.serviceName }
-    );
+    const serviceNames = (assistant.services || [])
+      .map((s) => (typeof s === 'string' ? s : s?.name || ''))
+      .join(' ');
     return (
-      assistant.fullName.toLowerCase().includes(normalizedQuery) ||
-      assistant.specialty.toLowerCase().includes(normalizedQuery) ||
-      translatedSpecialty.toLowerCase().includes(normalizedQuery) ||
-      assistant.serviceName.toLowerCase().includes(normalizedQuery) ||
-      translatedService.toLowerCase().includes(normalizedQuery)
+      String(assistant.fullName || assistant.name || '')
+        .toLowerCase()
+        .includes(normalizedQuery) ||
+      String(assistant.specialty || '').toLowerCase().includes(normalizedQuery) ||
+      String(assistant.area || '').toLowerCase().includes(normalizedQuery) ||
+      serviceNames.toLowerCase().includes(normalizedQuery)
     );
   });
 
@@ -66,7 +63,9 @@ export function AssistantPickerModal({
               {t('createRequest.pickerModal.title')}
             </h2>
             <p className="mt-0.5 text-xs text-[var(--color-text-muted)]">
-              {t('createRequest.pickerModal.subtitle')}
+              {t('createRequest.pickerModal.subtitleGeneric', {
+                defaultValue: 'Choose another verified assistant for your task request.',
+              })}
             </p>
           </div>
           <button
@@ -97,36 +96,46 @@ export function AssistantPickerModal({
 
         {/* Assistant list */}
         <div className="mt-4 max-h-[340px] space-y-2.5 overflow-y-auto pe-0.5">
-          {filteredAssistants.length === 0 ? (
+          {isLoading ? (
+            <div className="flex items-center justify-center gap-2 py-8 text-sm text-[var(--color-text-muted)]">
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>{t('common:states.loading', { defaultValue: 'Loading...' })}</span>
+            </div>
+          ) : filteredAssistants.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[var(--color-border)] py-8 text-center">
               <p className="text-sm font-medium text-[var(--color-text-secondary)]">
-                {t('createRequest.pickerModal.noMatches', { query: searchQuery })}
+                {normalizedQuery
+                  ? t('createRequest.pickerModal.noMatches', { query: searchQuery })
+                  : t('createRequest.pickerModal.empty', {
+                      defaultValue: 'No available assistants found right now.',
+                    })}
               </p>
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="mt-2 text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
-              >
-                {t('createRequest.pickerModal.clearSearch')}
-              </button>
+              {normalizedQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="mt-2 text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
+                >
+                  {t('createRequest.pickerModal.clearSearch')}
+                </button>
+              )}
             </div>
           ) : (
             filteredAssistants.map((assistant) => {
-              const isSelected = assistant.id === selectedAssistantId;
-              const specialty = t(
-                `createRequest.mockAssistants.${assistant.id}.specialty`,
-                { defaultValue: assistant.specialty }
-              );
-              const responseTime = t(
-                `createRequest.mockAssistants.${assistant.id}.responseTime`,
-                { defaultValue: assistant.responseTime }
-              );
-              const formattedRating = formatNumber(assistant.rating, {
+              const isSelected = String(assistant.id) === String(selectedAssistantId);
+              const hasRating =
+                assistant.rating !== null && Number.isFinite(Number(assistant.rating));
+              const formattedRating = hasRating
+                ? formatNumber(assistant.rating, {
+                    language: i18n.language,
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })
+                : null;
+              const formattedReviewCount = formatNumber(assistant.reviewCount ?? 0, {
                 language: i18n.language,
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 1,
               });
-              const formattedReviewCount = formatNumber(assistant.reviewCount, {
+              const formattedJobs = formatNumber(assistant.completedJobs ?? 0, {
                 language: i18n.language,
               });
 
@@ -151,7 +160,7 @@ export function AssistantPickerModal({
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex items-center gap-1.5 font-display text-sm font-bold text-[var(--color-text-primary)]">
-                        {assistant.fullName}
+                        {assistant.fullName || assistant.name}
                         {assistant.verified && (
                           <ShieldCheck
                             className="h-3.5 w-3.5 text-[var(--color-primary-text)]"
@@ -166,21 +175,47 @@ export function AssistantPickerModal({
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
-                      {specialty}
-                    </p>
+                    {(assistant.specialty || assistant.area) && (
+                      <p className="mt-0.5 truncate text-xs text-[var(--color-text-secondary)]">
+                        {assistant.specialty || assistant.area}
+                      </p>
+                    )}
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--color-text-muted)]">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#D97706]">
-                        <Star
-                          className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]"
-                          aria-hidden="true"
-                        />
-                        {formattedRating} ({formattedReviewCount})
+                      {hasRating ? (
+                        <span className="inline-flex items-center gap-1 font-semibold text-[#D97706]">
+                          <Star
+                            className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]"
+                            aria-hidden="true"
+                          />
+                          {formattedRating} ({formattedReviewCount})
+                        </span>
+                      ) : (
+                        <span className="font-medium text-[var(--color-primary-text)]">
+                          {t('findAssistants.card.newBadge', { defaultValue: 'New' })}
+                        </span>
+                      )}
+                      {assistant.area && (
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3 w-3" aria-hidden="true" />
+                          {assistant.area}
+                        </span>
+                      )}
+                      <span>
+                        {t('createRequest.pickerModal.jobsCount', {
+                          count: formattedJobs,
+                          defaultValue: `${formattedJobs} tasks`,
+                        })}
                       </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3 w-3" aria-hidden="true" />
-                        {responseTime}
-                      </span>
+                      {Number.isFinite(assistant.hourlyRate) && (
+                        <span className="font-semibold text-[var(--color-text-primary)]">
+                          {formatCurrency(assistant.hourlyRate, {
+                            language: i18n.language,
+                            minimumFractionDigits: 0,
+                            maximumFractionDigits: 2,
+                          })}
+                          /{t('createRequest.taskDetails.hourShort', { defaultValue: 'hr' })}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </button>

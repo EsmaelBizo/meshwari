@@ -51,7 +51,7 @@ export function ExpensesReceiptsSection({
     event.target.value = '';
   };
 
-  const allStepsDone = totalStepsCount > 0 && completedStepsCount === totalStepsCount;
+  const allStepsDone = totalStepsCount === 0 || completedStepsCount === totalStepsCount;
   const formattedTotal = formatCurrency(totalExpenses, language);
 
   return (

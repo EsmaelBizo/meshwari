@@ -23,11 +23,8 @@ const AVATAR_TONES = {
  */
 export function AssistantProfileModal({ assistant, onClose, onSelectAssistant, onViewFullProfile }) {
   const { t, i18n } = useTranslation(['services', 'common']);
-  const [demoRequested, setDemoRequested] = useState(false);
-
-  useEffect(() => {
-    setDemoRequested(false);
-  }, [assistant]);
+  const [requestedAssistantId, setRequestedAssistantId] = useState(null);
+  const demoRequested = Boolean(assistant?.id && requestedAssistantId === assistant.id);
 
   useEffect(() => {
     if (!assistant) return undefined;
@@ -101,7 +98,9 @@ export function AssistantProfileModal({ assistant, onClose, onSelectAssistant, o
     if (onSelectAssistant) {
       onSelectAssistant(assistant);
     }
-    setDemoRequested(true);
+    if (assistant?.id) {
+      setRequestedAssistantId(assistant.id);
+    }
   };
 
   return (

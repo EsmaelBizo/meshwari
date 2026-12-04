@@ -13,7 +13,7 @@ import {
 } from '../../../hooks/tasks/use-tasks';
 import { getPersonDisplayName, getUserInitials } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatDate, formatTime } from '../../../i18n/formatters';
-import { INITIAL_BOOKING_DATA } from '../data/booking-tracking-data';
+import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
 
 function parseTaskId(bookingId) {
   if (!bookingId) return null;
@@ -21,49 +21,168 @@ function parseTaskId(bookingId) {
   return /^\d+$/.test(cleaned) ? Number(cleaned) : null;
 }
 
-function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en') {
-  if (!task) return INITIAL_BOOKING_DATA;
+const STATUS_STEP_MAP = {
+  PENDING: 1,
+  ACCEPTED: 1,
+  ON_THE_WAY: 2,
+  IN_PROGRESS: 3,
+  PENDING_CLIENT_REVIEW: 4,
+  AWAITING_PAYMENT: 4,
+  COMPLETED: 4,
+  REJECTED: 1,
+  CANCELLED: 1,
+};
+
+function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
+  if (!task) return null;
   const assistantUser = task.assistant || {};
+  const assistantProfile = assistantUser.assistantProfile || {};
   const assistantName = getPersonDisplayName(assistantUser, '');
 
+  const scheduledDate = task.scheduledAt || task.createdAt || new Date().toISOString();
+  const preferredTime = task.scheduledAt
+    ? formatTime(task.scheduledAt, { language: lang })
+    : '—';
+  const hours = Number(task.hours || 1);
+  const hourlyRateCents = Number(task.hourlyRate ?? task.category?.hourlyRate ?? 0);
+  const serviceFeeUnits = centsToUnits(hourlyRateCents * hours);
+  const purchaseBudgetUnits = centsToUnits(task.estimatedBudget || 0);
+  const expensesTotalUnits = centsToUnits(task.expensesTotal || 0);
+  const totalPriceUnits = centsToUnits(task.totalPrice || hourlyRateCents * hours);
+
+  const ratingCount = Number(assistantProfile.ratingCount ?? 0);
+  const assistantRating =
+    ratingCount > 0 && Number.isFinite(Number(assistantProfile.ratingAvg))
+      ? Number(assistantProfile.ratingAvg)
+      : null;
+
+  const descriptionLines = String(task.description || '')
+    .split('\n')
+    .map((line) => line.replace(/^[•\-*]\s*/, '').trim())
+    .filter(Boolean);
+
+  const currentStep = STATUS_STEP_MAP[task.status] || 1;
+  const statusHeadline = t(`common:status.${String(task.status || '').toLowerCase()}`, {
+    defaultValue: String(task.status || '').replaceAll('_', ' '),
+  });
+
+  const statusSubtextMap = {
+    PENDING: t('bookingTracking.liveStatus.pending', {
+      defaultValue: 'Waiting for your assistant to review and accept this request.',
+    }),
+    ACCEPTED: t('bookingTracking.liveStatus.accepted', {
+      defaultValue: 'Your assistant accepted this request and will head out soon.',
+    }),
+    ON_THE_WAY: t('bookingTracking.liveStatus.onTheWay', {
+      defaultValue: 'Your assistant is on the way.',
+    }),
+    IN_PROGRESS: t('bookingTracking.liveStatus.inProgress', {
+      defaultValue: 'Your assistant is actively working on this task.',
+    }),
+    PENDING_CLIENT_REVIEW: t('bookingTracking.liveStatus.pendingReview', {
+      defaultValue: 'Task marked complete. Review any logged expenses and approve completion.',
+    }),
+    AWAITING_PAYMENT: t('bookingTracking.liveStatus.awaitingPayment', {
+      defaultValue: 'Completion approved! Please submit your Sham Cash transfer proof.',
+    }),
+    COMPLETED: t('bookingTracking.liveStatus.completed', {
+      defaultValue: 'This booking and payment are verified and complete.',
+    }),
+    CANCELLED: t('bookingTracking.liveStatus.cancelled', {
+      defaultValue: 'This booking was cancelled.',
+    }),
+    REJECTED: t('bookingTracking.liveStatus.rejected', {
+      defaultValue: 'This request was declined by the assistant.',
+    }),
+  };
+
   return {
-    ...INITIAL_BOOKING_DATA,
     id: task.id,
     reference: `MW-${task.id}`,
     status: task.status,
-    title: task.category?.name || task.description || INITIAL_BOOKING_DATA.title,
+    serviceCategory: task.category?.name || '',
+    title: task.category?.name || task.description || `Task #${task.id}`,
     description: task.description || '',
-    address: task.address || '',
-    preferredStore: task.preferredStore || '',
-    scheduledAt: task.scheduledAt
-      ? `${formatDate(task.scheduledAt, { language: lang })} · ${formatTime(task.scheduledAt, { language: lang })}`
-      : INITIAL_BOOKING_DATA.scheduledAt,
-    hours: Number(task.hours || 1),
-    hourlyRate: centsToUnits(task.hourlyRate || 0),
-    estimatedBudget: centsToUnits(task.estimatedBudget || 0),
-    expensesTotal: centsToUnits(task.expensesTotal || 0),
-    totalPrice: centsToUnits(task.totalPrice || 0),
+    createdAt: task.createdAt || scheduledDate,
+    currentStep,
+    totalSteps: 4,
+    statusHeadline,
+    statusSubtext: statusSubtextMap[task.status] || '',
+    statusTimestamp: task.updatedAt
+      ? `${formatDate(task.updatedAt, { language: lang })} · ${formatTime(task.updatedAt, { language: lang })}`
+      : '',
+    nextStepTitle: t('bookingTracking.progress.nextStepTitle', {
+      defaultValue: 'What happens next?',
+    }),
+    nextStepDescription: statusSubtextMap[task.status] || '',
+    schedule: {
+      date: scheduledDate,
+      preferredTime,
+      duration: `${hours} ${hours === 1 ? t('common:units.hour', { defaultValue: 'hour' }) : t('common:units.hours', { defaultValue: 'hours' })}`,
+      durationNote: t('bookingTracking.details.cards.duration.subtext', {
+        defaultValue: 'Planned duration',
+      }),
+    },
+    location: {
+      deliveryAddress: task.address || '—',
+      deliveryNote: t('bookingTracking.details.cards.address.subtext', {
+        defaultValue: 'Destination / delivery address',
+      }),
+      storePreference: task.preferredStore || task.pickupAddress || '—',
+      storeNote: task.pickupAddress
+        ? t('createRequest.taskDetails.pickupAddress', { defaultValue: 'Pickup address' })
+        : t('bookingTracking.details.cards.store.subtext', {
+            defaultValue: 'Preferred store / place',
+          }),
+    },
+    shoppingList: descriptionLines.map((line, index) => ({
+      id: `line-${index}`,
+      name: line,
+      quantity: 1,
+    })),
+    notes: task.description || '',
+    hasCustomNotes: true,
+    pricing: {
+      currency: '$',
+      agreedServiceFee: serviceFeeUnits,
+      purchaseBudgetEstimate: purchaseBudgetUnits,
+      expensesTotal: expensesTotalUnits,
+      totalPrice: totalPriceUnits,
+      separationTitle: t('bookingTracking.sidebar.summary.separationTitle', {
+        defaultValue: 'Keep the amounts separate',
+      }),
+      separationNote: t('bookingTracking.sidebar.summary.separationNote', {
+        defaultValue:
+          'Your budget is a guide for item purchases; actual approved expenses are added at completion.',
+      }),
+    },
     report: task.report || '',
     assistant: {
       id: task.assistantId,
-      name: assistantName,
-      initials: assistantName ? getUserInitials(assistantName) : '',
+      name: assistantName || t('common:roles.assistant', { defaultValue: 'Assistant' }),
+      initials: assistantName ? getUserInitials(assistantName) : 'A',
       phone: assistantUser.phone || '',
-      area: '',
-      badge: '',
-      bio: '',
+      area: assistantProfile.workArea || assistantProfile.city || '',
+      badge: t('bookingTracking.sidebar.assistant.verifiedBadge', {
+        defaultValue: 'Verified assistant',
+      }),
+      bio: assistantProfile.bio || '',
       specialties: [],
       languages: [],
-      rating: null,
-      responseTime: '',
+      rating: assistantRating,
+      completedTasks: Number(assistantProfile.completedTasksCount ?? 0) || 0,
+      verified: Boolean(assistantProfile.isVerified ?? true),
     },
     steps,
     expenses,
     updates: steps.map((s) => ({
       id: `step-${s.id}`,
       title: s.title,
-      description: s.isDone ? 'Completed' : 'Pending',
+      description: s.isDone
+        ? t('common:status.completed', { defaultValue: 'Completed' })
+        : t('common:status.pending', { defaultValue: 'Pending' }),
       timestamp: s.updatedAt ? formatTime(s.updatedAt, { language: lang }) : '',
+      tone: s.isDone ? 'lime' : 'teal',
     })),
   };
 }
@@ -73,18 +192,17 @@ function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en') {
  * GET /tasks/:id/steps, GET /tasks/:id/expenses, expense approve/reject,
  * approve-completion, and cancel endpoints.
  */
-export function useBookingTracking(initialBooking = INITIAL_BOOKING_DATA) {
+export function useBookingTracking(initialBooking = null) {
   const { bookingId } = useParams();
-  const { t, i18n } = useTranslation(['dashboard', 'common']);
+  const { t, i18n } = useTranslation(['dashboard', 'common', 'services']);
   const lang = i18n.resolvedLanguage || i18n.language;
 
   const explicitTaskId = parseTaskId(bookingId);
-  const tasksListQuery = useTasks(
-    { page: 1, limit: 10 },
-    { enabled: !explicitTaskId }
-  );
+  const tasksListQuery = useTasks({ page: 1, limit: 20 });
+  const [selectedTaskId, setSelectedTaskId] = useState(null);
+
   const resolvedTaskId =
-    explicitTaskId || tasksListQuery.data?.items?.[0]?.id || null;
+    explicitTaskId || selectedTaskId || tasksListQuery.data?.items?.[0]?.id || null;
 
   const taskDetailQuery = useTaskDetail(resolvedTaskId);
   const stepsQuery = useTaskSteps(resolvedTaskId);
@@ -99,6 +217,7 @@ export function useBookingTracking(initialBooking = INITIAL_BOOKING_DATA) {
   const [feedbackType, setFeedbackType] = useState(null);
   const [copiedReference, setCopiedReference] = useState(false);
   const [customNote, setCustomNote] = useState('');
+  const [actionError, setActionError] = useState('');
   const [isAssistantModalOpen, setIsAssistantModalOpen] = useState(false);
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
 
@@ -111,28 +230,32 @@ export function useBookingTracking(initialBooking = INITIAL_BOOKING_DATA) {
   }, []);
 
   const booking = useMemo(() => {
-    if (!taskDetailQuery.data) return initialBooking;
-    const mapped = mapTaskToBooking(
-      taskDetailQuery.data,
-      stepsQuery.data || [],
-      expensesQuery.data || [],
-      lang
-    );
-    if (customNote) {
-      return { ...mapped, notes: customNote, hasCustomNotes: true };
+    if (taskDetailQuery.data) {
+      const mapped = mapTaskToBooking(
+        taskDetailQuery.data,
+        stepsQuery.data || [],
+        expensesQuery.data || [],
+        lang,
+        t
+      );
+      if (customNote && mapped) {
+        return { ...mapped, notes: customNote, hasCustomNotes: true };
+      }
+      return mapped;
     }
-    return mapped;
+    return initialBooking || null;
   }, [
     customNote,
     expensesQuery.data,
     initialBooking,
     lang,
     stepsQuery.data,
+    t,
     taskDetailQuery.data,
   ]);
 
   const handleCheckForUpdates = useCallback(async () => {
-    if (taskDetailQuery.isFetching) return;
+    if (!resolvedTaskId || taskDetailQuery.isFetching) return;
     await Promise.all([
       taskDetailQuery.refetch(),
       stepsQuery.refetch(),
@@ -140,7 +263,7 @@ export function useBookingTracking(initialBooking = INITIAL_BOOKING_DATA) {
     ]);
     setHasCheckedUpdates(true);
     setFeedbackType('up_to_date');
-  }, [expensesQuery, stepsQuery, taskDetailQuery]);
+  }, [expensesQuery, resolvedTaskId, stepsQuery, taskDetailQuery]);
 
   const handleUpdateNotes = useCallback((nextNote) => {
     const trimmed = nextNote.trim();
@@ -149,6 +272,7 @@ export function useBookingTracking(initialBooking = INITIAL_BOOKING_DATA) {
   }, []);
 
   const handleCopyReference = useCallback(async () => {
+    if (!booking?.reference) return;
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(booking.reference);
@@ -160,19 +284,48 @@ export function useBookingTracking(initialBooking = INITIAL_BOOKING_DATA) {
         setCopiedReference(false);
       }, 2000);
     }
-  }, [booking.reference]);
+  }, [booking?.reference]);
 
-  const assistantName = booking.assistant?.name || '';
+  const runMutation = useCallback(
+    async (fn) => {
+      setActionError('');
+      try {
+        await fn();
+      } catch (err) {
+        setActionError(getLocalizedApiErrorMessage(err, t));
+      }
+    },
+    [t]
+  );
+
   const lastCheckedLabel = hasCheckedUpdates ? t('bookingTracking.updates.justNow') : null;
   const updateFeedback =
     feedbackType === 'up_to_date'
       ? t('bookingTracking.updates.feedbackUpToDate')
       : null;
 
+  const isLoading =
+    !initialBooking &&
+    (tasksListQuery.isLoading || (Boolean(resolvedTaskId) && taskDetailQuery.isLoading));
+  const error = !initialBooking ? tasksListQuery.error || taskDetailQuery.error : null;
+
   return {
     booking,
+    resolvedTaskId,
+    setSelectedTaskId,
     tasksList: tasksListQuery.data?.items || [],
-    isLoading: taskDetailQuery.isLoading || tasksListQuery.isLoading,
+    isLoading,
+    error,
+    actionError,
+    isMutating:
+      approveExpenseMutation.isPending ||
+      rejectExpenseMutation.isPending ||
+      approveCompletionMutation.isPending ||
+      cancelTaskMutation.isPending,
+    refetch: () => {
+      tasksListQuery.refetch();
+      if (resolvedTaskId) taskDetailQuery.refetch();
+    },
     isCheckingUpdates: taskDetailQuery.isFetching,
     lastCheckedLabel,
     updateFeedback,
@@ -187,16 +340,20 @@ export function useBookingTracking(initialBooking = INITIAL_BOOKING_DATA) {
     handleUpdateNotes,
     handleCopyReference,
     markAllNotificationsRead: () => {},
-    approveExpense: (expenseId) => approveExpenseMutation.mutateAsync(expenseId),
-    rejectExpense: (expenseId) => rejectExpenseMutation.mutateAsync(expenseId),
+    approveExpense: (expenseId) =>
+      runMutation(() => approveExpenseMutation.mutateAsync(expenseId)),
+    rejectExpense: (expenseId) =>
+      runMutation(() => rejectExpenseMutation.mutateAsync(expenseId)),
     approveCompletion: () =>
       resolvedTaskId
-        ? approveCompletionMutation.mutateAsync(resolvedTaskId)
+        ? runMutation(() => approveCompletionMutation.mutateAsync(resolvedTaskId))
         : Promise.resolve(),
     cancelBooking: (reason) =>
       resolvedTaskId
-        ? cancelTaskMutation.mutateAsync({ taskId: resolvedTaskId, reason })
+        ? runMutation(() =>
+            cancelTaskMutation.mutateAsync({ taskId: resolvedTaskId, reason })
+          )
         : Promise.resolve(),
-    assistantName,
+    assistantName: booking?.assistant?.name || '',
   };
 }

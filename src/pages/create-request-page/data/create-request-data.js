@@ -1,158 +1,8 @@
 import { formatDate } from '../../../i18n/formatters';
 
 /**
- * Local mock data and configuration constants for CreateRequestPage.
- * Kept isolated from components per CONTRIBUTING.md Section 9 so it can be
- * replaced by backend API responses / route state during integration.
+ * Configuration constants and formatting helpers for CreateRequestPage.
  */
-
-export const MOCK_CUSTOMER = {
-  id: 'cust-sara-m',
-  name: 'Sara M.',
-  fullName: 'Sara Mansour',
-  initials: 'SM',
-  email: 'sara.mansour@example.com',
-  savedAddress: '42 Al-Noor Street, Bldg 4, Apt 12, Downtown',
-};
-
-export const MOCK_NOTIFICATIONS = [
-  {
-    id: 'notif-1',
-    title: 'Maya Collins is available today',
-    message: 'Your favorite shopping assistant opened morning slots for Nov 30.',
-    time: '12m ago',
-    unread: true,
-  },
-  {
-    id: 'notif-2',
-    title: 'Previous errand completed',
-    message: 'Pharmacy pickup receipt ($24.50) is ready to review in My Bookings.',
-    amount: 24.5,
-    time: '2h ago',
-    unread: true,
-  },
-  {
-    id: 'notif-3',
-    title: 'New verified assistants nearby',
-    message: '3 background-checked assistants joined in your delivery area.',
-    time: 'Yesterday',
-    unread: true,
-  },
-];
-
-export const MOCK_ASSISTANTS = [
-  {
-    id: 'asst-maya-collins',
-    firstName: 'Maya',
-    fullName: 'Maya Collins',
-    initials: 'MC',
-    serviceName: 'Shopping Assistance',
-    specialty: 'Shopping · Pickup & drop-off',
-    rating: 4.9,
-    reviewCount: 128,
-    responseTime: 'Usually responds in ~15 min',
-    completedTasks: 214,
-    isOnline: true,
-    verified: true,
-    reviews: [
-      {
-        id: 'rev-1',
-        author: 'Lina K.',
-        rating: 5,
-        date: 'Nov 18, 2026',
-        timestamp: '2026-11-18',
-        comment:
-          'Picked the freshest produce and messaged me right away when my usual bread was out of stock. Super organized!',
-      },
-      {
-        id: 'rev-2',
-        author: 'Omar H.',
-        rating: 5,
-        date: 'Nov 10, 2026',
-        timestamp: '2026-11-10',
-        comment:
-          'Fast, polite, and kept the receipt clearly itemized. Delivered right on time.',
-      },
-      {
-        id: 'rev-3',
-        author: 'Nadia R.',
-        rating: 4.8,
-        date: 'Nov 02, 2026',
-        timestamp: '2026-11-02',
-        comment:
-          'Great communication throughout the shopping run. Will definitely book Maya again.',
-      },
-    ],
-  },
-  {
-    id: 'asst-tariq-hassan',
-    firstName: 'Tariq',
-    fullName: 'Tariq Hassan',
-    initials: 'TH',
-    serviceName: 'Shopping Assistance',
-    specialty: 'Groceries · Heavy lifting · Multi-store',
-    rating: 4.8,
-    reviewCount: 94,
-    responseTime: 'Usually responds in ~20 min',
-    completedTasks: 162,
-    isOnline: true,
-    verified: true,
-    reviews: [
-      {
-        id: 'rev-4',
-        author: 'Karim S.',
-        rating: 5,
-        date: 'Nov 21, 2026',
-        timestamp: '2026-11-21',
-        comment:
-          'Handled a large weekly grocery order across two stores effortlessly. Everything arrived cold and intact.',
-      },
-      {
-        id: 'rev-5',
-        author: 'Dina A.',
-        rating: 4.7,
-        date: 'Nov 09, 2026',
-        timestamp: '2026-11-09',
-        comment:
-          'Very reliable and careful with fragile items. Smooth drop-off.',
-      },
-    ],
-  },
-  {
-    id: 'asst-layla-nasser',
-    firstName: 'Layla',
-    fullName: 'Layla Nasser',
-    initials: 'LN',
-    serviceName: 'Shopping & Errands',
-    specialty: 'Organic groceries · Pharmacy · Returns',
-    rating: 5.0,
-    reviewCount: 76,
-    responseTime: 'Usually responds in ~10 min',
-    completedTasks: 118,
-    isOnline: true,
-    verified: true,
-    reviews: [
-      {
-        id: 'rev-6',
-        author: 'Rami F.',
-        rating: 5,
-        date: 'Nov 25, 2026',
-        timestamp: '2026-11-25',
-        comment:
-          'Double-checked every brand and expiration date. Easily the best errand experience I have had.',
-      },
-      {
-        id: 'rev-7',
-        author: 'Hana M.',
-        rating: 5,
-        date: 'Nov 14, 2026',
-        timestamp: '2026-11-14',
-        comment:
-          'Thoughtful progress updates and zero missing items.',
-      },
-    ],
-  },
-];
 
 export const START_TIME_OPTIONS = [
   '08_00',
@@ -190,6 +40,46 @@ export const DURATION_OPTIONS = [
   'half_day',
 ];
 
+export const DURATION_HOURS_MAP = {
+  '30m': 1,
+  '1h': 1,
+  '1_5h': 2,
+  '2h': 2,
+  '3h': 3,
+  '4h': 4,
+  half_day: 5,
+};
+
+export function durationHoursToOption(hours) {
+  const numeric = Number(hours);
+  if (!Number.isFinite(numeric) || numeric <= 1) return '1h';
+  if (numeric === 2) return '2h';
+  if (numeric === 3) return '3h';
+  if (numeric === 4) return '4h';
+  return 'half_day';
+}
+
+export function getDefaultTomorrowIsoDate() {
+  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+  const day = String(tomorrow.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function buildScheduledIsoDate(dateStr, timeSlotId) {
+  if (!dateStr || !timeSlotId) return null;
+  const [hoursStr, minutesStr] = String(timeSlotId).split('_');
+  const hours = Number(hoursStr);
+  const minutes = Number(minutesStr);
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) return null;
+  const [year, month, day] = String(dateStr).split('-').map(Number);
+  if (!year || !month || !day) return null;
+  const dt = new Date(year, month - 1, day, hours, minutes, 0, 0);
+  if (Number.isNaN(dt.getTime())) return null;
+  return dt;
+}
+
 export const SAMPLE_SHOPPING_LIST = [
   '• Milk — 2 cartons (full cream)',
   '• Whole-wheat bread — 1 loaf',
@@ -197,17 +87,25 @@ export const SAMPLE_SHOPPING_LIST = [
   '• Free-range eggs — 1 dozen',
 ].join('\n');
 
-export const INITIAL_FORM_VALUES = {
-  itemsList: '',
-  preferredStore: '',
-  deliveryAddress: '',
-  preferredDate: '2026-11-30',
-  preferredStartTime: '10_00',
-  estimatedDuration: '2h',
-  estimatedBudget: '60',
-  sendProgressUpdates: true,
-  additionalInstructions: '',
-};
+export function createInitialFormValues(initialDraft = null) {
+  return {
+    categoryId: initialDraft?.serviceId ? String(initialDraft.serviceId) : '',
+    itemsList: initialDraft?.query ? String(initialDraft.query) : '',
+    preferredStore: '',
+    pickupAddress: '',
+    deliveryAddress: '',
+    preferredDate: getDefaultTomorrowIsoDate(),
+    preferredStartTime: '10_00',
+    estimatedDuration: initialDraft?.durationHours
+      ? durationHoursToOption(initialDraft.durationHours)
+      : '2h',
+    estimatedBudget: '25',
+    sendProgressUpdates: true,
+    additionalInstructions: '',
+  };
+}
+
+export const INITIAL_FORM_VALUES = createInitialFormValues();
 
 /**
  * Formats an ISO date string (YYYY-MM-DD) into a locale-aware readable label.
@@ -228,7 +126,7 @@ export function formatDisplayDate(isoDate, language, notSelectedLabel = 'Not sel
 }
 
 /**
- * Counts non-empty lines in the shopping list textarea.
+ * Counts non-empty lines in the task description textarea.
  */
 export function countShoppingItems(text) {
   if (!text || !text.trim()) return 0;

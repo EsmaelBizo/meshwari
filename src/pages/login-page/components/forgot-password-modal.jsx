@@ -6,6 +6,20 @@ import Button from '../../../components/ui/button';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function ForgotPasswordModal({ isOpen, initialEmail = '', onClose }) {
+  if (!isOpen) {
+    return null;
+  }
+
+  return (
+    <ForgotPasswordDialog
+      key={initialEmail}
+      initialEmail={initialEmail}
+      onClose={onClose}
+    />
+  );
+}
+
+function ForgotPasswordDialog({ initialEmail = '', onClose }) {
   const { t } = useTranslation(['auth', 'common']);
   const [email, setEmail] = useState(initialEmail);
   const [errorKey, setErrorKey] = useState('');
@@ -13,12 +27,6 @@ export function ForgotPasswordModal({ isOpen, initialEmail = '', onClose }) {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (!isOpen) return undefined;
-
-    setEmail(initialEmail);
-    setErrorKey('');
-    setSubmittedEmail('');
-
     const focusTimer = window.setTimeout(() => {
       inputRef.current?.focus();
     }, 30);
@@ -34,11 +42,7 @@ export function ForgotPasswordModal({ isOpen, initialEmail = '', onClose }) {
       window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, initialEmail, onClose]);
-
-  if (!isOpen) {
-    return null;
-  }
+  }, [onClose]);
 
   const errorMessage = errorKey ? t(`auth:login.validation.${errorKey}`) : '';
 

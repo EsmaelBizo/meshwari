@@ -26,8 +26,12 @@ export function TaskDetailsSection({ booking, onUpdateNotes }) {
     : t('bookingTracking.details.defaultNotes', { defaultValue: booking.notes });
   const [draftNotes, setDraftNotes] = useState(displayedNotes);
 
-  const formattedScheduledDate = formatDate(booking.schedule.date, { language });
-  const formattedCreatedDate = formatDate(booking.createdAt, { language });
+  const formattedScheduledDate = booking.schedule?.date
+    ? formatDate(booking.schedule.date, { language })
+    : '—';
+  const formattedCreatedDate = booking.createdAt
+    ? formatDate(booking.createdAt, { language })
+    : '—';
 
   const infoCards = [
     {

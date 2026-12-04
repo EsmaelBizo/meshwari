@@ -6,35 +6,34 @@ import { fetchProtectedImageBlobUrl } from '../services/api/response-utils';
  * and manages its object URL lifecycle cleanly.
  */
 export function useProtectedImage(endpoint, enabled = true) {
-  const [url, setUrl] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const activeEndpoint = enabled && endpoint ? endpoint : null;
+  const [result, setResult] = useState({
+    endpoint: null,
+    url: null,
+    error: null,
+  });
 
   useEffect(() => {
-    if (!endpoint || !enabled) {
-      setUrl(null);
+    if (!activeEndpoint) {
       return undefined;
     }
 
     let active = true;
     let objectUrl = null;
-    setIsLoading(true);
-    setError(null);
 
-    fetchProtectedImageBlobUrl(endpoint)
+    fetchProtectedImageBlobUrl(activeEndpoint)
       .then((createdUrl) => {
         if (!active) {
           URL.revokeObjectURL(createdUrl);
           return;
         }
         objectUrl = createdUrl;
-        setUrl(createdUrl);
+        setResult({ endpoint: activeEndpoint, url: createdUrl, error: null });
       })
       .catch((err) => {
-        if (active) setError(err);
-      })
-      .finally(() => {
-        if (active) setIsLoading(false);
+        if (active) {
+          setResult({ endpoint: activeEndpoint, url: null, error: err });
+        }
       });
 
     return () => {
@@ -43,9 +42,14 @@ export function useProtectedImage(endpoint, enabled = true) {
         URL.revokeObjectURL(objectUrl);
       }
     };
-  }, [endpoint, enabled]);
+  }, [activeEndpoint]);
 
-  return { url, isLoading, error };
+  const isMatched = Boolean(activeEndpoint && result.endpoint === activeEndpoint);
+  return {
+    url: isMatched ? result.url : null,
+    isLoading: Boolean(activeEndpoint && !isMatched),
+    error: isMatched ? result.error : null,
+  };
 }
 
 export default useProtectedImage;

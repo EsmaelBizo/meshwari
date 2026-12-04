@@ -100,8 +100,8 @@ export function useAssistantProfile() {
     [authUser, myProfileQuery.data]
   );
 
-  const [savedProfile, setSavedProfile] = useState(resolvedInitialProfile);
-  const [profileDraft, setProfileDraft] = useState(resolvedInitialProfile);
+  const [savedOverride, setSavedOverride] = useState({});
+  const [draftOverride, setDraftOverride] = useState({});
   const [fieldErrors, setFieldErrors] = useState({});
 
   const [workAreaOverride, setWorkAreaOverride] = useState(null);
@@ -110,16 +110,21 @@ export function useAssistantProfile() {
 
   const toastTimerRef = useRef(null);
 
-  useEffect(() => {
-    setSavedProfile((prev) => ({
-      ...prev,
+  const savedProfile = useMemo(
+    () => ({
       ...resolvedInitialProfile,
-    }));
-    setProfileDraft((prev) => ({
-      ...prev,
-      ...resolvedInitialProfile,
-    }));
-  }, [resolvedInitialProfile]);
+      ...savedOverride,
+    }),
+    [resolvedInitialProfile, savedOverride]
+  );
+
+  const profileDraft = useMemo(
+    () => ({
+      ...savedProfile,
+      ...draftOverride,
+    }),
+    [savedProfile, draftOverride]
+  );
 
   const showFeedback = useCallback((messageKey, tone = 'success', messageParams = {}) => {
     if (toastTimerRef.current) {
@@ -200,7 +205,7 @@ export function useAssistantProfile() {
   }, [profileDraft, savedProfile]);
 
   const updateProfileField = useCallback((field, value) => {
-    setProfileDraft((prev) => ({ ...prev, [field]: value }));
+    setDraftOverride((prev) => ({ ...prev, [field]: value }));
     setFieldErrors((prev) => {
       if (!prev[field]) return prev;
       const next = { ...prev };
@@ -210,14 +215,10 @@ export function useAssistantProfile() {
   }, []);
 
   const resetProfileDraft = useCallback(() => {
-    setProfileDraft((prev) => ({
-      ...savedProfile,
-      avatarThemeId: prev.avatarThemeId,
-      avatarImageUrl: prev.avatarImageUrl,
-    }));
+    setDraftOverride({});
     setFieldErrors({});
     showFeedback('assistant.feedback.editsDiscarded', 'info');
-  }, [savedProfile, showFeedback]);
+  }, [showFeedback]);
 
   const saveProfileChanges = useCallback(async () => {
     const errors = validateProfileDraft(profileDraft);
@@ -244,15 +245,14 @@ export function useAssistantProfile() {
         await updateAssistantProfileMutation.mutateAsync({ city });
       }
 
-      const normalized = {
-        ...profileDraft,
+      setSavedOverride((prev) => ({
+        ...prev,
         firstName,
         lastName,
         city,
         preferredLanguage,
-      };
-      setSavedProfile(normalized);
-      setProfileDraft(normalized);
+      }));
+      setDraftOverride({});
       setFieldErrors({});
       showFeedback('assistant.feedback.profileSavedLocal', 'success');
       return true;
@@ -271,12 +271,7 @@ export function useAssistantProfile() {
 
   const updateAvatar = useCallback(
     ({ avatarThemeId, avatarImageUrl }) => {
-      setSavedProfile((prev) => ({
-        ...prev,
-        avatarThemeId,
-        avatarImageUrl,
-      }));
-      setProfileDraft((prev) => ({
+      setSavedOverride((prev) => ({
         ...prev,
         avatarThemeId,
         avatarImageUrl,

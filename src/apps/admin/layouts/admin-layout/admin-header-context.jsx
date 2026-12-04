@@ -1,10 +1,5 @@
-import { createContext, useContext, useState } from 'react';
-
-const AdminHeaderContext = createContext({
-  breadcrumb: '',
-  actions: null,
-  setHeaderConfig: () => {},
-});
+import { useState } from 'react';
+import { AdminHeaderContext } from './admin-header-store';
 
 export function AdminHeaderProvider({ children }) {
   const [config, setConfig] = useState({ breadcrumb: '', actions: null });
@@ -20,8 +15,4 @@ export function AdminHeaderProvider({ children }) {
       {children}
     </AdminHeaderContext.Provider>
   );
-}
-
-export function useAdminHeader() {
-  return useContext(AdminHeaderContext);
 }

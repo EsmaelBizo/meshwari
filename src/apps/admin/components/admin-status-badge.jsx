@@ -61,9 +61,41 @@ const STATUS_STYLE_MAP = {
     pill: 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error-border)]',
     dot: 'bg-[var(--color-error)]',
   },
+  cancelled: {
+    pill: 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error-border)]',
+    dot: 'bg-[var(--color-error)]',
+  },
+  rejected: {
+    pill: 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error-border)]',
+    dot: 'bg-[var(--color-error)]',
+  },
   refund: {
     pill: 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error-border)]',
     dot: '',
+  },
+  paid: {
+    pill: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]',
+    dot: 'bg-[var(--color-success)]',
+  },
+  EARNING: {
+    pill: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]',
+    dot: '',
+  },
+  COMMISSION: {
+    pill: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25',
+    dot: '',
+  },
+  OPEN: {
+    pill: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]',
+    dot: 'bg-[var(--color-warning)]',
+  },
+  ANSWERED: {
+    pill: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]',
+    dot: 'bg-[var(--color-success)]',
+  },
+  CLOSED: {
+    pill: 'bg-[var(--color-surface-muted)] text-[var(--color-text-secondary)] border-[var(--color-border)]',
+    dot: 'bg-[var(--color-text-muted)]',
   },
 };
 

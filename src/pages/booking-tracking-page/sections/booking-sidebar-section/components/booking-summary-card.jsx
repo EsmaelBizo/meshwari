@@ -15,7 +15,9 @@ export function BookingSummaryCard({
   const language = i18n.resolvedLanguage || i18n.language;
   const { reference, serviceCategory, schedule, pricing } = booking;
 
-  const formattedScheduledDate = formatDate(schedule.date, { language });
+  const formattedScheduledDate = schedule?.date
+    ? formatDate(schedule.date, { language })
+    : '—';
   const localizedService = t('bookingTracking.details.serviceCategory', {
     defaultValue: serviceCategory,
   });

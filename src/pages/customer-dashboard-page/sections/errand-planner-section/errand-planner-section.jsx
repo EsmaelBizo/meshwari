@@ -7,6 +7,7 @@ export function ErrandPlannerSection({
   durationOptions,
   selectedHours,
   assistant,
+  isLoadingAssistants = false,
   assistantIndex,
   totalAssistants,
   onSelectHours,
@@ -42,6 +43,7 @@ export function ErrandPlannerSection({
           <div className="mt-8 w-full sm:mt-10 lg:ps-12">
             <AssistantPreviewCard
               assistant={assistant}
+              isLoading={isLoadingAssistants}
               assistantIndex={assistantIndex}
               totalAssistants={totalAssistants}
               onSelectPrevious={onSelectPreviousAssistant}

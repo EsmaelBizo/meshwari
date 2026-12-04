@@ -1,12 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-
-export const THEME_STORAGE_KEY = 'meshwari-theme';
-
-export const THEME_MODES = {
-  LIGHT: 'light',
-  DARK: 'dark',
-  SYSTEM: 'system',
-};
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  THEME_MODES,
+  THEME_STORAGE_KEY,
+  ThemeContext,
+} from './theme-state';
 
 const VALID_MODES = new Set(Object.values(THEME_MODES));
 
@@ -52,8 +49,6 @@ function applyThemeToDocument(mode, resolvedTheme, { animate = false } = {}) {
   root.classList.toggle('dark', resolvedTheme === THEME_MODES.DARK);
   root.style.colorScheme = resolvedTheme;
 }
-
-const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [themeMode, setThemeModeState] = useState(readStoredThemeMode);
@@ -113,14 +108,6 @@ export function ThemeProvider({ children }) {
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
 }
 
 export default ThemeProvider;

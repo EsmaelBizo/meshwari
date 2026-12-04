@@ -103,6 +103,8 @@ export function mapAdminTransactionRow(tx, lang = 'en') {
     tx.assistantName ||
     'Assistant';
 
+  const partyLabel = tx.clientName || userName;
+
   return {
     txnRef: `TXN-${tx.id}`,
     rawId: tx.id,
@@ -112,6 +114,7 @@ export function mapAdminTransactionRow(tx, lang = 'en') {
       : '',
     type: typeRaw,
     customer: tx.clientName || '—',
+    customerInitials: getInitials(partyLabel),
     assistant: userName,
     gross: amountUnits,
     fee: typeRaw === 'COMMISSION' ? amountUnits : 0,

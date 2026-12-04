@@ -5,14 +5,13 @@ export function useScrollReveal({
   rootMargin = '0px 0px -35px 0px',
 } = {}) {
   const elementRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  );
 
   useEffect(() => {
     const node = elementRef.current;
-    if (!node) return undefined;
-
-    if (typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true);
+    if (!node || typeof IntersectionObserver === 'undefined') {
       return undefined;
     }
 
