@@ -2,24 +2,21 @@ import { useTranslation } from 'react-i18next';
 import { MapPin } from 'lucide-react';
 import { StatusDot } from '../../../components/ui/status-dot';
 import { formatNumber } from '../../../i18n/formatters';
-import { ASSISTANT_PROFILE } from '../data/assistant-dashboard-data';
 
 /**
  * Assistant availability toggle and service-area status card.
  * Reuses the shared StatusDot component from src/components/ui/status-dot.jsx.
  */
-export function AvailabilityStatusCard({ isAvailable, onToggleAvailability }) {
+export function AvailabilityStatusCard({
+  isAvailable,
+  onToggleAvailability,
+  assistantProfile,
+}) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
 
-  const serviceArea = t('assistantDashboard.header.profile.serviceArea', {
-    defaultValue: ASSISTANT_PROFILE.serviceArea,
-  });
-  const rating = formatNumber(ASSISTANT_PROFILE.rating, {
-    language,
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  });
+  const serviceArea = assistantProfile?.workArea || assistantProfile?.city || '';
+  const ratingValue = Number(assistantProfile?.ratingAvg);
 
   return (
     <section
@@ -73,13 +70,23 @@ export function AvailabilityStatusCard({ isAvailable, onToggleAvailability }) {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--meshwari-border-subtle)] pt-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-text-primary)]">
-            <MapPin className="h-3.5 w-3.5 text-[var(--color-primary-text)]" aria-hidden="true" />
-            {serviceArea}
-          </span>
-          <span className="inline-flex items-center rounded-full bg-[var(--color-background-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
-            {t('assistantDashboard.availability.ratingBadge', { rating })}
-          </span>
+          {serviceArea && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-text-primary)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--color-primary-text)]" aria-hidden="true" />
+              {serviceArea}
+            </span>
+          )}
+          {Number.isFinite(ratingValue) && ratingValue > 0 && (
+            <span className="inline-flex items-center rounded-full bg-[var(--color-background-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-secondary)]">
+              {t('assistantDashboard.availability.ratingBadge', {
+                rating: formatNumber(ratingValue, {
+                  language,
+                  minimumFractionDigits: 1,
+                  maximumFractionDigits: 1,
+                }),
+              })}
+            </span>
+          )}
         </div>
       </div>
     </section>

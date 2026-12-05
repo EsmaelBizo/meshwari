@@ -20,7 +20,6 @@ export function NotificationsFeedSection({
   activeCategory,
   onCategoryChange,
   hasActiveFilters,
-  confirmedOfferIds,
   onOpenDetail,
   onToggleRead,
   onResetFilters,
@@ -54,7 +53,6 @@ export function NotificationsFeedSection({
               key={group.id}
               groupId={group.id}
               items={group.items}
-              confirmedOfferIds={confirmedOfferIds}
               onOpenDetail={onOpenDetail}
               onToggleRead={onToggleRead}
             />

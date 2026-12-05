@@ -5,7 +5,6 @@ import AuthFooter from '../../components/shared/auth-footer';
 import AuthHeader from './components/auth-header';
 import LegalModal from './components/legal-modal';
 import SignUpForm from './components/sign-up-form';
-import SocialAuthButtons from './components/social-auth-buttons';
 import { useSignUpForm } from './hooks/use-sign-up-form';
 
 /**
@@ -15,7 +14,7 @@ import { useSignUpForm } from './hooks/use-sign-up-form';
  * represents a distraction-free authentication screen with its own minimal
  * brand header and legal footer rather than the full marketing navbar/footer.
  */
-export function SignUpPage({ onValidSubmit, onNavigateToLogin, onSocialAuth } = {}) {
+export function SignUpPage({ onValidSubmit, onNavigateToLogin } = {}) {
   const { t } = useTranslation(['auth', 'common']);
   const [activeLegalKey, setActiveLegalKey] = useState(null);
 
@@ -31,19 +30,6 @@ export function SignUpPage({ onValidSubmit, onNavigateToLogin, onSocialAuth } = 
     showNotice,
     dismissFeedback,
   } = useSignUpForm({ onValidSubmit });
-
-  const handleSocialProvider = (provider) => {
-    if (typeof onSocialAuth === 'function') {
-      onSocialAuth(provider.id);
-      return;
-    }
-
-    showNotice(
-      'signup.feedback.socialNotConnectedTitle',
-      'signup.feedback.socialNotConnectedMessage',
-      { providerKey: provider.nameKey }
-    );
-  };
 
   const handleLoginClick = (event) => {
     if (typeof onNavigateToLogin === 'function') {
@@ -105,11 +91,6 @@ export function SignUpPage({ onValidSubmit, onNavigateToLogin, onSocialAuth } = 
             onBlur={handleBlur}
             onSubmit={handleSubmit}
             onDismissFeedback={dismissFeedback}
-          />
-
-          <SocialAuthButtons
-            onSelectProvider={handleSocialProvider}
-            disabled={isSubmitting}
           />
 
           <div className="mt-6 space-y-3 text-center">

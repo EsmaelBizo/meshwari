@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, CreditCard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { getPersonDisplayName } from '../../components/auth/auth-navigation';
 import MascotLoader from '../../components/shared/mascot-loader/mascot-loader';
 import Reveal from '../../components/shared/reveal';
 import Button from '../../components/ui/button';
-import { ROUTES } from '../../constants/route-name';
+import { buildBookingTrackingRoute, ROUTES } from '../../constants/route-name';
 import { useTaskDetail } from '../../hooks/tasks/use-tasks';
 import { centsToUnits, formatDate } from '../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
@@ -51,7 +51,6 @@ export function BookingPaymentPage({
   onPaymentSubmitted,
   onPayLater,
   onViewTaskDetails,
-  onViewConfirmation,
 }) {
   const { t, i18n } = useTranslation('dashboard');
   const navigate = useNavigate();
@@ -68,10 +67,23 @@ export function BookingPaymentPage({
       const assistantProfile = task.assistant?.assistantProfile || {};
       const ratingCount = Number(assistantProfile.ratingCount ?? 0);
       const hours = Number(task.hours ?? 1);
-      const hourlyRateUnits = centsToUnits(task.hourlyRate ?? 0);
-      const serviceFeeUnits = centsToUnits((task.hourlyRate ?? 0) * hours);
+      const taskHourlyRateCents = Number(task.hourlyRate);
+      const categoryHourlyRateCents = Number(task.category?.hourlyRate);
+      const hourlyRateCents =
+        Number.isFinite(taskHourlyRateCents) && taskHourlyRateCents > 0
+          ? taskHourlyRateCents
+          : Number.isFinite(categoryHourlyRateCents) && categoryHourlyRateCents > 0
+            ? categoryHourlyRateCents
+            : 0;
+      const hourlyRateUnits = centsToUnits(hourlyRateCents);
+      const serviceFeeUnits = centsToUnits(hourlyRateCents * hours);
       const expensesUnits = centsToUnits(task.expensesTotal ?? 0);
-      const totalUnits = centsToUnits(task.totalPrice ?? 0);
+      const reportedTotalCents = Number(task.totalPrice);
+      const totalCents =
+        Number.isFinite(reportedTotalCents) && reportedTotalCents > 0
+          ? reportedTotalCents
+          : hourlyRateCents * hours + Number(task.expensesTotal ?? 0);
+      const totalUnits = centsToUnits(totalCents);
       const completedDate = task.completedAt || task.updatedAt || task.scheduledAt;
 
       const lineItems = [
@@ -104,7 +116,6 @@ export function BookingPaymentPage({
         : [];
 
       return {
-        isDemoValue: false,
         currency: 'USD',
         taskId: task.id,
         bookingReference: `MW-${task.id}`,
@@ -149,8 +160,8 @@ export function BookingPaymentPage({
         },
         shamCashWallet: {
           accountHolderKey: 'bookingPayment.methods.shamCash.accountHolderValue',
-          accountNumber: '—',
-          isDemoAccount: false,
+          accountNumber: '0000000000',
+          isDemoAccount: true,
         },
       };
     }
@@ -195,6 +206,18 @@ export function BookingPaymentPage({
           <MascotLoader size="medium" />
         </div>
       </div>
+    );
+  }
+
+  if (
+    taskDetailQuery.data &&
+    String(taskDetailQuery.data.status).toUpperCase() !== 'AWAITING_PAYMENT'
+  ) {
+    return (
+      <Navigate
+        to={buildBookingTrackingRoute(bookingId || String(taskDetailQuery.data.id))}
+        replace
+      />
     );
   }
 
@@ -245,7 +268,6 @@ export function BookingPaymentPage({
               booking={resolvedBooking}
               onPaymentSubmitted={onPaymentSubmitted}
               onPayLater={onPayLater}
-              onViewConfirmation={onViewConfirmation}
             />
           </Reveal>
 

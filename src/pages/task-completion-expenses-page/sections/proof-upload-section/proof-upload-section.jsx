@@ -1,18 +1,17 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, ImagePlus, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
+import { Camera, ImagePlus, RefreshCw, Trash2 } from 'lucide-react';
 import { PROOF_CONSTRAINTS } from '../../data/task-completion-data';
 import { formatFileSize } from '../../utils/format-currency';
 
 /**
  * Section 2: Proof of Completion Photo dropzone with drag-and-drop,
- * client-side file validation, thumbnail preview, and sample preview helper.
+ * client-side file validation and thumbnail preview.
  */
 export function ProofUploadSection({
   proofPhoto,
   error,
   onSelectFile,
-  onUseSample,
   onRemovePhoto,
   disabled = false,
 }) {
@@ -66,16 +65,6 @@ export function ProofUploadSection({
           {t('taskCompletion.proof.heading')}
         </h2>
 
-        {!proofPhoto && !disabled && onUseSample && (
-          <button
-            type="button"
-            onClick={onUseSample}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--color-primary-text)] transition-colors hover:bg-[var(--meshwari-mist)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] cursor-pointer"
-          >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            {t('taskCompletion.proof.useSample')}
-          </button>
-        )}
       </div>
 
       <input
@@ -113,9 +102,7 @@ export function ProofUploadSection({
                 <p className="text-[11px] text-[var(--meshwari-ink-muted)]">
                   {formatFileSize(proofPhoto.size, language)}
                   {' · '}
-                  {proofPhoto.isSample
-                    ? t('taskCompletion.proof.demoSample')
-                    : t('taskCompletion.proof.readyForReview')}
+                  {t('taskCompletion.proof.readyForReview')}
                 </p>
               </div>
             </div>

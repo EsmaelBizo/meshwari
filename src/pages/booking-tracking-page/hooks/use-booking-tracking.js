@@ -187,7 +187,7 @@ function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
       languages: [],
       rating: assistantRating,
       completedTasks: Number(assistantProfile.completedTasksCount ?? 0) || 0,
-      verified: Boolean(assistantProfile.isVerified ?? true),
+      verified: Boolean(assistantProfile.isVerified),
     },
     steps,
     expenses,
@@ -346,8 +346,6 @@ export function useBookingTracking(initialBooking = null) {
     lastCheckedLabel,
     updateFeedback,
     copiedReference,
-    notifications: [],
-    unreadCount: 0,
     isAssistantModalOpen,
     isSupportModalOpen,
     setIsAssistantModalOpen,
@@ -355,7 +353,6 @@ export function useBookingTracking(initialBooking = null) {
     handleCheckForUpdates,
     handleUpdateNotes,
     handleCopyReference,
-    markAllNotificationsRead: () => {},
     approveExpense: (expenseId) =>
       runMutation(() => approveExpenseMutation.mutateAsync(expenseId)),
     rejectExpense: (expenseId) =>

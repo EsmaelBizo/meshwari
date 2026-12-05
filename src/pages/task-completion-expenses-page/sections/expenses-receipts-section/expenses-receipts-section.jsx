@@ -36,6 +36,7 @@ export function ExpensesReceiptsSection({
   totalStepsCount,
   hasProofPhoto,
   isSubmitted,
+  isSubmitting = false,
   submissionError,
   onRequestSubmit,
 }) {
@@ -99,7 +100,7 @@ export function ExpensesReceiptsSection({
                 id="expense-details-input"
                 type="text"
                 value={expenseDescription}
-                disabled={isSubmitted}
+                disabled={isSubmitted || isSubmitting}
                 onChange={(event) => onChangeDescription(event.target.value)}
                 placeholder={t('taskCompletion.expenses.detailsPlaceholder')}
                 className="mt-1.5 h-10 w-full rounded-xl border border-[var(--meshwari-border)] bg-[var(--color-surface)] px-3.5 text-sm text-[var(--meshwari-pine)] placeholder:text-[var(--meshwari-ink-subtle)] transition-colors focus:border-[var(--meshwari-teal)] focus:outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)]/20 disabled:cursor-not-allowed disabled:opacity-70"
@@ -343,7 +344,7 @@ export function ExpensesReceiptsSection({
           type="button"
           variant="primary"
           size="lg"
-          disabled={isSubmitted}
+          disabled={isSubmitted || isSubmitting}
           onClick={onRequestSubmit}
           className="w-full disabled:cursor-not-allowed disabled:opacity-65"
         >

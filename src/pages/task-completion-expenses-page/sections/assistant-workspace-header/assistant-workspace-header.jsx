@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bell, CheckCheck, ChevronDown, Menu, Star, User, X } from 'lucide-react';
 import BrandLogo from '../../../../components/shared/brand-logo';
+import { getPersonDisplayName, getShortName, getUserInitials } from '../../../../components/auth/auth-navigation';
 import { ROUTES } from '../../../../constants/route-name';
-import {
-  ASSISTANT_NAV_ITEMS,
-  ASSISTANT_PROFILE,
-} from '../../data/task-completion-data';
+import { useMyProfile } from '../../../../hooks/users/use-my-profile';
+import { useAuthStore } from '../../../../store/auth-store';
+import { ASSISTANT_NAV_ITEMS } from '../../data/task-completion-data';
 
 /**
  * Page-local Assistant Workspace Header matching the Figma design.
@@ -21,6 +21,16 @@ export function AssistantWorkspaceHeader({
   onNavigate,
 }) {
   const { t } = useTranslation(['dashboard', 'common']);
+  const profileQuery = useMyProfile();
+  const authUser = useAuthStore((state) => state.user);
+  const person = profileQuery.data || authUser;
+  const fullName = getPersonDisplayName(
+    person,
+    t('common:roles.assistant', { defaultValue: 'Assistant' })
+  );
+  const shortName = getShortName(fullName);
+  const initials = getUserInitials(fullName);
+  const rating = Number(person?.assistantProfile?.ratingAvg);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -63,16 +73,6 @@ export function AssistantWorkspaceHeader({
       onNavigate(itemId);
     }
   };
-
-  const shortName = t('taskCompletion.header.profile.shortName', {
-    defaultValue: ASSISTANT_PROFILE.shortName,
-  });
-  const fullName = t('taskCompletion.header.profile.fullName', {
-    defaultValue: ASSISTANT_PROFILE.fullName,
-  });
-  const role = t('taskCompletion.header.profile.role', {
-    defaultValue: ASSISTANT_PROFILE.role,
-  });
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--meshwari-mint)] bg-[var(--color-surface-glass-scrolled)] backdrop-blur-md">
@@ -207,7 +207,7 @@ export function AssistantWorkspaceHeader({
               className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--meshwari-border)] bg-[var(--color-surface)] ps-1.5 pe-2.5 sm:pe-3 transition-colors hover:border-[var(--meshwari-teal)] hover:bg-[var(--meshwari-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2 cursor-pointer"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--meshwari-mist)] text-xs font-bold text-[var(--color-primary-text)]">
-                {ASSISTANT_PROFILE.initials}
+                {initials}
               </span>
               <span className="hidden sm:inline text-sm font-medium text-[var(--meshwari-pine)]">
                 {shortName}
@@ -228,7 +228,7 @@ export function AssistantWorkspaceHeader({
               >
                 <div className="flex items-center gap-3 border-b border-[var(--meshwari-mint)] pb-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--meshwari-teal)] text-sm font-bold text-white">
-                    {ASSISTANT_PROFILE.initials}
+                    {initials}
                   </span>
                   <div className="min-w-0">
                     <p className="truncate font-display text-sm font-bold text-[var(--meshwari-pine)]">
@@ -239,9 +239,13 @@ export function AssistantWorkspaceHeader({
                         className="h-3.5 w-3.5 fill-[var(--meshwari-lime)] text-[var(--meshwari-lime)]"
                         aria-hidden="true"
                       />
-                      <span>{ASSISTANT_PROFILE.rating}</span>
-                      <span>·</span>
-                      <span className="truncate">{role}</span>
+                      {Number.isFinite(rating) && rating > 0 && (
+                        <>
+                          <span>{rating.toFixed(1)}</span>
+                          <span>·</span>
+                        </>
+                      )}
+                      <span className="truncate">{t('common:roles.assistant')}</span>
                     </p>
                   </div>
                 </div>

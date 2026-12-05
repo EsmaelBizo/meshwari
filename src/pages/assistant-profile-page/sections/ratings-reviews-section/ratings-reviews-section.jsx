@@ -240,7 +240,7 @@ export function RatingsReviewsSection({ assistant }) {
               >
                 {showAll
                   ? t('assistantProfile.ratings.showFewerReviews')
-                  : t('assistantProfile.ratings.viewAllSampleReviews')}
+                  : t('assistantProfile.ratings.viewAllReviews')}
               </button>
             )}
           </div>

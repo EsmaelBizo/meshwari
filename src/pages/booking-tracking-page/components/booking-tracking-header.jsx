@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bell, ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import BrandLogo from '../../../components/shared/brand-logo';
 import { ROUTES } from '../../../constants/route-name';
-import { formatCurrency } from '../../../i18n/formatters';
-import { CUSTOMER_PROFILE } from '../data/booking-tracking-data';
+import {
+  getPersonDisplayName,
+  getShortName,
+  getUserInitials,
+} from '../../../components/auth/auth-navigation';
+import { useMyProfile } from '../../../hooks/users/use-my-profile';
+import { useAuthStore } from '../../../store/auth-store';
 
 const NAV_ITEMS = [
   { id: 'home', href: ROUTES.CUSTOMER_DASHBOARD, active: false },
@@ -19,28 +24,19 @@ const NAV_ITEMS = [
  * Pass showHeader={false} when integrating inside a shared CustomerLayout.
  */
 export function BookingTrackingHeader({
-  notifications = [],
-  unreadCount = 0,
-  onMarkAllRead,
   onOpenSupport,
 }) {
-  const { t, i18n } = useTranslation(['dashboard', 'common']);
-  const language = i18n.resolvedLanguage || i18n.language;
+  const { t } = useTranslation(['dashboard', 'common']);
+  const profileQuery = useMyProfile();
+  const authUser = useAuthStore((state) => state.user);
+  const profile = profileQuery.data || authUser;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
-  const notificationsRef = useRef(null);
   const profileRef = useRef(null);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
-      if (
-        notificationsRef.current &&
-        !notificationsRef.current.contains(event.target)
-      ) {
-        setNotificationsOpen(false);
-      }
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setProfileMenuOpen(false);
       }
@@ -48,7 +44,6 @@ export function BookingTrackingHeader({
 
     const handleEscape = (event) => {
       if (event.key === 'Escape') {
-        setNotificationsOpen(false);
         setProfileMenuOpen(false);
         setMobileMenuOpen(false);
       }
@@ -75,15 +70,13 @@ export function BookingTrackingHeader({
     }
   };
 
-  const displayName = t('bookingTracking.header.profile.displayName', {
-    defaultValue: CUSTOMER_PROFILE.displayName,
-  });
-  const fullName = t('bookingTracking.header.profile.fullName', {
-    defaultValue: CUSTOMER_PROFILE.fullName,
-  });
-  const roleLabel = t('bookingTracking.header.profile.role', {
-    defaultValue: CUSTOMER_PROFILE.role,
-  });
+  const fullName = getPersonDisplayName(
+    profile,
+    t('common:roles.client', { defaultValue: 'Customer' })
+  );
+  const displayName = getShortName(fullName);
+  const initials = getUserInitials(fullName);
+  const roleLabel = t('common:roles.client', { defaultValue: 'Customer' });
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-divider)] bg-[var(--color-surface-glass-scrolled)] backdrop-blur-md">
@@ -112,100 +105,11 @@ export function BookingTrackingHeader({
 
         {/* End utility controls */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Notifications dropdown */}
-          <div className="relative" ref={notificationsRef}>
-            <button
-              type="button"
-              onClick={() => {
-                setNotificationsOpen((prev) => !prev);
-                setProfileMenuOpen(false);
-              }}
-              aria-label={
-                unreadCount > 0
-                  ? t('bookingTracking.header.notificationsAriaUnread', {
-                      count: unreadCount,
-                    })
-                  : t('bookingTracking.header.notificationsAria')
-              }
-              aria-expanded={notificationsOpen}
-              aria-haspopup="true"
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-divider)] bg-[var(--color-surface)] text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-primary-border)]/40 hover:bg-[var(--color-primary-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2 cursor-pointer"
-            >
-              <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
-              {unreadCount > 0 && (
-                <span className="absolute -end-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[var(--color-primary)] px-1 text-[11px] font-bold text-white shadow-sm">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
-
-            {notificationsOpen && (
-              <div
-                role="region"
-                aria-label={t('bookingTracking.header.recentNotificationsAria')}
-                className="absolute end-0 mt-2.5 w-[300px] sm:w-[340px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[var(--shadow-lg)]"
-              >
-                <div className="mb-2 flex items-center justify-between px-1">
-                  <span className="font-display text-sm font-bold text-[var(--color-text-primary)]">
-                    {t('bookingTracking.header.notificationsTitle')}
-                  </span>
-                  {unreadCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={onMarkAllRead}
-                      className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline cursor-pointer"
-                    >
-                      {t('bookingTracking.header.markAllRead')}
-                    </button>
-                  )}
-                </div>
-                <ul className="space-y-1.5">
-                  {notifications.map((item) => (
-                    <li
-                      key={item.id}
-                      className={`rounded-xl px-3 py-2.5 text-start transition-colors ${
-                        item.unread ? 'bg-[var(--color-primary-soft)]/80' : 'bg-[var(--color-background)]'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="text-xs font-semibold text-[var(--color-text-primary)]">
-                          {t(`bookingTracking.header.notifications.${item.id}.title`, {
-                            defaultValue: item.title,
-                          })}
-                        </p>
-                        {item.unread && (
-                          <span
-                            className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)]"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-xs text-[var(--color-text-secondary)]">
-                        {t(`bookingTracking.header.notifications.${item.id}.description`, {
-                          amount: formatCurrency(60, { language }),
-                          defaultValue: item.description,
-                        })}
-                      </p>
-                      <p className="mt-1 text-[11px] text-[var(--color-text-subtle)]">
-                        {t(`bookingTracking.header.notifications.${item.id}.time`, {
-                          defaultValue: item.time,
-                        })}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
           {/* Profile pill */}
           <div className="relative" ref={profileRef}>
             <button
               type="button"
-              onClick={() => {
-                setProfileMenuOpen((prev) => !prev);
-                setNotificationsOpen(false);
-              }}
+              onClick={() => setProfileMenuOpen((prev) => !prev)}
               aria-expanded={profileMenuOpen}
               aria-haspopup="menu"
               aria-label={t('bookingTracking.header.accountMenuAria', {
@@ -214,7 +118,7 @@ export function BookingTrackingHeader({
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] py-1.5 ps-1.5 pe-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-primary-border)]/50 hover:bg-[var(--color-background)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2 cursor-pointer"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-xs font-bold text-[var(--color-primary-text)]">
-                {CUSTOMER_PROFILE.initials}
+                {initials}
               </span>
               <span className="hidden sm:inline">{displayName}</span>
               <ChevronDown

@@ -1,7 +1,5 @@
 /**
- * Local mock data and configuration for the Customer Profile & Support interface.
- * Kept separate from JSX components per CONTRIBUTING.md Section 9.
- * Replace with agreed backend API responses during full application integration.
+ * Empty profile defaults and static configuration for the Customer Profile & Support interface.
  */
 
 export const INITIAL_CUSTOMER_PROFILE = {
@@ -14,30 +12,6 @@ export const CUSTOMER_NAV_ITEMS = [
   { id: 'services', labelKey: 'common:nav.services', href: '#services' },
   { id: 'bookings', labelKey: 'common:nav.myBookings', href: '#bookings' },
   { id: 'support', labelKey: 'common:nav.support', href: '#support' },
-];
-
-export const INITIAL_NOTIFICATIONS = [
-  {
-    id: 'notif-1',
-    titleKey: 'customer.header.notifications.notif1.title',
-    messageKey: 'customer.header.notifications.notif1.message',
-    timeKey: 'customer.header.notifications.notif1.time',
-    unread: true,
-  },
-  {
-    id: 'notif-2',
-    titleKey: 'customer.header.notifications.notif2.title',
-    messageKey: 'customer.header.notifications.notif2.message',
-    timeKey: 'customer.header.notifications.notif2.time',
-    unread: true,
-  },
-  {
-    id: 'notif-3',
-    titleKey: 'customer.header.notifications.notif3.title',
-    messageKey: 'customer.header.notifications.notif3.message',
-    timeKey: 'customer.header.notifications.notif3.time',
-    unread: true,
-  },
 ];
 
 export const SUPPORT_TOPICS = [

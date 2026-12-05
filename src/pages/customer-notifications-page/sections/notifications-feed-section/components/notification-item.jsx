@@ -30,7 +30,6 @@ const ICON_MAP = {
  */
 export function NotificationItem({
   notification,
-  isOfferConfirmed = false,
   onOpenDetail,
   onToggleRead,
 }) {
@@ -39,9 +38,9 @@ export function NotificationItem({
   const tone = NOTIFICATION_TONES[notification.tone] || NOTIFICATION_TONES.teal;
   const prefix = `customerNotifications.items.${notification.i18nKey}`;
 
-  const title = t(`${prefix}.title`);
-  const description = t(`${prefix}.description`);
-  const timestamp = t(`${prefix}.timestamp`);
+  const title = notification.rawTitle || t(`${prefix}.title`);
+  const description = notification.rawDescription || t(`${prefix}.description`);
+  const timestamp = notification.rawTimestamp || t(`${prefix}.timestamp`);
   const badgeLabel = t(`${prefix}.badgeLabel`);
   const actionLabel = t(`${prefix}.actionLabel`);
 
@@ -81,12 +80,6 @@ export function NotificationItem({
                 </span>
               )}
 
-              {isOfferConfirmed && (
-                <Badge intent="success" size="sm">
-                  <Check className="h-3 w-3" aria-hidden="true" />
-                  <span>{t('customerNotifications.item.confirmedDemo')}</span>
-                </Badge>
-              )}
             </div>
 
             <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--color-text-secondary)]">

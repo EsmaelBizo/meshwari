@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useUpdateMyAssistantProfile } from '../../../hooks/assistants/use-assistants';
-import { useMyProfile, useUpdateMyProfile } from '../../../hooks/users/use-my-profile';
+import { useMyProfile } from '../../../hooks/users/use-my-profile';
 import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
 import { useAuthStore } from '../../../store/auth-store';
 import {
@@ -52,22 +52,6 @@ function calculateAgeInYears(dateString) {
 
 function validateFieldValue(name, value) {
   switch (name) {
-    case 'firstName': {
-      const trimmed = value.trim();
-      if (!trimmed) return { key: 'personalInfo.validation.firstNameRequired' };
-      if (trimmed.length < 2) return { key: 'personalInfo.validation.firstNameMin' };
-      if (trimmed.length > 50) return { key: 'personalInfo.validation.firstNameMax' };
-      return null;
-    }
-
-    case 'lastName': {
-      const trimmed = value.trim();
-      if (!trimmed) return { key: 'personalInfo.validation.lastNameRequired' };
-      if (trimmed.length < 2) return { key: 'personalInfo.validation.lastNameMin' };
-      if (trimmed.length > 50) return { key: 'personalInfo.validation.lastNameMax' };
-      return null;
-    }
-
     case 'dateOfBirth': {
       if (!value) return { key: 'personalInfo.validation.dobRequired' };
       const age = calculateAgeInYears(value);
@@ -140,7 +124,6 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
   const { t } = useTranslation(['onboarding', 'common']);
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const myProfileQuery = useMyProfile();
-  const updateMyProfileMutation = useUpdateMyProfile();
   const updateAssistantProfileMutation = useUpdateMyAssistantProfile();
 
   const [draftOverrides, setDraftOverrides] = useState({});
@@ -156,8 +139,6 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
     const ap = profile.assistantProfile || {};
     return {
       ...INITIAL_FORM_VALUES,
-      firstName: profile.firstName || '',
-      lastName: profile.lastName || '',
       dateOfBirth: ap.dateOfBirth ? String(ap.dateOfBirth).slice(0, 10) : '',
       currentCity: ap.city || '',
       shortBio: ap.bio || '',
@@ -258,8 +239,7 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
     }));
   }, []);
 
-  const isSubmitting =
-    updateMyProfileMutation.isPending || updateAssistantProfileMutation.isPending;
+  const isSubmitting = updateAssistantProfileMutation.isPending;
 
   const handleSubmit = useCallback(
     async (event) => {
@@ -267,8 +247,6 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
       if (isSubmitting) return;
 
       const fieldNames = [
-        'firstName',
-        'lastName',
         'dateOfBirth',
         'currentCity',
         'shortBio',
@@ -304,8 +282,6 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
       setShowBackNotice(false);
 
       const payload = {
-        firstName: values.firstName.trim(),
-        lastName: values.lastName.trim(),
         dateOfBirth: values.dateOfBirth,
         currentCity: values.currentCity.trim(),
         shortBio: values.shortBio.trim(),
@@ -315,10 +291,6 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
 
       if (isAuthenticated) {
         try {
-          await updateMyProfileMutation.mutateAsync({
-            firstName: payload.firstName,
-            lastName: payload.lastName,
-          });
           await updateAssistantProfileMutation.mutateAsync({
             bio: payload.shortBio,
             dateOfBirth: payload.dateOfBirth,
@@ -341,7 +313,6 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
       photoPreviewUrl,
       t,
       updateAssistantProfileMutation,
-      updateMyProfileMutation,
       values,
     ]
   );

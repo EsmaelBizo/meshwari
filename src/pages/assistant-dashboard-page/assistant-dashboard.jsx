@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Info, X } from 'lucide-react';
-import { ASSISTANT_PROFILE } from './data/assistant-dashboard-data';
+import { getPersonDisplayName, getShortName, getUserInitials } from '../../components/auth/auth-navigation';
 import { useAssistantDashboard } from './hooks/use-assistant-dashboard';
 import { DashboardHeader } from './components/dashboard-header';
 import { KpiSummaryGrid } from './components/kpi-summary-grid';
@@ -18,6 +18,7 @@ export function AssistantDashboard({ showHeader = true, onOpenActiveTask } = {})
   const {
     activeNav,
     setActiveNav,
+    profile,
     filteredOffers,
     selectedOffer,
     setSelectedOfferId,
@@ -25,20 +26,23 @@ export function AssistantDashboard({ showHeader = true, onOpenActiveTask } = {})
     setFilterCategory,
     isAvailable,
     setIsAvailable,
-    notifications,
-    unreadCount,
-    handleMarkAllRead,
     metrics,
     feedbackBanner,
     dismissFeedback,
     handleAcceptOffer,
     handleDeclineOffer,
-    handleResetDemoOffers,
   } = useAssistantDashboard();
 
-  const firstName = t('assistantDashboard.header.profile.firstName', {
-    defaultValue: ASSISTANT_PROFILE.firstName,
-  });
+  const profileName = getPersonDisplayName(
+    profile,
+    t('common:roles.assistant', { defaultValue: 'Assistant' })
+  );
+  const firstName = profileName.trim().split(/\s+/)[0];
+  const profileDisplay = {
+    displayName: getShortName(profileName),
+    initials: getUserInitials(profileName),
+    assistantProfile: profile?.assistantProfile || {},
+  };
 
   return (
     <div id="dashboard-top" className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
@@ -46,9 +50,7 @@ export function AssistantDashboard({ showHeader = true, onOpenActiveTask } = {})
         <DashboardHeader
           activeNav={activeNav}
           onSelectNav={setActiveNav}
-          notifications={notifications}
-          unreadCount={unreadCount}
-          onMarkAllRead={handleMarkAllRead}
+          profile={profileDisplay}
         />
       )}
 
@@ -113,7 +115,6 @@ export function AssistantDashboard({ showHeader = true, onOpenActiveTask } = {})
               onSelectOffer={setSelectedOfferId}
               filterCategory={filterCategory}
               onChangeFilter={setFilterCategory}
-              onResetDemoOffers={handleResetDemoOffers}
             />
           </div>
 
@@ -126,6 +127,7 @@ export function AssistantDashboard({ showHeader = true, onOpenActiveTask } = {})
             <AvailabilityStatusCard
               isAvailable={isAvailable}
               onToggleAvailability={setIsAvailable}
+              assistantProfile={profileDisplay.assistantProfile}
             />
           </div>
         </div>

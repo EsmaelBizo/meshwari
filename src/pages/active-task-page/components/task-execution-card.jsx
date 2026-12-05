@@ -22,9 +22,8 @@ export function TaskExecutionCard({
   steps,
   progressPercent,
   completedStepsCount,
-  hasCompletionRecord,
   onToggleStep,
-  onOpenCompletionModal,
+  onOpenCompletionPage,
   onOpenStatusModal,
 }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
@@ -116,7 +115,9 @@ export function TaskExecutionCard({
             dir="ltr"
             className="mt-1.5 inline-block font-display text-sm sm:text-[15px] font-bold tabular-nums text-[var(--color-primary-text)] msw-ltr-isolate"
           >
-            {formatCurrency(task.paymentAmount, { language })}
+            {task.paymentAmount == null
+              ? '—'
+              : formatCurrency(task.paymentAmount, { language })}
           </p>
         </div>
       </div>
@@ -276,14 +277,12 @@ export function TaskExecutionCard({
         <Button
           variant="primary"
           size="md"
-          onClick={onOpenCompletionModal}
+          onClick={onOpenCompletionPage}
           className="w-full sm:w-auto"
         >
           <ReceiptText className="h-[18px] w-[18px]" aria-hidden="true" />
           <span>
-            {hasCompletionRecord
-              ? t('activeTask.execution.viewCompletionExpenses')
-              : t('activeTask.execution.completionExpenses')}
+            {t('activeTask.execution.completionExpenses')}
           </span>
         </Button>
 

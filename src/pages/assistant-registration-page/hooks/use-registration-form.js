@@ -35,7 +35,9 @@ function getRegistrationErrorFeedback(error) {
         type: 'error',
         titleKey: 'registration.feedback.validationErrorTitle',
         messageKey: 'registration.feedback.validationErrorMessage',
-        message: apiError.errors?.length ? apiError.errors.join(' · ') : '',
+        message: apiError.errors?.length
+          ? apiError.errors.join(' · ')
+          : apiError.serverMessage,
       };
     case 409:
       return {

@@ -56,8 +56,6 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
     lastCheckedLabel,
     updateFeedback,
     copiedReference,
-    notifications,
-    unreadCount,
     isAssistantModalOpen,
     isSupportModalOpen,
     setIsAssistantModalOpen,
@@ -65,7 +63,6 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
     handleCheckForUpdates,
     handleUpdateNotes,
     handleCopyReference,
-    markAllNotificationsRead,
     approveExpense,
     rejectExpense,
     approveCompletion,
@@ -82,9 +79,6 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
       {showHeader && (
         <BookingTrackingHeader
-          notifications={notifications}
-          unreadCount={unreadCount}
-          onMarkAllRead={markAllNotificationsRead}
           onOpenSupport={() => setIsSupportModalOpen(true)}
         />
       )}

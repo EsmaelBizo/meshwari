@@ -63,76 +63,7 @@ export function PersonalInfoForm({
       )}
 
       <div className="space-y-5">
-        {/* Row 1: First name & Last name */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-          <div className="min-w-0">
-            <label
-              htmlFor="assistant-firstName"
-              className="mb-2 block text-sm font-semibold text-[var(--color-text-primary)]"
-            >
-              {t('personalInfo.form.firstNameLabel')}{' '}
-              <span className="text-[var(--color-primary-text)]" aria-hidden="true">*</span>
-              <span className="sr-only"> {t('personalInfo.form.requiredSrOnly')}</span>
-            </label>
-            <input
-              id="assistant-firstName"
-              name="firstName"
-              type="text"
-              autoComplete="given-name"
-              placeholder={t('personalInfo.form.firstNamePlaceholder')}
-              value={values.firstName}
-              onChange={(event) => onFieldChange('firstName', event.target.value)}
-              onBlur={() => onFieldBlur('firstName')}
-              aria-invalid={errors.firstName ? 'true' : 'false'}
-              aria-describedby={errors.firstName ? 'assistant-firstName-error' : undefined}
-              className={getInputClasses(Boolean(errors.firstName))}
-            />
-            {errors.firstName && (
-              <p
-                id="assistant-firstName-error"
-                role="alert"
-                className="mt-1.5 text-xs font-medium text-[var(--color-error)]"
-              >
-                {formatError(errors.firstName)}
-              </p>
-            )}
-          </div>
-
-          <div className="min-w-0">
-            <label
-              htmlFor="assistant-lastName"
-              className="mb-2 block text-sm font-semibold text-[var(--color-text-primary)]"
-            >
-              {t('personalInfo.form.lastNameLabel')}{' '}
-              <span className="text-[var(--color-primary-text)]" aria-hidden="true">*</span>
-              <span className="sr-only"> {t('personalInfo.form.requiredSrOnly')}</span>
-            </label>
-            <input
-              id="assistant-lastName"
-              name="lastName"
-              type="text"
-              autoComplete="family-name"
-              placeholder={t('personalInfo.form.lastNamePlaceholder')}
-              value={values.lastName}
-              onChange={(event) => onFieldChange('lastName', event.target.value)}
-              onBlur={() => onFieldBlur('lastName')}
-              aria-invalid={errors.lastName ? 'true' : 'false'}
-              aria-describedby={errors.lastName ? 'assistant-lastName-error' : undefined}
-              className={getInputClasses(Boolean(errors.lastName))}
-            />
-            {errors.lastName && (
-              <p
-                id="assistant-lastName-error"
-                role="alert"
-                className="mt-1.5 text-xs font-medium text-[var(--color-error)]"
-              >
-                {formatError(errors.lastName)}
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* Row 2: Date of birth & Current city */}
+        {/* Row 1: Date of birth & Current city */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           <div className="min-w-0">
             <label

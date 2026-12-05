@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMyVerificationStatus } from '../../../hooks/verification/use-verification';
 import {
-  MOCK_APPLICATION_STATUS,
   ONBOARDING_PROGRESS,
   REVIEW_TIMELINE_STEPS,
 } from '../data/application-status-data';
@@ -31,7 +30,9 @@ export function useApplicationStatus({ onBackToLogin } = {}) {
     return {
       referenceId: latest.id ? `VR-${latest.id}` : '',
       statusKey: data?.isVerified ? 'approved' : latest.status === 'REJECTED' ? 'rejected' : 'in_review',
-      submittedChecklistIds: data ? MOCK_APPLICATION_STATUS.submittedChecklistIds : [],
+      submittedChecklistIds: Array.isArray(data?.submittedChecklistIds)
+        ? data.submittedChecklistIds
+        : [],
       status: latest.status || (data?.isVerified ? 'APPROVED' : data ? 'PENDING' : ''),
       isVerified: Boolean(data?.isVerified),
       rejectionReason: latest.rejectReason || latest.reason || latest.rejectionReason || '',

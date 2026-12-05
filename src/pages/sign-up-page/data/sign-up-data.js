@@ -40,15 +40,3 @@ export const INITIAL_SIGN_UP_VALUES = {
   password: '',
 };
 
-export const SOCIAL_PROVIDERS = [
-  {
-    id: 'google',
-    nameKey: 'social.googleName',
-    labelKey: 'social.googleLabel',
-  },
-  {
-    id: 'apple',
-    nameKey: 'social.appleName',
-    labelKey: 'social.appleLabel',
-  },
-];

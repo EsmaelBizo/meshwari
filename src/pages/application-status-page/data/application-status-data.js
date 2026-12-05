@@ -9,16 +9,6 @@ export const ONBOARDING_PROGRESS = {
   totalSteps: 6,
 };
 
-export const MOCK_APPLICATION_STATUS = {
-  referenceId: 'MSW-APP-2026-4821',
-  statusKey: 'in_review',
-  submittedChecklistIds: [
-    'personal-details',
-    'identity-docs',
-    'availability',
-  ],
-};
-
 export const REVIEW_TIMELINE_STEPS = [
   {
     id: 'submitted',

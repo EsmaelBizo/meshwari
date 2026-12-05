@@ -24,8 +24,6 @@ import { useAuthStore } from '../../../store/auth-store';
 import {
   INITIAL_ASSISTANT_PROFILE,
   INITIAL_NOTIFICATION_PREFERENCES,
-  INITIAL_SERVICE_PREFERENCES,
-  INITIAL_WORK_AREA,
 } from '../data/assistant-profile-data';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -41,6 +39,8 @@ function buildProfileFromApi(authUser, myProfile) {
     .filter(Boolean);
   const firstName = source.firstName || parts[0] || '';
   const lastName = source.lastName || parts.slice(1).join(' ') || '';
+  const ratingCount = Number(assistantProfile.ratingCount ?? 0);
+  const ratingAvg = Number(assistantProfile.ratingAvg);
 
   return {
     ...INITIAL_ASSISTANT_PROFILE,
@@ -48,7 +48,15 @@ function buildProfileFromApi(authUser, myProfile) {
     lastName,
     phone: source.phone || authUser?.phone || '',
     preferredLanguage: source.preferredLanguage || INITIAL_ASSISTANT_PROFILE.preferredLanguage,
-    city: assistantProfile.city || INITIAL_ASSISTANT_PROFILE.city,
+    city: assistantProfile.city || '',
+    roleLabelKey: assistantProfile.isVerified
+      ? 'assistant.profileDetails.verifiedAssistant'
+      : 'common:roles.assistant',
+    memberSince: source.createdAt
+      ? String(new Date(source.createdAt).getFullYear())
+      : '',
+    rating: ratingCount > 0 && Number.isFinite(ratingAvg) ? ratingAvg : null,
+    ratingCount,
   };
 }
 
@@ -153,7 +161,7 @@ export function useAssistantProfile() {
     const allCategories = categoriesQuery.data || [];
     const myServices = myServicesQuery.data || [];
     if (allCategories.length === 0) {
-      return INITIAL_SERVICE_PREFERENCES;
+      return [];
     }
     const activeIds = new Set(
       myServices.map((item) => Number(item.categoryId ?? item.id))
@@ -170,13 +178,7 @@ export function useAssistantProfile() {
   const workArea = useMemo(() => {
     if (workAreaOverride) return workAreaOverride;
     const apiWorkArea = myProfileQuery.data?.assistantProfile?.workArea;
-    if (apiWorkArea) {
-      return {
-        ...INITIAL_WORK_AREA,
-        primaryArea: apiWorkArea,
-      };
-    }
-    return INITIAL_WORK_AREA;
+    return { primaryArea: apiWorkArea || '' };
   }, [workAreaOverride, myProfileQuery.data]);
 
   const notifications = useMemo(() => {

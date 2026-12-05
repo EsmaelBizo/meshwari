@@ -4,7 +4,6 @@ import MascotLoader from '../../components/shared/mascot-loader/mascot-loader';
 import Reveal from '../../components/shared/reveal';
 import Button from '../../components/ui/button';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
-import SubmissionReviewModal from './components/submission-review-modal';
 import { useTaskCompletion } from './hooks/use-task-completion';
 import AssistantWorkspaceHeader from './sections/assistant-workspace-header/assistant-workspace-header';
 import CompletionChecklistSection from './sections/completion-checklist-section/completion-checklist-section';
@@ -33,7 +32,6 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
     proofPhoto,
     proofError,
     handleSelectProofFile,
-    useSampleProofPhoto,
     removeProofPhoto,
     notes,
     updateNotes,
@@ -54,11 +52,8 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
     unreadNotificationsCount,
     markAllNotificationsRead,
     submissionError,
-    isReviewModalOpen,
+    isSubmitting,
     requestSubmitReview,
-    closeReviewModal,
-    confirmDemoSubmission,
-    reopenForEditing,
   } = useTaskCompletion();
 
   return (
@@ -136,7 +131,6 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
                 taskCode={taskSummary.taskCode}
                 isSubmitted={isSubmitted}
                 submittedAt={submittedAt}
-                onReopenForEditing={reopenForEditing}
               />
             </Reveal>
 
@@ -157,7 +151,6 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
                       proofPhoto={proofPhoto}
                       error={proofError}
                       onSelectFile={handleSelectProofFile}
-                      onUseSample={useSampleProofPhoto}
                       onRemovePhoto={removeProofPhoto}
                       disabled={isSubmitted}
                     />
@@ -194,6 +187,7 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
                     totalStepsCount={steps.length}
                     hasProofPhoto={Boolean(proofPhoto)}
                     isSubmitted={isSubmitted}
+                    isSubmitting={isSubmitting}
                     submissionError={submissionError}
                     onRequestSubmit={requestSubmitReview}
                   />
@@ -204,20 +198,6 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
         )}
       </main>
 
-      {taskSummary && (
-        <SubmissionReviewModal
-          isOpen={isReviewModalOpen}
-          taskCode={taskSummary.taskCode}
-          completedStepsCount={completedStepsCount}
-          totalStepsCount={steps.length}
-          proofPhoto={proofPhoto}
-          notes={notes}
-          expenses={expenses}
-          totalExpenses={totalExpenses}
-          onClose={closeReviewModal}
-          onConfirm={confirmDemoSubmission}
-        />
-      )}
     </div>
   );
 }

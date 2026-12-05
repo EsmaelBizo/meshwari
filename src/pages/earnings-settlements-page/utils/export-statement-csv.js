@@ -9,8 +9,7 @@ function escapeCsvCell(value) {
 }
 
 /**
- * Generates and downloads a client-side CSV statement from local settlement data.
- * Purely frontend-only; no backend request is made.
+ * Generates and downloads a client-side CSV statement from API settlement data.
  */
 export function exportSettlementsToCsv(settlements = [], t) {
   const tr = (key, fallback) => (typeof t === 'function' ? t(key, { defaultValue: fallback }) : fallback);
@@ -38,7 +37,7 @@ export function exportSettlementsToCsv(settlements = [], t) {
     item.status === SETTLEMENT_STATUS.PAID
       ? tr('earningsSettlements.status.paid', 'Paid')
       : tr('earningsSettlements.status.pending', 'Pending'),
-    item.payoutReference,
+    item.method || '',
   ]);
 
   const csvLines = [
@@ -52,7 +51,7 @@ export function exportSettlementsToCsv(settlements = [], t) {
 
   const link = document.createElement('a');
   link.href = url;
-  link.setAttribute('download', 'meshwari-earnings-statement-sample.csv');
+  link.setAttribute('download', 'meshwari-earnings-statement.csv');
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

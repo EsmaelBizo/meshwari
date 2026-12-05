@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Map, Package, Pill, RefreshCw, ShoppingBag } from 'lucide-react';
-import { Button } from '../../../components/ui/button';
+import { Map, Package, Pill, ShoppingBag } from 'lucide-react';
 import { formatCurrency } from '../../../i18n/formatters';
 
 const ICON_MAP = {
@@ -20,7 +19,6 @@ export function AvailableOffersList({
   onSelectOffer,
   filterCategory,
   onChangeFilter,
-  onResetDemoOffers,
 }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
@@ -77,15 +75,6 @@ export function AvailableOffersList({
           <p className="mt-1 max-w-sm text-sm text-[var(--color-text-muted)]">
             {t('assistantDashboard.offers.emptyDescription')}
           </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={onResetDemoOffers}
-            className="mt-4"
-          >
-            <RefreshCw className="h-4 w-4" aria-hidden="true" />
-            {t('assistantDashboard.offers.resetDemo')}
-          </Button>
         </div>
       ) : (
         <div
@@ -159,7 +148,9 @@ export function AvailableOffersList({
                     dir="ltr"
                     className="font-display text-xl font-bold tabular-nums text-[var(--color-text-primary)] sm:text-2xl msw-ltr-isolate"
                   >
-                    {formatCurrency(offer.payout, { language })}
+                    {offer.payout == null
+                      ? '—'
+                      : formatCurrency(offer.payout, { language })}
                   </p>
                 </div>
 

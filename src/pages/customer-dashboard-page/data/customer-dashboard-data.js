@@ -4,48 +4,11 @@
  * with agreed backend API responses and React Query hooks during integration.
  */
 
-export const MOCK_CUSTOMER_PROFILE = {
-  id: 'cust-01',
-  displayName: 'Sara M.',
-  fullName: 'Sara Mansour',
-  initials: 'SM',
-  email: 'sara.mansour@example.com',
-  neighborhood: 'Al-Shahba District',
-  completedErrands: 12,
-};
-
 export const CUSTOMER_NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#customer-home' },
   { id: 'services', label: 'Services', href: '#errand-planner' },
   { id: 'bookings', label: 'My Bookings', href: '#my-bookings' },
   { id: 'support', label: 'Support', href: '#customer-footer' },
-];
-
-export const INITIAL_NOTIFICATIONS = [
-  {
-    id: 'notif-1',
-    title: 'Photo proof uploaded',
-    message: 'Kareem M. uploaded receipt and drop-off photos for your Pharmacy Run.',
-    timeAgo: '8m ago',
-    unread: true,
-    category: 'proof',
-  },
-  {
-    id: 'notif-2',
-    title: 'Assistant available nearby',
-    message: '3 ID-verified assistants are currently ready in your neighborhood.',
-    timeAgo: '32m ago',
-    unread: true,
-    category: 'availability',
-  },
-  {
-    id: 'notif-3',
-    title: 'Booking summary ready',
-    message: 'Your 2-hour grocery shopping summary is ready for review.',
-    timeAgo: '2h ago',
-    unread: true,
-    category: 'summary',
-  },
 ];
 
 export const ERRAND_PRESETS = [
@@ -103,42 +66,6 @@ export const DURATION_OPTIONS = [
     windowTitle: '4 Hours',
     maxStops: 'Up to 5 stops',
     summaryNote: 'Extended half-day window for complex multi-stop errands.',
-  },
-];
-
-export const VERIFIED_ASSISTANTS = [
-  {
-    id: 'asst-kareem',
-    name: 'Kareem M.',
-    initials: 'KM',
-    badgeLabel: 'ID Verified Assistant',
-    rating: '4.9',
-    completedTasks: 148,
-    specialty: 'Market & Pharmacy Runs',
-    statusNote: 'Photo Proof & Summary Ready',
-    responseTime: 'Typically responds in ~5 min',
-  },
-  {
-    id: 'asst-lina',
-    name: 'Lina H.',
-    initials: 'LH',
-    badgeLabel: 'ID Verified Assistant',
-    rating: '4.95',
-    completedTasks: 112,
-    specialty: 'Urgent Pickups & Document Runs',
-    statusNote: 'Live Check-in & Proof Ready',
-    responseTime: 'Typically responds in ~4 min',
-  },
-  {
-    id: 'asst-tariq',
-    name: 'Tariq S.',
-    initials: 'TS',
-    badgeLabel: 'ID Verified Assistant',
-    rating: '4.85',
-    completedTasks: 94,
-    specialty: 'Multi-Stop Grocery Shopping',
-    statusNote: 'Itemized Receipt Proof Ready',
-    responseTime: 'Typically responds in ~7 min',
   },
 ];
 

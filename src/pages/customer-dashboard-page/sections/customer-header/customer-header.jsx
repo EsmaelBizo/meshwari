@@ -38,12 +38,9 @@ export function CustomerHeader({
     setOpenMenu(null);
   };
 
-  const fullName = t('customerDashboard.header.profile.fullName', {
-    defaultValue: profile.fullName,
-  });
-  const neighborhood = t('customerDashboard.header.profile.neighborhood', {
-    defaultValue: profile.neighborhood,
-  });
+  const fullName =
+    profile.name || t('common:roles.client', { defaultValue: 'Customer' });
+  const neighborhood = profile.neighborhood || '';
 
   return (
     <header
@@ -143,10 +140,12 @@ export function CustomerHeader({
             <p className="truncate font-display text-sm font-bold text-[var(--color-text-primary)]">
               {fullName}
             </p>
-            <p className="flex items-center gap-1 truncate text-xs text-[var(--color-text-muted)]">
-              <MapPin className="h-3 w-3 shrink-0 text-[var(--color-primary-text)]" aria-hidden="true" />
-              {neighborhood}
-            </p>
+            {neighborhood && (
+              <p className="flex items-center gap-1 truncate text-xs text-[var(--color-text-muted)]">
+                <MapPin className="h-3 w-3 shrink-0 text-[var(--color-primary-text)]" aria-hidden="true" />
+                {neighborhood}
+              </p>
+            )}
           </div>
         </div>
 

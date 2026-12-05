@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { RotateCcw } from 'lucide-react';
+import Button from '../../../../components/ui/button';
+import { ROUTES } from '../../../../constants/route-name';
 import { formatDate, formatNumber } from '../../../../i18n/formatters';
 import SettlementStatusBadge from '../../components/settlement-status-badge';
 import { formatCurrency } from '../../data/earnings-settlements-data';
@@ -8,7 +10,6 @@ export function EarningsBreakdownSection({
   defaultBreakdown,
   selectedSettlement,
   onClearSelection,
-  onOpenSettings,
 }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
@@ -148,9 +149,7 @@ export function EarningsBreakdownSection({
                 >
                   <div className="min-w-0">
                     <p className="truncate font-medium text-[var(--color-text-primary)]">
-                      {t(`earningsSettlements.mock.tasks.${task.id}`, {
-                        defaultValue: task.title,
-                      })}
+                      {task.title}
                     </p>
                     <p dir="ltr" className="text-start text-[11px] text-[var(--color-text-subtle)] msw-ltr-isolate">
                       {task.id}
@@ -168,26 +167,18 @@ export function EarningsBreakdownSection({
           </div>
         )}
 
-        {/* Illustrative Figures Notice */}
-        <div className="mt-5 rounded-xl bg-[var(--color-primary-soft)] px-4 py-3.5">
-          <p className="text-xs font-semibold text-[var(--color-text-primary)]">
-            {t('earningsSettlements.breakdown.illustrativeTitle')}
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-            {t('earningsSettlements.breakdown.illustrativeDescription')}
-          </p>
-        </div>
       </div>
 
       {/* Action Footer */}
       <div className="mt-5">
-        <button
-          type="button"
-          onClick={onOpenSettings}
-          className="inline-flex min-h-[38px] cursor-pointer items-center justify-center rounded-xl border border-[var(--color-divider)] bg-[var(--color-surface)] px-4 py-2 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-hover-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+        <Button
+          to={ROUTES.ASSISTANT_PROFILE_SETTINGS}
+          variant="outline"
+          size="sm"
+          className="w-full"
         >
           {t('earningsSettlements.breakdown.viewSettings')}
-        </button>
+        </Button>
       </div>
     </aside>
   );

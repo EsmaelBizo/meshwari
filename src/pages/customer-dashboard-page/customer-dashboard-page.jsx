@@ -60,7 +60,7 @@ function mapDashboardAssistant(item, fallbackName = '') {
     hourlyRate: Number.isFinite(hourlyCents) ? centsToUnits(hourlyCents) : null,
     area: item.workArea || item.city || '',
     specialty: specialty || item.workArea || item.city || '',
-    isAvailable: Boolean(item.isAvailable ?? true),
+    isAvailable: Boolean(item.isAvailable),
     bio: item.bio || '',
   };
 }

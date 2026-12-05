@@ -47,11 +47,6 @@
         "profilePreferences": "Profile & Preferences",
         "helpSupport": "Help & Support",
         "signOutPreview": "Sign out (connected on integration)"
-      },
-      "profile": {
-        "displayName": "Sara M.",
-        "fullName": "Sara Mansour",
-        "neighborhood": "Al-Shahba District"
       }
     },
     "hero": {
@@ -980,8 +975,8 @@
       "title": "Earnings & Settlements",
       "subtitle": "Separate view of recorded earnings, amounts due for settlement, and paid-out funds.",
       "exportStatement": "Export Statement",
-      "exportNotice_one": "Downloaded sample CSV statement with {{count}} settlement (generated locally from illustrative data).",
-      "exportNotice_other": "Downloaded sample CSV statement with {{count}} settlements (generated locally from illustrative data).",
+      "exportNotice_one": "Downloaded CSV statement with {{count}} settlement.",
+      "exportNotice_other": "Downloaded CSV statement with {{count}} settlements.",
       "dismissExportAria": "Dismiss export confirmation"
     },
     "summary": {
@@ -991,7 +986,7 @@
       "duePending": "Due/Pending Settlement",
       "awaitingNextBatch": "Awaiting next payout batch",
       "paidOut": "Actually Paid Out",
-      "settledToBank": "Settled to bank {{account}}"
+      "paidOutDescription": "Paid-out earnings are reflected in your wallet history."
     },
     "history": {
       "heading": "Settlement history",
@@ -1033,26 +1028,11 @@
       "settlementTotal": "Settlement total",
       "totalEarnings": "Total earnings",
       "includedTasks": "Included tasks ({{count}})",
-      "illustrativeTitle": "Illustrative figures",
-      "illustrativeDescription": "Amounts and dates are sample data. Actual payout timing depends on the platform's settlement rules.",
-      "viewSettings": "View profile & payment settings"
+      "viewSettings": "View account settings"
     },
     "status": {
       "paid": "Paid",
       "pending": "Pending"
-    },
-    "payoutModal": {
-      "eyebrow": "Assistant Payout Account",
-      "title": "Profile & Payment Settings",
-      "closeAria": "Close payout settings dialog",
-      "primary": "Primary",
-      "accountHolder": "Account holder:",
-      "endingIn": "Ending in {{account}} · Currency: {{currency}}",
-      "settlementSchedule": "Settlement Schedule",
-      "nextScheduledBatch": "Next scheduled batch: {{date}}",
-      "previewNotice": "Read-only preview using sample account data. Bank account updates and payout verification will connect to the Profile & Settings page once integrated with the Meshwari application.",
-      "profileSettings": "Profile & Settings",
-      "done": "Done"
     },
     "csv": {
       "headers": {
@@ -1065,38 +1045,6 @@
         "netAmount": "Net Amount (USD)",
         "status": "Status",
         "payoutReference": "Payout Reference"
-      }
-    },
-    "mock": {
-      "payoutAccount": {
-        "accountHolder": "Sara M.",
-        "bankName": "Local Bank Transfer",
-        "payoutCadence": "Bi-weekly settlement batches (1st and 15th of each month)"
-      },
-      "payoutReferences": {
-        "pendingNextBatch": "Pending next batch",
-        "bankAccount": "Bank {{account}}"
-      },
-      "adjustmentNotes": {
-        "SET-1051": "Platform fee reconciliation ({{amount}})",
-        "SET-1048": "Receipt rounding correction ({{amount}})"
-      },
-      "tasks": {
-        "TSK-4821": "Document drop-off — Municipal Office",
-        "TSK-4816": "Pharmacy pickup & home delivery",
-        "TSK-4790": "Grocery & household essentials run",
-        "TSK-4784": "Express parcel collection",
-        "TSK-4779": "Clinic queue & paperwork assistance",
-        "TSK-4771": "Dry-cleaning pickup & drop-off",
-        "TSK-4745": "Airport luggage pickup & handoff",
-        "TSK-4738": "Office supplies & printing errand",
-        "TSK-4731": "Hardware store pickup",
-        "TSK-4725": "University transcript collection",
-        "TSK-4719": "Bakery & gift delivery",
-        "TSK-4698": "Weekly produce market shopping",
-        "TSK-4690": "Bank branch check deposit errand",
-        "TSK-4684": "Electronics repair drop-off",
-        "TSK-4677": "Prescription refill & delivery"
       }
     }
   },
@@ -1117,7 +1065,6 @@
       "title": "Amount due",
       "forTask": "For completed task",
       "finalAmount": "Final amount for this task",
-      "demoValue": "Demo value",
       "totalToPay": "Total to pay",
       "lineItemNotice": "Task purchases and the assistant's service fee are separate line items. The total shown is an example and should match the final amount from the booking.",
       "lineItems": {
@@ -1161,8 +1108,10 @@
         "submitCta": "Submit payment proof",
         "stepTitle": "Transfer to Meshwari's Sham Cash wallet",
         "stepSubtitle": "Use the account details configured by Meshwari.",
+        "destinationUnavailable": "Sham Cash payment details are not configured yet. Contact support; do not transfer money or submit payment proof until an official account number is provided.",
+        "trainingModeNotice": "Training mode: this wallet and QR code are simulated. Do not send real money.",
         "accountHolderLabel": "Account holder",
-        "accountHolderValue": "Meshwari Payments",
+        "accountHolderValue": "Meshwari Demo Wallet",
         "demoBadge": "Demo",
         "accountNumberLabel": "Sham Cash account number",
         "copyAccountAria": "Copy Sham Cash account number",

@@ -100,8 +100,8 @@ function mapAssistantFromApi(item) {
     hourlyRate,
     area,
     workArea: area,
-    verified: Boolean(item?.isVerified ?? true),
-    isOnline: Boolean(item?.isAvailable ?? true),
+    verified: Boolean(item?.isVerified),
+    isOnline: Boolean(item?.isAvailable),
     specialty,
     services: normalizedServices,
   };

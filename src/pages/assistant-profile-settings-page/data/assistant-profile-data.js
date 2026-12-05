@@ -1,7 +1,5 @@
 /**
- * Local mock data and static option definitions for AssistantProfileSettings.
- * Isolated from components per CONTRIBUTING.md Section 9 so it can be replaced
- * with TanStack React Query hooks backed by real API functions later.
+ * Static option definitions and empty-state defaults for assistant settings.
  */
 
 export const LANGUAGE_OPTIONS = [
@@ -41,18 +39,6 @@ export const AVATAR_THEMES = [
   },
 ];
 
-export const WEEKDAYS = [
-  { id: 'mon', shortKey: 'common:days.mon', fullKey: 'common:days.monday' },
-  { id: 'tue', shortKey: 'common:days.tue', fullKey: 'common:days.tuesday' },
-  { id: 'wed', shortKey: 'common:days.wed', fullKey: 'common:days.wednesday' },
-  { id: 'thu', shortKey: 'common:days.thu', fullKey: 'common:days.thursday' },
-  { id: 'fri', shortKey: 'common:days.fri', fullKey: 'common:days.friday' },
-  { id: 'sat', shortKey: 'common:days.sat', fullKey: 'common:days.saturday' },
-  { id: 'sun', shortKey: 'common:days.sun', fullKey: 'common:days.sunday' },
-];
-
-export const TRAVEL_DISTANCE_OPTIONS = [5, 10, 15, 25, 40];
-
 export const INITIAL_ASSISTANT_PROFILE = {
   firstName: '',
   lastName: '',
@@ -62,35 +48,10 @@ export const INITIAL_ASSISTANT_PROFILE = {
   city: '',
   avatarThemeId: 'mint',
   avatarImageUrl: null,
-  roleLabelKey: 'assistant.profileDetails.verifiedAssistant',
-  memberSince: '2024',
-  rating: 4.9,
-  ratingCount: 24,
-};
-
-export const INITIAL_SERVICE_PREFERENCES = [
-  {
-    id: 'shopping-assistance',
-    titleKey: 'assistant.services.items.shoppingAssistance.title',
-    descriptionKey: 'assistant.services.items.shoppingAssistance.description',
-    icon: 'shopping-bag',
-    enabled: true,
-  },
-  {
-    id: 'pickup-dropoff',
-    titleKey: 'assistant.services.items.pickupDropoff.title',
-    descriptionKey: 'assistant.services.items.pickupDropoff.description',
-    icon: 'package',
-    enabled: true,
-  },
-];
-
-export const INITIAL_WORK_AREA = {
-  days: ['mon', 'tue', 'wed', 'thu', 'fri'],
-  startTime: '09:00',
-  endTime: '18:00',
-  maxDistanceKm: 10,
-  primaryZone: 'Central District',
+  roleLabelKey: 'common:roles.assistant',
+  memberSince: '',
+  rating: null,
+  ratingCount: 0,
 };
 
 export const INITIAL_NOTIFICATION_PREFERENCES = [
@@ -128,24 +89,5 @@ export function getInitials(firstName = '', lastName = '') {
  * Formats a concise human-readable summary of work area and availability.
  */
 export function formatWorkAreaSummary(workArea, t) {
-  if (!workArea) return t('assistant.workArea.summary.notConfigured');
-  const activeDays = WEEKDAYS.filter((day) => workArea.days.includes(day.id));
-  let dayLabel = t('assistant.workArea.summary.noDaysSelected');
-  if (activeDays.length === 7) {
-    dayLabel = t('assistant.workArea.summary.everyDay');
-  } else if (
-    activeDays.length === 5 &&
-    ['mon', 'tue', 'wed', 'thu', 'fri'].every((d) => workArea.days.includes(d))
-  ) {
-    dayLabel = t('assistant.workArea.summary.weekdays');
-  } else if (activeDays.length > 0) {
-    dayLabel = activeDays.map((d) => t(d.shortKey)).join(', ');
-  }
-
-  return t('assistant.workArea.summary.format', {
-    days: dayLabel,
-    start: workArea.startTime,
-    end: workArea.endTime,
-    distance: t('assistant.workArea.summary.upToKm', { distance: workArea.maxDistanceKm }),
-  });
+  return workArea?.primaryArea?.trim() || t('assistant.workArea.summary.notConfigured');
 }

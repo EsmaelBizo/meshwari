@@ -10,18 +10,7 @@ import { useMyProfile } from '../../../hooks/users/use-my-profile';
 import { useMyWallet } from '../../../hooks/wallet/use-wallet';
 import { getPersonDisplayName } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatDate, formatTime } from '../../../i18n/formatters';
-
-const TASK_STATUS_KEY_MAP = {
-  PENDING: 'pending',
-  ACCEPTED: 'accepted',
-  ON_THE_WAY: 'onTheWay',
-  IN_PROGRESS: 'inProgress',
-  PENDING_CLIENT_REVIEW: 'pendingClientReview',
-  AWAITING_PAYMENT: 'awaitingPayment',
-  COMPLETED: 'completed',
-  CANCELLED: 'cancelled',
-  REJECTED: 'rejected',
-};
+import { getTaskStatusTranslationKey } from '../../../constants/task-status';
 
 function mapOfferFromTask(task, lang, t) {
   const clientName = getPersonDisplayName(task?.client, '') || t('common:roles.client');
@@ -32,14 +21,21 @@ function mapOfferFromTask(task, lang, t) {
       : catName.includes('pickup') || catName.includes('deliver') || catName.includes('package')
         ? 'package'
         : 'shopping';
-  const hours = Number(task.hours || 1);
-  const hourlyCents = Number(task.hourlyRate || 0);
-  const payout = centsToUnits(task.totalPrice || hours * hourlyCents);
+  const hours = Number(task.hours ?? 1);
+  const hourlyCents = Number(task.hourlyRate ?? task.category?.hourlyRate);
+  const totalPriceCents = Number(task.totalPrice);
+  const payoutCents =
+    Number.isFinite(totalPriceCents) && totalPriceCents > 0
+      ? totalPriceCents
+      : Number.isFinite(hourlyCents) && hourlyCents > 0
+        ? hours * hourlyCents
+        : null;
+  const payout = payoutCents == null ? null : centsToUnits(payoutCents);
   const schedule = task.scheduledAt
     ? `${formatDate(task.scheduledAt, { language: lang })} · ${formatTime(task.scheduledAt, { language: lang })}`
     : '—';
   const duration = `${hours} ${hours === 1 ? t('common:units.hour') : t('common:units.hours')}`;
-  const statusKey = TASK_STATUS_KEY_MAP[String(task.status || 'PENDING').toUpperCase()] || 'pending';
+  const statusKey = getTaskStatusTranslationKey(task.status);
 
   return {
     id: task.id,
@@ -60,7 +56,7 @@ function mapOfferFromTask(task, lang, t) {
     notes: '',
     hours,
     duration,
-    hourlyRate: centsToUnits(hourlyCents),
+    hourlyRate: Number.isFinite(hourlyCents) ? centsToUnits(hourlyCents) : null,
     estimatedEarnings: payout,
     payout,
     estimatedTip: 0,
@@ -100,7 +96,7 @@ export function useAssistantDashboard() {
   const [feedbackState, setFeedbackState] = useState(null);
 
   const isAvailable =
-    profileQuery.data?.assistantProfile?.isAvailable ?? true;
+    profileQuery.data?.assistantProfile?.isAvailable ?? false;
 
   const offers = useMemo(
     () => (pendingQuery.data?.items || []).map((task) => mapOfferFromTask(task, lang, t)),
@@ -159,12 +155,6 @@ export function useAssistantDashboard() {
     }
   }
 
-  function handleResetDemoOffers() {
-    pendingQuery.refetch();
-    setFilterCategory('all');
-    setFeedbackState(null);
-  }
-
   const feedbackBanner = feedbackState
     ? {
         type: feedbackState.type,
@@ -184,6 +174,7 @@ export function useAssistantDashboard() {
   return {
     activeNav,
     setActiveNav,
+    profile: profileQuery.data,
     offers,
     filteredOffers,
     selectedOffer,
@@ -193,9 +184,6 @@ export function useAssistantDashboard() {
     isAvailable,
     setIsAvailable,
     isLoadingOffers: pendingQuery.isLoading,
-    notifications: [],
-    unreadCount: 0,
-    handleMarkAllRead: () => {},
     metrics: {
       newOffersCount: offers.length,
       activeTasksCount: inProgressQuery.data?.total ?? inProgressQuery.data?.items?.length ?? 0,
@@ -207,6 +195,5 @@ export function useAssistantDashboard() {
     dismissFeedback: () => setFeedbackState(null),
     handleAcceptOffer,
     handleDeclineOffer,
-    handleResetDemoOffers,
   };
 }

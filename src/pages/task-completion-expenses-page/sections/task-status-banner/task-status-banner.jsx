@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Info, RotateCcw } from 'lucide-react';
+import { CheckCircle2, Info } from 'lucide-react';
 import StatusDot from '../../../../components/ui/status-dot';
 
 /**
@@ -10,7 +10,6 @@ export function TaskStatusBanner({
   taskCode,
   isSubmitted,
   submittedAt,
-  onReopenForEditing,
 }) {
   const { t } = useTranslation(['dashboard', 'common']);
   const statusLabel = isSubmitted
@@ -76,16 +75,6 @@ export function TaskStatusBanner({
             <span>{statusLabel}</span>
           </span>
 
-          {isSubmitted && onReopenForEditing && (
-            <button
-              type="button"
-              onClick={onReopenForEditing}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--meshwari-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--meshwari-pine)] transition-colors hover:border-[var(--meshwari-teal)] hover:text-[var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              {t('taskCompletion.banner.editDemo')}
-            </button>
-          )}
         </div>
       </div>
     </section>

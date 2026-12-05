@@ -142,5 +142,8 @@ export function getLocalizedApiErrorMessage(error, t, overrides = {}) {
   if (normalized.errors?.length) {
     return `${base} ${normalized.errors.join(' · ')}`;
   }
+  if (normalized.statusCode === 400 && normalized.serverMessage) {
+    return `${base} ${normalized.serverMessage}`;
+  }
   return base;
 }

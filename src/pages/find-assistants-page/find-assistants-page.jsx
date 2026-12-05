@@ -1,10 +1,9 @@
 import { useRef, useState } from 'react';
-import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { X } from 'lucide-react';
 import Reveal from '../../components/shared/reveal';
 import { formatNumber } from '../../i18n/formatters';
 import { useAssistantFilters } from './hooks/use-assistant-filters';
-import CustomerHeaderSection from './sections/customer-header-section/customer-header-section';
 import FiltersSection from './sections/filters-section/filters-section';
 import ResultsSection from './sections/results-section/results-section';
 import './find-assistants-page.css';
@@ -13,7 +12,6 @@ import './find-assistants-page.css';
  * FindAssistantsPage — Customer assistant discovery & filtering interface.
  */
 export function FindAssistantsPage({
-  showHeader = true,
   assistants = [],
   isLoading = false,
   onSelectAssistant,
@@ -71,8 +69,6 @@ export function FindAssistantsPage({
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
-      {showHeader && <CustomerHeaderSection onDemoNavigate={showTransientNotice} />}
-
       <main
         id="find-assistants-main"
         className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7"
@@ -87,7 +83,7 @@ export function FindAssistantsPage({
           </p>
         </Reveal>
 
-        {/* Optional lightweight status banner for demo navigation / filter confirmation */}
+        {/* Filter result feedback */}
         {notice && (
           <div
             role="status"

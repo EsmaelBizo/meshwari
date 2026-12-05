@@ -445,12 +445,6 @@
     "topBar": {
       "navLabel": "Customer navigation",
       "mobileNavLabel": "Mobile customer navigation",
-      "notifications": "Notifications",
-      "notificationsAria": "Notifications",
-      "notificationsAriaUnread": "Notifications, {{count}} unread",
-      "recentNotifications": "Recent notifications",
-      "markAllRead": "Mark all read",
-      "newBadge": "New",
       "accountMenuAria": "Account menu for {{name}}",
       "accountOptionsAria": "Account options",
       "customerAccount": "Customer account",
@@ -458,24 +452,7 @@
       "savedAssistants": "Saved Assistants",
       "accountSettings": "Account Settings",
       "openMenu": "Open navigation menu",
-      "closeMenu": "Close navigation menu",
-      "notificationsList": {
-        "notif-1": {
-          "title": "Assistant available today",
-          "description": "Maya Collins opened a 2:00 PM slot in Downtown.",
-          "time": "12m ago"
-        },
-        "notif-2": {
-          "title": "Previous booking completed",
-          "description": "Your pharmacy pickup receipt is ready to review.",
-          "time": "2h ago"
-        },
-        "notif-3": {
-          "title": "Welcome to Meshwari",
-          "description": "Explore verified local assistants for everyday errands.",
-          "time": "Yesterday"
-        }
-      }
+      "closeMenu": "Close navigation menu"
     },
     "overview": {
       "portraitAlt": "Portrait of {{name}}",
@@ -518,7 +495,7 @@
       "showingCount": "Showing {{visible}} of {{total}} matching reviews",
       "showingCountSingular": "Showing {{visible}} of {{total}} matching review",
       "showFewerReviews": "Show fewer reviews",
-      "viewAllSampleReviews": "View all sample reviews"
+      "viewAllReviews": "View all reviews"
     },
     "sidebar": {
       "ariaLabel": "Request assistant",

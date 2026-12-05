@@ -78,28 +78,34 @@ export function ProfileDetailsSection({
                 <StatusDot size="sm" />
                 <span>{t(savedProfile.roleLabelKey)}</span>
               </span>
-              <span aria-hidden="true" className="text-[var(--color-border)]">
-                &bull;
-              </span>
-              <span>
-                {t('assistant.profileDetails.memberSince', {
-                  year: savedProfile.memberSince,
-                })}
-              </span>
+              {savedProfile.memberSince && (
+                <>
+                  <span aria-hidden="true" className="text-[var(--color-border)]">
+                    &bull;
+                  </span>
+                  <span>
+                    {t('assistant.profileDetails.memberSince', {
+                      year: savedProfile.memberSince,
+                    })}
+                  </span>
+                </>
+              )}
             </div>
 
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-background-secondary)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-primary)]">
-              <Star
-                className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]"
-                aria-hidden="true"
-              />
-              <span>{savedProfile.rating.toFixed(1)}</span>
-              <span className="font-normal text-[var(--color-text-muted)]">
-                {t('assistant.profileDetails.ratingCount', {
-                  count: savedProfile.ratingCount,
-                })}
-              </span>
-            </div>
+            {savedProfile.rating !== null && savedProfile.ratingCount > 0 && (
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-background-secondary)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-primary)]">
+                <Star
+                  className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]"
+                  aria-hidden="true"
+                />
+                <span>{savedProfile.rating.toFixed(1)}</span>
+                <span className="font-normal text-[var(--color-text-muted)]">
+                  {t('assistant.profileDetails.ratingCount', {
+                    count: savedProfile.ratingCount,
+                  })}
+                </span>
+              </div>
+            )}
           </div>
         </div>
 

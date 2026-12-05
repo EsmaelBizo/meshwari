@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { REVIEW_COMMENT_MAX_LENGTH } from '../data/payment-complete-data';
 
@@ -13,15 +13,6 @@ export function usePaymentReview({ onSubmitReview, onSkipReview } = {}) {
   const [validationError, setValidationError] = useState('');
   const [reviewStatus, setReviewStatus] = useState('idle'); // 'idle' | 'submitting' | 'submitted' | 'skipped'
   const [submittedReview, setSubmittedReview] = useState(null);
-  const submitTimerRef = useRef(null);
-
-  useEffect(() => {
-    return () => {
-      if (submitTimerRef.current) {
-        window.clearTimeout(submitTimerRef.current);
-      }
-    };
-  }, []);
 
   const handleRatingChange = (nextRating) => {
     setRating(nextRating);
@@ -84,12 +75,9 @@ export function usePaymentReview({ onSubmitReview, onSkipReview } = {}) {
       }
     }
 
-    submitTimerRef.current = window.setTimeout(() => {
-      setSubmittedReview(payload);
-      setReviewStatus('submitted');
-    }, 350);
-
-    return true;
+    setReviewStatus('idle');
+    setValidationError(t('paymentComplete.review.errorSubmitFailed'));
+    return false;
   };
 
   const handleSkip = () => {

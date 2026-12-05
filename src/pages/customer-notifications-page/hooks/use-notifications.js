@@ -5,7 +5,48 @@ import {
   useMarkNotificationRead,
   useNotificationsList,
 } from '../../../hooks/notifications/use-notifications-api';
+import {
+  buildBookingPaymentRoute,
+  buildBookingTrackingRoute,
+  buildPaymentCompleteRoute,
+} from '../../../constants/route-name';
 import { formatDate } from '../../../i18n/formatters';
+
+const TASK_STATUSES = new Set([
+  'PENDING',
+  'ACCEPTED',
+  'ON_THE_WAY',
+  'IN_PROGRESS',
+  'PENDING_CLIENT_REVIEW',
+  'AWAITING_PAYMENT',
+  'COMPLETED',
+  'CANCELLED',
+  'REJECTED',
+]);
+
+function getTaskRoute(item) {
+  const taskId = item.taskId ?? item.data?.taskId ?? item.referenceId;
+  const cleanedTaskId = String(taskId ?? '').replace(/^MW-/i, '').trim();
+  if (!/^\d+$/.test(cleanedTaskId)) return null;
+
+  const candidateStatus = String(
+    item.taskStatus ?? item.data?.taskStatus ?? item.status ?? ''
+  ).toUpperCase();
+  const status = TASK_STATUSES.has(candidateStatus) ? candidateStatus : '';
+  const type = String(item.type || item.category || '').toLowerCase();
+  const bookingReference = `MW-${cleanedTaskId}`;
+
+  if (
+    status === 'AWAITING_PAYMENT' ||
+    (type.includes('payment') && !['COMPLETED', 'PAID'].includes(status))
+  ) {
+    return buildBookingPaymentRoute(bookingReference);
+  }
+  if (status === 'COMPLETED') {
+    return buildPaymentCompleteRoute(bookingReference);
+  }
+  return buildBookingTrackingRoute(bookingReference);
+}
 
 function mapApiNotification(item, lang) {
   const createdAt = item.createdAt ? new Date(item.createdAt) : new Date();
@@ -16,6 +57,14 @@ function mapApiNotification(item, lang) {
     : type.includes('offer')
       ? 'offers'
       : 'booking';
+  const explicitRoute = item.targetRoute || item.actionPath || item.data?.targetRoute;
+  const targetRoute =
+    typeof explicitRoute === 'string' &&
+    explicitRoute.startsWith('/') &&
+    !explicitRoute.startsWith('//') &&
+    !explicitRoute.includes('\\')
+      ? explicitRoute
+      : getTaskRoute(item);
 
   return {
     id: item.id,
@@ -28,6 +77,7 @@ function mapApiNotification(item, lang) {
     unread: item.readAt == null,
     referenceId: item.taskId ? `MW-${item.taskId}` : item.referenceId || '',
     detail: item.detail || {},
+    targetRoute,
     raw: item,
   };
 }
@@ -36,7 +86,7 @@ function mapApiNotification(item, lang) {
  * CustomerNotificationsPage hook connected to GET /notifications,
  * PATCH /notifications/:id/read, and PATCH /notifications/read-all.
  */
-export function useNotifications() {
+export function useNotifications({ onNavigateToRoute } = {}) {
   const { t, i18n } = useTranslation('dashboard');
   const lang = i18n.resolvedLanguage || i18n.language;
 
@@ -48,7 +98,6 @@ export function useNotifications() {
   const [activeTab, setActiveTab] = useState('all');
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedNotificationId, setSelectedNotificationId] = useState(null);
-  const [confirmedOfferIds, setConfirmedOfferIds] = useState([]);
   const [feedback, setFeedback] = useState(null);
 
   const feedbackTimerRef = useRef(null);
@@ -179,17 +228,17 @@ export function useNotifications() {
       if (notification?.unread) {
         markReadMutation.mutate(notification.id);
       }
+      if (notification?.targetRoute && typeof onNavigateToRoute === 'function') {
+        onNavigateToRoute(notification.targetRoute);
+        return;
+      }
       setSelectedNotificationId(notification?.id ?? null);
     },
-    [markReadMutation]
+    [markReadMutation, onNavigateToRoute]
   );
 
   const closeNotificationDetail = useCallback(() => {
     setSelectedNotificationId(null);
-  }, []);
-
-  const confirmAssistantOffer = useCallback((id) => {
-    setConfirmedOfferIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
   }, []);
 
   const resetFilters = useCallback(() => {
@@ -213,7 +262,6 @@ export function useNotifications() {
     setActiveCategory,
     hasActiveFilters,
     selectedNotification,
-    confirmedOfferIds,
     feedback,
     dismissFeedback: () => setFeedback(null),
     openNotification,
@@ -222,7 +270,6 @@ export function useNotifications() {
     toggleReadStatus,
     markAllAsRead,
     undoMarkAllRead,
-    confirmAssistantOffer,
     resetFilters,
   };
 }

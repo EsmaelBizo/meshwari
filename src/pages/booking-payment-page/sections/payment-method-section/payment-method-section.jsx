@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Clock, RotateCcw, Wallet } from 'lucide-react';
+import { CheckCircle2, Clock, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Badge from '../../../../components/ui/badge';
 import Button from '../../../../components/ui/button';
@@ -14,7 +14,6 @@ export function PaymentMethodSection({
   booking,
   onPaymentSubmitted,
   onPayLater,
-  onViewConfirmation,
 }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const submitPaymentMutation = useSubmitTaskPaymentProof(booking?.taskId);
@@ -23,6 +22,8 @@ export function PaymentMethodSection({
   const [receiptError, setReceiptError] = useState('');
   const [transferReference, setTransferReference] = useState('');
   const [submission, setSubmission] = useState(null);
+  const accountNumber = String(booking?.shamCashWallet?.accountNumber || '').trim();
+  const hasPaymentAccount = Boolean(accountNumber) && accountNumber !== '—';
 
   const formatLocalTime = () => {
     try {
@@ -64,10 +65,10 @@ export function PaymentMethodSection({
         transferReference: transferReference.trim() || null,
         submittedAt: formatLocalTime(),
         status: created?.status || 'PENDING',
-        isDemo: false,
+        isDemo: Boolean(booking?.shamCashWallet?.isDemoAccount),
       };
       setSubmission(payload);
-      onPaymentSubmitted?.(payload);
+      onPaymentSubmitted?.(payload, booking);
     } catch (error) {
       setReceiptError(getLocalizedApiErrorMessage(error, t));
     }
@@ -133,30 +134,10 @@ export function PaymentMethodSection({
         </dl>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setSubmission(null)}
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{t('bookingPayment.submission.editSubmission')}</span>
-          </Button>
-
           <div className="flex flex-wrap items-center gap-2.5">
             {onPayLater && (
               <Button type="button" variant="outline" size="md" onClick={onPayLater}>
                 {t('bookingPayment.actions.backToBookings')}
-              </Button>
-            )}
-            {onViewConfirmation && (
-              <Button
-                type="button"
-                variant="primary"
-                size="md"
-                onClick={() => onViewConfirmation(booking)}
-              >
-                {t('bookingPayment.actions.viewConfirmation')}
               </Button>
             )}
           </div>
@@ -189,6 +170,7 @@ export function PaymentMethodSection({
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-6">
         <ShamCashPanel
           booking={booking}
+          hasPaymentAccount={hasPaymentAccount}
           receiptFile={receiptFile}
           receiptError={receiptError}
           transferReference={transferReference}
@@ -211,7 +193,7 @@ export function PaymentMethodSection({
             variant="primary"
             size="lg"
             loading={submitPaymentMutation.isPending}
-            disabled={submitPaymentMutation.isPending}
+            disabled={submitPaymentMutation.isPending || !hasPaymentAccount}
             className="sm:ms-auto"
           >
             {t('bookingPayment.actions.submitProof')}

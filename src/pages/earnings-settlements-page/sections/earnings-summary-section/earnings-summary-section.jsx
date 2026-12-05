@@ -1,19 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Clock, ReceiptText } from 'lucide-react';
-import { formatDate } from '../../../../i18n/formatters';
 import { formatCurrency } from '../../data/earnings-settlements-data';
 
-export function EarningsSummarySection({ summary, payoutAccount }) {
+export function EarningsSummarySection({ summary }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
-
-  const nextPayoutDate = payoutAccount.nextPayoutIsoDate
-    ? formatDate(payoutAccount.nextPayoutIsoDate, {
-        language,
-        month: 'short',
-        day: 'numeric',
-      })
-    : payoutAccount.nextPayoutDate;
 
   return (
     <section
@@ -71,9 +62,6 @@ export function EarningsSummarySection({ summary, payoutAccount }) {
           <p className="text-xs leading-relaxed text-[var(--color-earnings-card-lime-ink)]/90 sm:text-[13px]">
             {t('earningsSettlements.summary.awaitingNextBatch')}
           </p>
-          <span className="inline-flex items-center rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-[#182e2c] shadow-[var(--shadow-xs)]">
-            {nextPayoutDate}
-          </span>
         </div>
       </article>
 
@@ -99,9 +87,7 @@ export function EarningsSummarySection({ summary, payoutAccount }) {
         </p>
 
         <p className="mt-4 text-xs leading-relaxed text-[var(--color-earnings-card-muted)] sm:text-[13px]">
-          {t('earningsSettlements.summary.settledToBank', {
-            account: payoutAccount.maskedAccount,
-          })}
+          {t('earningsSettlements.summary.paidOutDescription')}
         </p>
       </article>
     </section>

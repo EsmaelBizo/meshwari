@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import Reveal from '../../components/shared/reveal';
-import { DEFAULT_PAYMENT_RECEIPT } from './data/payment-complete-data';
 import { usePaymentReview } from './hooks/use-payment-review';
 import PaymentStatusBanner from './sections/payment-status-banner/payment-status-banner';
 import ReceiptSummarySection from './sections/receipt-summary-section/receipt-summary-section';
@@ -17,7 +16,7 @@ import {
  */
 export function PaymentCompletePage({
   bookingId,
-  receipt = DEFAULT_PAYMENT_RECEIPT,
+  receipt = null,
   isLoading = false,
   error = null,
   onRetry,

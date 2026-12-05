@@ -31,7 +31,13 @@ export function useTaskCompletion() {
 
   const activeTasksQuery = useTasks({ status: 'IN_PROGRESS', page: 1, limit: 5 });
   const activeTask = activeTasksQuery.data?.items?.[0] || null;
-  const taskId = activeTask?.id || null;
+  const pendingReviewTasksQuery = useTasks(
+    { status: 'PENDING_CLIENT_REVIEW', page: 1, limit: 5 },
+    { enabled: !activeTask }
+  );
+  const pendingReviewTask = pendingReviewTasksQuery.data?.items?.[0] || null;
+  const selectedTask = activeTask || pendingReviewTask;
+  const taskId = selectedTask?.id || null;
 
   const stepsQuery = useTaskSteps(taskId);
   const expensesQuery = useTaskExpenses(taskId);
@@ -51,9 +57,9 @@ export function useTaskCompletion() {
   const [expenseErrorKey, setExpenseErrorKey] = useState('');
 
   // Submission review & feedback state
-  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [submissionErrorState, setSubmissionErrorState] = useState(null);
   const [submittedDate, setSubmittedDate] = useState(null);
+  const [submittedTaskSummary, setSubmittedTaskSummary] = useState(null);
 
   const createdUrlsRef = useRef([]);
 
@@ -75,25 +81,34 @@ export function useTaskCompletion() {
   }, []);
 
   const taskSummary = useMemo(() => {
-    if (!activeTask) return null;
-    const clientName = getPersonDisplayName(activeTask.client, '');
+    const sourceTask = submittedTaskSummary || selectedTask;
+    if (!sourceTask) return null;
+    const clientName = getPersonDisplayName(sourceTask.client, '');
+    const taskHourlyRateCents = Number(sourceTask.hourlyRate);
+    const categoryHourlyRateCents = Number(sourceTask.category?.hourlyRate);
+    const hourlyRateCents =
+      Number.isFinite(taskHourlyRateCents) && taskHourlyRateCents > 0
+        ? taskHourlyRateCents
+        : Number.isFinite(categoryHourlyRateCents) && categoryHourlyRateCents > 0
+          ? categoryHourlyRateCents
+          : 0;
     return {
-      id: activeTask.id,
-      taskCode: `MW-${activeTask.id}`,
+      id: sourceTask.id,
+      taskCode: `MW-${sourceTask.id}`,
       title:
-        activeTask.category?.name ||
-        activeTask.description ||
-        t('common:taskFallbackTitle', { id: activeTask.id }),
+        sourceTask.category?.name ||
+        sourceTask.description ||
+        t('common:taskFallbackTitle', { id: sourceTask.id }),
       clientName,
-      address: activeTask.address || '—',
-      scheduledDate: activeTask.scheduledAt
-        ? formatDate(activeTask.scheduledAt, { language })
+      address: sourceTask.address || '—',
+      scheduledDate: sourceTask.scheduledAt
+        ? formatDate(sourceTask.scheduledAt, { language })
         : '—',
-      hourlyRate: centsToUnits(activeTask.hourlyRate ?? 0),
-      hours: Number(activeTask.hours ?? 1),
-      status: String(activeTask.status || 'IN_PROGRESS').toLowerCase(),
+      hourlyRate: centsToUnits(hourlyRateCents),
+      hours: Number(sourceTask.hours ?? 1),
+      status: String(sourceTask.status || 'IN_PROGRESS').toLowerCase(),
     };
-  }, [activeTask, language, t]);
+  }, [language, selectedTask, submittedTaskSummary, t]);
 
   const taskStatus = taskSummary?.status || 'none';
   const isSubmitted = taskStatus === 'pending_client_review' || Boolean(submittedDate);
@@ -163,17 +178,12 @@ export function useTaskCompletion() {
         name: file.name,
         size: file.size,
         previewUrl,
-        isSample: false,
       });
       setProofErrorKey('');
       setSubmissionErrorState(null);
     },
     [isSubmitted, registerObjectUrl]
   );
-
-  const useSampleProofPhoto = useCallback(() => {
-    setProofErrorKey('errorMissing');
-  }, []);
 
   const removeProofPhoto = useCallback(() => {
     if (isSubmitted) return;
@@ -265,7 +275,22 @@ export function useTaskCompletion() {
     // Backend does not expose expense deletion once logged
   }, []);
 
-  const requestSubmitReview = useCallback(() => {
+  const submitCompletion = useCallback(async () => {
+    if (!taskId || !proofPhoto?.file) return;
+    try {
+      await uploadProofsMutation.mutateAsync([proofPhoto.file]);
+      await completeTaskMutation.mutateAsync({
+        report: notes.trim() || t('activeTask.statuses.completed.label'),
+      });
+      setSubmittedTaskSummary(selectedTask);
+      setSubmittedDate(new Date());
+      setSubmissionErrorState(null);
+    } catch {
+      setSubmissionErrorState({ key: 'submitFailed', count: 0 });
+    }
+  }, [completeTaskMutation, notes, proofPhoto, selectedTask, t, taskId, uploadProofsMutation]);
+
+  const requestSubmitReview = useCallback(async () => {
     if (isSubmitted) return;
 
     const remaining = steps.length - completedStepsCount;
@@ -286,31 +311,15 @@ export function useTaskCompletion() {
     }
 
     setSubmissionErrorState(null);
-    setIsReviewModalOpen(true);
-  }, [allStepsCompleted, completedStepsCount, isSubmitted, proofPhoto, steps.length]);
-
-  const closeReviewModal = useCallback(() => {
-    setIsReviewModalOpen(false);
-  }, []);
-
-  const confirmDemoSubmission = useCallback(async () => {
-    if (!taskId || !proofPhoto?.file) return;
-    try {
-      await uploadProofsMutation.mutateAsync([proofPhoto.file]);
-      await completeTaskMutation.mutateAsync({
-        report: notes.trim() || t('activeTask.statuses.completed.label'),
-      });
-      setSubmittedDate(new Date());
-      setIsReviewModalOpen(false);
-      setSubmissionErrorState(null);
-    } catch {
-      setSubmissionErrorState({ key: 'submitFailed', count: 0 });
-    }
-  }, [completeTaskMutation, notes, proofPhoto, t, taskId, uploadProofsMutation]);
-
-  const reopenForEditing = useCallback(() => {
-    setSubmissionErrorState(null);
-  }, []);
+    await submitCompletion();
+  }, [
+    allStepsCompleted,
+    completedStepsCount,
+    isSubmitted,
+    proofPhoto,
+    steps.length,
+    submitCompletion,
+  ]);
 
   const proofError = proofErrorKey ? t(`taskCompletion.proof.${proofErrorKey}`) : '';
   const expenseError = expenseErrorKey
@@ -329,9 +338,12 @@ export function useTaskCompletion() {
     : null;
 
   return {
-    isLoading: activeTasksQuery.isLoading,
-    error: activeTasksQuery.error,
-    refetch: activeTasksQuery.refetch,
+    isLoading: activeTasksQuery.isLoading || pendingReviewTasksQuery.isLoading,
+    error: activeTasksQuery.error || pendingReviewTasksQuery.error,
+    refetch: () => {
+      activeTasksQuery.refetch();
+      pendingReviewTasksQuery.refetch();
+    },
     taskSummary,
     taskStatus,
     isSubmitted,
@@ -345,7 +357,6 @@ export function useTaskCompletion() {
     proofPhoto,
     proofError,
     handleSelectProofFile,
-    useSampleProofPhoto,
     removeProofPhoto,
     notes,
     updateNotes,
@@ -368,11 +379,7 @@ export function useTaskCompletion() {
     markAllNotificationsRead: () => {},
     isReadyToSubmit,
     submissionError,
-    isReviewModalOpen,
     requestSubmitReview,
-    closeReviewModal,
-    confirmDemoSubmission,
-    reopenForEditing,
   };
 }
 

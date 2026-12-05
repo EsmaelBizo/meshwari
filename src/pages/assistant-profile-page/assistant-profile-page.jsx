@@ -5,7 +5,6 @@ import Reveal from '../../components/shared/reveal';
 import CustomerTopBar from './components/customer-top-bar';
 import MobileRequestBar from './components/mobile-request-bar';
 import RequestPreviewModal from './components/request-preview-modal';
-import { ASSISTANT_PROFILE_MOCK } from './data/assistant-profile-data';
 import ProfileOverviewSection from './sections/profile-overview-section/profile-overview-section';
 import RatingsReviewsSection from './sections/ratings-reviews-section/ratings-reviews-section';
 import RequestSidebarSection from './sections/request-sidebar-section/request-sidebar-section';
@@ -14,7 +13,7 @@ import RequestSidebarSection from './sections/request-sidebar-section/request-si
  * Customer-facing Assistant Profile Page ("Get to know your assistant").
  */
 export function AssistantProfilePage({
-  assistant = ASSISTANT_PROFILE_MOCK,
+  assistant = null,
   withHeader = true,
   onRequestAssistant,
   onBack,
@@ -25,6 +24,16 @@ export function AssistantProfilePage({
   const [isSaved, setIsSaved] = useState(false);
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [supportNotice, setSupportNotice] = useState(false);
+
+  if (!assistant) {
+    return (
+      <div className="msw-container py-16 text-center text-sm text-[var(--color-text-muted)]">
+        {t('assistantProfile.unavailable', {
+          defaultValue: 'Assistant profile is unavailable.',
+        })}
+      </div>
+    );
+  }
 
   const selectedService = (assistant.services || []).find(
     (service) => service.id === selectedServiceId

@@ -1,5 +1,4 @@
 import { Check, Package, ShoppingCart } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 
 const SERVICE_ICONS = {
   'shopping-cart': ShoppingCart,
@@ -15,17 +14,8 @@ const ICON_ACCENT_STYLES = {
  * Interactive service card inside the assistant's "Services & skills" section.
  */
 export function ServiceCard({ service, isSelected = false, onSelect }) {
-  const { t } = useTranslation(['services', 'common']);
   const Icon = SERVICE_ICONS[service.icon] || ShoppingCart;
   const iconTone = ICON_ACCENT_STYLES[service.accent] || ICON_ACCENT_STYLES.teal;
-
-  const title = t(`assistantProfile.mockData.services.${service.id}.title`, {
-    defaultValue: service.title,
-  });
-  const description = t(
-    `assistantProfile.mockData.services.${service.id}.description`,
-    { defaultValue: service.description }
-  );
 
   return (
     <button
@@ -47,10 +37,10 @@ export function ServiceCard({ service, isSelected = false, onSelect }) {
 
       <div className="min-w-0 flex-1 pe-5">
         <h3 className="font-display text-sm font-semibold text-[var(--color-text-primary)] sm:text-[15px]">
-          {title}
+          {service.title}
         </h3>
         <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)] sm:text-[13px]">
-          {description}
+          {service.description}
         </p>
       </div>
 

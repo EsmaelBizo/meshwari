@@ -1,4 +1,4 @@
-import { RotateCcw, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Reveal from '../../components/shared/reveal';
 import { useReducedMotion } from '../../hooks/use-reduced-motion';
@@ -27,17 +27,19 @@ export function CustomerNotificationsPage({ onNavigateToRoute }) {
     setActiveCategory,
     hasActiveFilters,
     selectedNotification,
-    confirmedOfferIds,
     feedback,
     toggleReadStatus,
     markAllAsRead,
-    undoLastAction,
     dismissFeedback,
-    openNotificationDetail,
     closeNotificationDetail,
-    confirmDemoAction,
+    openNotification,
     resetFilters,
-  } = useNotifications();
+  } = useNotifications({ onNavigateToRoute });
+
+  const handleOpenNotification = (id) => {
+    const notification = filteredNotifications.find((item) => item.id === id);
+    if (notification) openNotification(notification);
+  };
 
   const handleBackToTop = () => {
     window.scrollTo({
@@ -71,8 +73,7 @@ export function CustomerNotificationsPage({ onNavigateToRoute }) {
               activeCategory={activeCategory}
               onCategoryChange={setActiveCategory}
               hasActiveFilters={hasActiveFilters}
-              confirmedOfferIds={confirmedOfferIds}
-              onOpenDetail={openNotificationDetail}
+              onOpenDetail={handleOpenNotification}
               onToggleRead={toggleReadStatus}
               onResetFilters={resetFilters}
               onBackToTop={handleBackToTop}
@@ -83,14 +84,7 @@ export function CustomerNotificationsPage({ onNavigateToRoute }) {
 
       <NotificationDetailDrawer
         notification={selectedNotification}
-        isOfferConfirmed={
-          selectedNotification
-            ? confirmedOfferIds.includes(selectedNotification.id)
-            : false
-        }
         onClose={closeNotificationDetail}
-        onConfirmDemoAction={confirmDemoAction}
-        onNavigateToRoute={onNavigateToRoute}
       />
 
       {/* Accessible Live Feedback Toast with Undo */}
@@ -102,16 +96,6 @@ export function CustomerNotificationsPage({ onNavigateToRoute }) {
         >
           <p className="leading-snug">{feedback.message}</p>
           <div className="flex shrink-0 items-center gap-1.5">
-            {feedback.allowUndo && (
-              <button
-                type="button"
-                onClick={undoLastAction}
-                className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-[var(--color-accent)] transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] cursor-pointer"
-              >
-                <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                <span>{t('customerNotifications.toast.undo')}</span>
-              </button>
-            )}
             <button
               type="button"
               onClick={dismissFeedback}

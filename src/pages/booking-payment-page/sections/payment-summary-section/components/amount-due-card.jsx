@@ -50,9 +50,6 @@ export function AmountDueCard({ booking, className = '' }) {
         </p>
         <p className="mt-2 text-xs text-[var(--color-text-muted)]">
           {t('dashboard:bookingPayment.amountDue.finalAmount')}
-          {booking.isDemoValue
-            ? ` · ${t('dashboard:bookingPayment.amountDue.demoValue')}`
-            : ''}
         </p>
       </div>
 

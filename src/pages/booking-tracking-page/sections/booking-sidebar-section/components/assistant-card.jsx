@@ -17,15 +17,11 @@ export function AssistantCard({ assistant, onViewProfile, onOpenChat }) {
   const language = i18n.resolvedLanguage || i18n.language;
 
   const assistantName = assistant?.name || '';
-  const assistantArea = t('bookingTracking.sidebar.assistant.area', {
-    defaultValue: assistant.area,
-  });
+  const assistantArea = assistant.area || '';
   const assistantBadge = t('bookingTracking.sidebar.assistant.badge', {
     defaultValue: assistant.badge,
   });
-  const assistantBio = t('bookingTracking.sidebar.assistant.bio', {
-    defaultValue: assistant.bio,
-  });
+  const assistantBio = assistant.bio || '';
   const localizedSpecialties = assistant.specialties.map((specialty) => {
     const key = SPECIALTY_KEY_MAP[specialty];
     return key
@@ -70,9 +66,11 @@ export function AssistantCard({ assistant, onViewProfile, onOpenChat }) {
           <h3 className="font-display text-base font-bold text-[var(--color-text-primary)]">
             {assistantName}
           </h3>
-          <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
-            {assistantArea} · {localizedSpecialties.join(' & ')}
-          </p>
+          {(assistantArea || localizedSpecialties.length > 0) && (
+            <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+              {[assistantArea, localizedSpecialties.join(' & ')].filter(Boolean).join(' · ')}
+            </p>
+          )}
 
           <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-primary-text)]">
             <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
@@ -101,9 +99,11 @@ export function AssistantCard({ assistant, onViewProfile, onOpenChat }) {
         </span>
       </div>
 
-      <p className="mt-4 border-t border-[var(--color-divider)] pt-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-        {assistantBio}
-      </p>
+      {assistantBio && (
+        <p className="mt-4 border-t border-[var(--color-divider)] pt-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+          {assistantBio}
+        </p>
+      )}
 
       <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <Button

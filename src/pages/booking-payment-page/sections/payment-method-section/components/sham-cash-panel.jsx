@@ -8,6 +8,7 @@ import ReceiptUploadField from './receipt-upload-field';
 
 export function ShamCashPanel({
   booking,
+  hasPaymentAccount,
   receiptFile,
   receiptError,
   transferReference,
@@ -44,14 +45,35 @@ export function ShamCashPanel({
     ? t(booking.shamCashWallet.accountHolderKey)
     : booking.shamCashWallet.accountHolder;
 
+  if (!hasPaymentAccount) {
+    return (
+      <div
+        role="status"
+        className="mt-4 flex items-start gap-3 rounded-xl border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-4 text-sm text-[var(--color-text-primary)]"
+      >
+        <Info className="mt-0.5 h-5 w-5 shrink-0 text-[var(--color-warning)]" aria-hidden="true" />
+        <p>{t('bookingPayment.methods.shamCash.destinationUnavailable')}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-4 space-y-5 rounded-2xl border border-[var(--color-divider)] bg-[var(--color-background-secondary)] p-4 sm:p-5">
+      {booking.shamCashWallet.isDemoAccount && (
+        <div
+          role="note"
+          className="rounded-xl border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-3.5 text-sm text-[var(--color-text-primary)]"
+        >
+          {t('bookingPayment.methods.shamCash.trainingModeNotice')}
+        </div>
+      )}
+
       {/* Step 1 header */}
       <div className="flex items-start gap-3">
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-xs font-bold text-[var(--color-primary-text)] msw-num">
           1
         </span>
-        <div>
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[minmax(0,1fr)_168px]">
           <h3 className="msw-subheading text-[15px] font-bold text-[var(--color-text-primary)]">
             {t('bookingPayment.methods.shamCash.stepTitle')}
           </h3>
@@ -61,8 +83,7 @@ export function ShamCashPanel({
         </div>
       </div>
 
-      {/* Wallet account details + QR preview */}
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[minmax(0,1fr)_168px]">
+      <div>
         <div className="flex flex-col justify-between rounded-xl border border-[var(--color-divider)] bg-[var(--color-surface)] p-4">
           <div className="pb-3.5">
             <p className="msw-eyebrow text-[11px] font-semibold uppercase tracking-[var(--tracking-eyebrow)] text-[var(--color-text-subtle)]">
@@ -115,9 +136,8 @@ export function ShamCashPanel({
               </button>
             </div>
           </div>
+          <QrPreviewCard />
         </div>
-
-        <QrPreviewCard />
       </div>
 
       {/* Numbered transfer steps */}

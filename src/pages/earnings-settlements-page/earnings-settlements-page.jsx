@@ -8,8 +8,6 @@ import {
   useWalletTransactions,
 } from '../../hooks/wallet/use-wallet';
 import { centsToUnits, formatDate } from '../../i18n/formatters';
-import PayoutSettingsModal from './components/payout-settings-modal';
-import { PAYOUT_ACCOUNT } from './data/earnings-settlements-data';
 import EarningsBreakdownSection from './sections/earnings-breakdown-section/earnings-breakdown-section';
 import EarningsHeaderSection from './sections/earnings-header-section/earnings-header-section';
 import EarningsSummarySection from './sections/earnings-summary-section/earnings-summary-section';
@@ -33,7 +31,6 @@ export function EarningsSettlementsPage() {
   const requestSettlementMutation = useRequestSettlement();
 
   const [selectedSettlementId, setSelectedSettlementId] = useState(null);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [exportedCount, setExportedCount] = useState(null);
 
   const settlements = useMemo(() => {
@@ -134,7 +131,6 @@ export function EarningsSettlementsPage() {
         <div className="mt-6">
           <EarningsSummarySection
             summary={summary}
-            payoutAccount={PAYOUT_ACCOUNT}
             onRequestSettlement={
               summary.balanceCents > 0
                 ? () => requestSettlementMutation.mutate(summary.balanceCents)
@@ -161,17 +157,11 @@ export function EarningsSettlementsPage() {
               defaultBreakdown={breakdown}
               selectedSettlement={selectedSettlement}
               onClearSelection={() => setSelectedSettlementId(null)}
-              onOpenSettings={() => setIsSettingsOpen(true)}
             />
           </div>
         </Reveal>
       </div>
 
-      <PayoutSettingsModal
-        isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
-        payoutAccount={PAYOUT_ACCOUNT}
-      />
     </div>
   );
 }

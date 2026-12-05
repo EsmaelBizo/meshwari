@@ -10,8 +10,8 @@ import {
 } from 'react-router-dom';
 import {
   buildAssistantProfileRoute,
+  buildBookingPaymentRoute,
   buildBookingTrackingRoute,
-  buildPaymentCompleteRoute,
   ROUTES,
 } from '../constants/route-name';
 import MascotLoader from '../components/shared/mascot-loader/mascot-loader';
@@ -185,8 +185,8 @@ function mapAssistantCard(item, fallbackName = '') {
     availableToday: Boolean(item.isAvailable),
     availabilityKey: item.isAvailable ? 'available' : 'unavailable',
     availabilityLabel: '',
-    isAvailable: Boolean(item.isAvailable ?? true),
-    verified: Boolean(item.isVerified ?? true),
+    isAvailable: Boolean(item.isAvailable),
+    verified: Boolean(item.isVerified),
     bio: item.bio || '',
     services: serviceRows
       .map((service) => String(service?.category?.id ?? service?.id ?? service))
@@ -384,7 +384,6 @@ function FindAssistantsRoute() {
   return (
     <>
       <FindAssistantsPage
-        showHeader={false}
         assistants={liveAssistants}
         isLoading={assistantsQuery.isLoading}
         onSelectAssistant={(assistant) => {
@@ -565,8 +564,8 @@ function BookingPaymentRoute() {
     <BookingPaymentPage
       bookingId={bookingId}
       onPayLater={() => navigate(ROUTES.CUSTOMER_BOOKINGS)}
-      onViewConfirmation={(booking) =>
-        navigate(buildPaymentCompleteRoute(booking?.bookingReference || bookingId || ''))
+      onPaymentSubmitted={(_payment, booking) =>
+        navigate(buildBookingTrackingRoute(booking?.bookingReference || bookingId || ''))
       }
     />
   );
@@ -585,14 +584,46 @@ function PaymentCompleteRoute() {
     const task = taskQuery.data;
     if (!task) return undefined;
     const assistantName = getPersonDisplayName(task.assistant, '');
+    const hours = Number(task.hours ?? 1);
+    const taskHourlyRateCents = Number(task.hourlyRate);
+    const categoryHourlyRateCents = Number(task.category?.hourlyRate);
+    const hourlyRateCents =
+      Number.isFinite(taskHourlyRateCents) && taskHourlyRateCents > 0
+        ? taskHourlyRateCents
+        : Number.isFinite(categoryHourlyRateCents) && categoryHourlyRateCents > 0
+          ? categoryHourlyRateCents
+          : 0;
+    const serviceFee = centsToUnits(hourlyRateCents * hours);
+    const expensesTotal = centsToUnits(task.expensesTotal ?? 0);
+    const reportedTotalCents = Number(task.totalPrice);
+    const totalPaidCents =
+      Number.isFinite(reportedTotalCents) && reportedTotalCents > 0
+        ? reportedTotalCents
+        : hourlyRateCents * hours + Number(task.expensesTotal ?? 0);
     return {
       receiptNumber: `RCP-${task.id}`,
       bookingReference: `MW-${task.id}`,
       status: task.status,
       paymentDate: task.updatedAt ? formatDate(task.updatedAt) : '',
-      totalAmount: centsToUnits(task.totalPrice ?? 0),
-      serviceFee: centsToUnits(task.hourlyRate ?? 0) * Number(task.hours ?? 1),
-      expensesTotal: centsToUnits(task.expensesTotal ?? 0),
+      totalPaid: centsToUnits(totalPaidCents),
+      serviceName: task.category?.name || task.description || '',
+      lineItems: [
+        {
+          id: 'service-fee',
+          labelKey: 'bookingPayment.amountDue.lineItems.serviceFee.label',
+          descriptionKey: 'bookingPayment.amountDue.lineItems.serviceFee.description',
+          amount: serviceFee,
+        },
+        ...(expensesTotal > 0
+          ? [
+              {
+                id: 'expenses',
+                labelKey: 'bookingPayment.amountDue.lineItems.expenses.label',
+                amount: expensesTotal,
+              },
+            ]
+          : []),
+      ],
       assistantName,
       assistant: assistantName
         ? {
@@ -603,6 +634,17 @@ function PaymentCompleteRoute() {
       serviceTitle: task.category?.name || task.description || '',
     };
   }, [taskQuery.data]);
+
+  if (
+    taskQuery.data &&
+    String(taskQuery.data.status).toUpperCase() !== 'COMPLETED'
+  ) {
+    const nextRoute =
+      String(taskQuery.data.status).toUpperCase() === 'AWAITING_PAYMENT'
+        ? buildBookingPaymentRoute(bookingId || String(taskQuery.data.id))
+        : buildBookingTrackingRoute(bookingId || String(taskQuery.data.id));
+    return <Navigate to={nextRoute} replace />;
+  }
 
   return (
     <PaymentCompletePage
@@ -648,6 +690,16 @@ function AssistantDashboardRoute() {
     <AssistantDashboard
       showHeader={false}
       onOpenActiveTask={() => navigate(ROUTES.ACTIVE_TASK)}
+    />
+  );
+}
+
+function ActiveTaskRoute() {
+  const navigate = useNavigate();
+  return (
+    <ActiveTaskPage
+      showNavigation={false}
+      onOpenCompletionPage={() => navigate(ROUTES.TASK_COMPLETION)}
     />
   );
 }
@@ -777,7 +829,7 @@ export function AppRoutes() {
           />
           <Route
             path={ROUTES.ACTIVE_TASK}
-            element={<ActiveTaskPage showNavigation={false} />}
+            element={<ActiveTaskRoute />}
           />
           <Route
             path={ROUTES.TASK_COMPLETION}

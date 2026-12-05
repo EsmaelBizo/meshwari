@@ -21,15 +21,10 @@ export function UserProfileMenu({
   const containerRef = useRef(null);
   const language = i18n.resolvedLanguage || i18n.language;
 
-  const displayName = t('customerDashboard.header.profile.displayName', {
-    defaultValue: profile.displayName,
-  });
-  const fullName = t('customerDashboard.header.profile.fullName', {
-    defaultValue: profile.fullName,
-  });
-  const neighborhood = t('customerDashboard.header.profile.neighborhood', {
-    defaultValue: profile.neighborhood,
-  });
+  const fullName =
+    profile.name || t('common:roles.client', { defaultValue: 'Customer' });
+  const displayName = fullName;
+  const neighborhood = profile.neighborhood || '';
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -106,13 +101,15 @@ export function UserProfileMenu({
             >
               {profile.email}
             </p>
-            <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--color-primary-text)]">
-              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-              {t('customerDashboard.header.profileMenu.neighborhoodErrands', {
-                neighborhood,
-                count: formatNumber(profile.completedErrands, { language }),
-              })}
-            </p>
+            {neighborhood && (
+              <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--color-primary-text)]">
+                <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                {t('customerDashboard.header.profileMenu.neighborhoodErrands', {
+                  neighborhood,
+                  count: formatNumber(profile.completedErrands, { language }),
+                })}
+              </p>
+            )}
           </div>
 
           <div className="mt-1.5 flex flex-col gap-0.5">

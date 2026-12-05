@@ -9,19 +9,18 @@ import Reveal from '../../components/shared/reveal';
 import TaskChatDrawer from '../../components/shared/task-chat-drawer';
 import Button from '../../components/ui/button';
 import {
-  useCompleteTask,
   useOnTheWayTask,
   useStartTask,
   useTaskDetail,
   useTasks,
   useUpdateTaskStep,
 } from '../../hooks/tasks/use-tasks';
-import { formatCurrency, formatDate, formatTime } from '../../i18n/formatters';
+import { formatDate, formatTime } from '../../i18n/formatters';
+import { getAssistantTaskStatus } from '../../constants/task-status';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import { useAuthStore } from '../../store/auth-store';
 import MascotLoader from '../../components/shared/mascot-loader/mascot-loader';
 import AssistantTopNav from './components/assistant-top-nav';
-import CompletionExpensesModal from './components/completion-expenses-modal';
 import TaskExecutionCard from './components/task-execution-card';
 import TaskHeaderBar from './components/task-header-bar';
 import TaskInstructionsPanel from './components/task-instructions-panel';
@@ -31,15 +30,6 @@ import {
   TASK_STATUS_OPTIONS,
 } from './data/active-task-data';
 import { useTaskTimer } from './hooks/use-task-timer';
-
-const API_STATUS_TO_UI = {
-  ACCEPTED: 'accepted',
-  ON_THE_WAY: 'en_route_pickup',
-  IN_PROGRESS: 'in_progress',
-  PENDING_CLIENT_REVIEW: 'completed',
-  AWAITING_PAYMENT: 'completed',
-  COMPLETED: 'completed',
-};
 
 function mapTaskFromApi(apiTask, lang, t) {
   if (!apiTask) return null;
@@ -51,14 +41,25 @@ function mapTaskFromApi(apiTask, lang, t) {
     ? Math.max(0, Math.floor((Date.now() - new Date(apiTask.startedAt).getTime()) / 1000))
     : 0;
 
+  const hours = Number(apiTask.hours ?? 1);
+  const hourlyCents = Number(apiTask.hourlyRate ?? apiTask.category?.hourlyRate);
+  const totalPriceCents = Number(apiTask.totalPrice);
+  const paymentCents =
+    Number.isFinite(totalPriceCents) && totalPriceCents > 0
+      ? totalPriceCents
+      : Number.isFinite(hourlyCents) && hourlyCents > 0
+        ? hours * hourlyCents
+        : null;
+
   return {
     id: apiTask.id,
     code: `MW-${apiTask.id}`,
     title: apiTask.category?.name || apiTask.description || t('common:taskFallbackTitle', { id: apiTask.id }),
     clientName,
     slotLabel: scheduledLabel,
-    status: API_STATUS_TO_UI[apiTask.status] || 'in_progress',
+    status: getAssistantTaskStatus(apiTask.status),
     apiStatus: apiTask.status,
+    paymentAmount: paymentCents == null ? null : paymentCents / 100,
     initialElapsedSeconds: elapsedSeconds,
     pickupLocation: apiTask.pickupAddress || apiTask.preferredStore || '',
     dropoffLocation: apiTask.address || '',
@@ -83,6 +84,7 @@ function mapTaskFromApi(apiTask, lang, t) {
 export function ActiveTaskPage({
   initialTask,
   showNavigation = true,
+  onOpenCompletionPage,
   isLoading: isLoadingProp = false,
   error: errorProp = null,
   onRetry,
@@ -113,7 +115,6 @@ export function ActiveTaskPage({
   const onTheWayMutation = useOnTheWayTask();
   const startTaskMutation = useStartTask();
   const updateStepMutation = useUpdateTaskStep(liveTaskId);
-  const completeTaskMutation = useCompleteTask(liveTaskId);
 
   const user = useAuthStore((state) => state.user);
   const assistantProfile = useMemo(() => {
@@ -127,9 +128,7 @@ export function ActiveTaskPage({
   const [localTaskOverrides, setLocalTaskOverrides] = useState({});
   const [notifications, setNotifications] = useState([]);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
-  const [isCompletionModalOpen, setIsCompletionModalOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [completionRecord, setCompletionRecord] = useState(null);
   const [feedbackBanner, setFeedbackBanner] = useState(null);
 
   const baseTask = useMemo(() => {
@@ -148,7 +147,7 @@ export function ActiveTaskPage({
 
   const isCompleted = task?.status === 'completed';
 
-  const { formattedTime, isRunning, toggleRunning, pause } = useTaskTimer(
+  const { formattedTime, isRunning, toggleRunning } = useTaskTimer(
     task?.initialElapsedSeconds ?? 0,
     Boolean(task) && task.status !== 'completed'
   );
@@ -156,7 +155,7 @@ export function ActiveTaskPage({
   const statusMeta = useMemo(() => {
     return (
       TASK_STATUS_OPTIONS.find((item) => item.value === task?.status) ||
-      TASK_STATUS_OPTIONS[2]
+      TASK_STATUS_OPTIONS[0]
     );
   }, [task?.status]);
 
@@ -180,7 +179,7 @@ export function ActiveTaskPage({
 
   const handleSelectNav = (navId) => {
     if (navId === 'completion-expenses') {
-      setIsCompletionModalOpen(true);
+      onOpenCompletionPage?.();
       return;
     }
     if (navId !== 'active-tasks') {
@@ -230,10 +229,6 @@ export function ActiveTaskPage({
           await onTheWayMutation.mutateAsync(liveTaskId);
         } else if (status === 'in_progress') {
           await startTaskMutation.mutateAsync(liveTaskId);
-        } else if (status === 'completed') {
-          await completeTaskMutation.mutateAsync({
-            report: note || t('activeTask.statuses.completed.label'),
-          });
         }
       } catch {
         setIsStatusModalOpen(false);
@@ -256,54 +251,8 @@ export function ActiveTaskPage({
       }));
     }
 
-    if (status === 'completed') {
-      pause();
-    }
-
     setIsStatusModalOpen(false);
     showToast(t('activeTask.states.statusUpdatedToast', { status: statusLabel }));
-  };
-
-  const handleSubmitCompletion = async (record) => {
-    setCompletionRecord(record);
-
-    if (shouldFetchLive && liveTaskId) {
-      try {
-        await completeTaskMutation.mutateAsync({
-          report: record.proofNote || t('activeTask.statuses.completed.label'),
-        });
-      } catch {
-        setIsCompletionModalOpen(false);
-        return;
-      }
-    } else if (task) {
-      const updatedSteps = task.steps.map((step) => ({ ...step, completed: true }));
-      setLocalTaskOverrides((prev) => ({
-        ...prev,
-        status: 'completed',
-        steps: updatedSteps,
-        activityLog: [
-          {
-            id: `log-${Date.now()}`,
-            status: 'completed',
-            label: t('activeTask.log.completionSaved'),
-            note:
-              record.expensesTotal > 0
-                ? t('activeTask.log.completionNoteWithExpenses', {
-                    note: record.proofNote,
-                    amount: formatCurrency(record.expensesTotal, { language }),
-                  })
-                : record.proofNote,
-            timestamp: getCurrentTimeLabel(),
-          },
-          ...(prev.activityLog || task.activityLog || []),
-        ],
-      }));
-    }
-
-    pause();
-    setIsCompletionModalOpen(false);
-    showToast(t('activeTask.states.completionSavedToast'));
   };
 
   const taskTitle = task?.title || '';
@@ -435,9 +384,8 @@ export function ActiveTaskPage({
                   steps={task.steps}
                   progressPercent={progressPercent}
                   completedStepsCount={completedStepsCount}
-                  hasCompletionRecord={Boolean(completionRecord)}
                   onToggleStep={handleToggleStep}
-                  onOpenCompletionModal={() => setIsCompletionModalOpen(true)}
+                  onOpenCompletionPage={onOpenCompletionPage}
                   onOpenStatusModal={() => setIsStatusModalOpen(true)}
                 />
               </Reveal>
@@ -463,15 +411,6 @@ export function ActiveTaskPage({
           statusOptions={TASK_STATUS_OPTIONS}
           onClose={() => setIsStatusModalOpen(false)}
           onSaveStatus={handleSaveStatus}
-        />
-      )}
-
-      {task && isCompletionModalOpen && (
-        <CompletionExpensesModal
-          task={task}
-          existingRecord={completionRecord}
-          onClose={() => setIsCompletionModalOpen(false)}
-          onSubmitCompletion={handleSubmitCompletion}
         />
       )}
 

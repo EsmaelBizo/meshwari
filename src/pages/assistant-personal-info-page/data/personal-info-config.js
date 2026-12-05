@@ -15,8 +15,6 @@ export const MAX_PHOTO_SIZE_BYTES = MAX_PHOTO_SIZE_MB * 1024 * 1024;
 export const ACCEPTED_PHOTO_TYPES = ['image/jpeg', 'image/png'];
 
 export const INITIAL_FORM_VALUES = {
-  firstName: '',
-  lastName: '',
   dateOfBirth: '',
   currentCity: '',
   shortBio: '',

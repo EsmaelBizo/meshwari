@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import BrandLogo from '../../../components/shared/brand-logo';
-import { formatNumber } from '../../../i18n/formatters';
 import {
-  CUSTOMER_NAV_ITEMS,
-  CUSTOMER_SESSION_PREVIEW,
-} from '../data/assistant-profile-data';
+  getPersonDisplayName,
+  getShortName,
+  getUserInitials,
+} from '../../../components/auth/auth-navigation';
+import { useMyProfile } from '../../../hooks/users/use-my-profile';
+import { useAuthStore } from '../../../store/auth-store';
+import { CUSTOMER_NAV_ITEMS } from '../data/assistant-profile-data';
 
 const NAV_LABEL_KEYS = {
   home: 'common:nav.home',
@@ -19,35 +22,33 @@ const NAV_LABEL_KEYS = {
  * Isolated page-local customer navigation bar matching the Figma frame.
  */
 export function CustomerTopBar({
-  user = CUSTOMER_SESSION_PREVIEW,
   navItems = CUSTOMER_NAV_ITEMS,
   onSupportClick,
 }) {
-  const { t, i18n } = useTranslation(['services', 'common']);
+  const { t } = useTranslation(['services', 'common']);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
-  const [readIds, setReadIds] = useState([]);
-
+  const profileQuery = useMyProfile();
+  const authUser = useAuthStore((state) => state.user);
+  const profile = profileQuery.data || authUser;
   const headerRef = useRef(null);
-
-  const unreadCount = user.notifications.filter(
-    (item) => item.unread && !readIds.includes(item.id)
-  ).length;
-  const formattedUnread = formatNumber(unreadCount, { language: i18n.language });
+  const fullName = getPersonDisplayName(
+    profile,
+    t('common:roles.client', { defaultValue: 'Customer' })
+  );
+  const displayName = getShortName(fullName);
+  const initials = getUserInitials(fullName);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setIsMobileMenuOpen(false);
-        setIsNotificationsOpen(false);
         setIsAccountMenuOpen(false);
       }
     };
 
     const handleClickOutside = (event) => {
       if (headerRef.current && !headerRef.current.contains(event.target)) {
-        setIsNotificationsOpen(false);
         setIsAccountMenuOpen(false);
       }
     };
@@ -59,10 +60,6 @@ export function CustomerTopBar({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
-  const handleMarkAllRead = () => {
-    setReadIds(user.notifications.map((item) => item.id));
-  };
 
   const handleNavClick = (event, item) => {
     event.preventDefault();
@@ -104,105 +101,21 @@ export function CustomerTopBar({
 
         {/* Trailing controls */}
         <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Notifications popover trigger */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                setIsNotificationsOpen((prev) => !prev);
-                setIsAccountMenuOpen(false);
-              }}
-              aria-label={
-                unreadCount > 0
-                  ? t('assistantProfile.topBar.notificationsAriaUnread', {
-                      count: formattedUnread,
-                    })
-                  : t('assistantProfile.topBar.notificationsAria')
-              }
-              aria-expanded={isNotificationsOpen}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-divider)] bg-[var(--color-background)] text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-primary-border)]/40 hover:bg-[var(--color-primary-soft)] hover:text-[var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] cursor-pointer"
-            >
-              <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
-              {unreadCount > 0 && (
-                <span className="absolute -end-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[var(--color-primary)] px-1 text-[11px] font-bold text-white ring-2 ring-[var(--color-surface)]">
-                  {formattedUnread}
-                </span>
-              )}
-            </button>
-
-            {isNotificationsOpen && (
-              <div
-                role="region"
-                aria-label={t('assistantProfile.topBar.recentNotifications')}
-                className="absolute end-0 mt-2.5 w-[290px] max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--color-border)]/80 bg-[var(--color-surface)] p-3 shadow-[var(--shadow-lg)] sm:w-80"
-              >
-                <div className="mb-2 flex items-center justify-between px-1">
-                  <span className="font-display text-sm font-semibold text-[var(--color-text-primary)]">
-                    {t('assistantProfile.topBar.notifications')}
-                  </span>
-                  {unreadCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={handleMarkAllRead}
-                      className="text-xs font-semibold text-[var(--color-primary-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] rounded cursor-pointer"
-                    >
-                      {t('assistantProfile.topBar.markAllRead')}
-                    </button>
-                  )}
-                </div>
-                <ul className="divide-y divide-[var(--color-divider)]">
-                  {user.notifications.map((item) => {
-                    const isUnread = item.unread && !readIds.includes(item.id);
-                    return (
-                      <li key={item.id} className="py-2.5 px-1">
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="text-xs font-semibold text-[var(--color-text-primary)]">
-                            {t(`assistantProfile.topBar.notificationsList.${item.id}.title`, {
-                              defaultValue: item.title,
-                            })}
-                          </p>
-                          <span className="shrink-0 text-[11px] text-[var(--color-text-muted)]">
-                            {t(`assistantProfile.topBar.notificationsList.${item.id}.time`, {
-                              defaultValue: item.time,
-                            })}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                          {t(`assistantProfile.topBar.notificationsList.${item.id}.description`, {
-                            defaultValue: item.description,
-                          })}
-                        </p>
-                        {isUnread && (
-                          <span className="mt-1 inline-block text-[10px] font-semibold uppercase tracking-wide text-[var(--color-primary-text)]">
-                            {t('assistantProfile.topBar.newBadge')}
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-          </div>
-
           {/* Account pill */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => {
-                setIsAccountMenuOpen((prev) => !prev);
-                setIsNotificationsOpen(false);
-              }}
+              onClick={() => setIsAccountMenuOpen((prev) => !prev)}
               aria-expanded={isAccountMenuOpen}
               aria-label={t('assistantProfile.topBar.accountMenuAria', {
-                name: user.displayName,
+                name: displayName,
               })}
               className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--color-divider)] bg-[var(--color-background)] ps-1.5 pe-3 text-sm font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-primary-border)]/40 hover:bg-[var(--color-primary-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] cursor-pointer"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-primary-soft-hover)] text-xs font-bold text-[var(--color-primary-text)]">
-                {user.initials}
+                {initials}
               </span>
-              <span className="hidden sm:inline">{user.displayName}</span>
+              <span className="hidden sm:inline">{displayName}</span>
               <ChevronDown
                 className={`h-4 w-4 text-[var(--color-text-muted)] transition-transform duration-200 ${
                   isAccountMenuOpen ? 'rotate-180' : ''
@@ -219,7 +132,7 @@ export function CustomerTopBar({
               >
                 <div className="border-b border-[var(--color-divider)] px-3 py-2">
                   <p className="text-xs font-semibold text-[var(--color-text-primary)]">
-                    {user.displayName}
+                    {fullName}
                   </p>
                   <p className="text-[11px] text-[var(--color-text-muted)]">
                     {t('assistantProfile.topBar.customerAccount')}

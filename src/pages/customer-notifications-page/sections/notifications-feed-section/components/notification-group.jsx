@@ -8,7 +8,6 @@ import NotificationItem from './notification-item';
 export function NotificationGroup({
   groupId,
   items,
-  confirmedOfferIds,
   onOpenDetail,
   onToggleRead,
 }) {
@@ -37,7 +36,6 @@ export function NotificationGroup({
           <NotificationItem
             key={item.id}
             notification={item}
-            isOfferConfirmed={confirmedOfferIds.includes(item.id)}
             onOpenDetail={onOpenDetail}
             onToggleRead={onToggleRead}
           />

@@ -445,12 +445,6 @@
     "topBar": {
       "navLabel": "تنقل العميل",
       "mobileNavLabel": "تنقل العميل عبر الهاتف",
-      "notifications": "الإشعارات",
-      "notificationsAria": "الإشعارات",
-      "notificationsAriaUnread": "الإشعارات، {{count}} غير مقروءة",
-      "recentNotifications": "أحدث الإشعارات",
-      "markAllRead": "تحديد الكل كمقروء",
-      "newBadge": "جديد",
       "accountMenuAria": "قائمة الحساب لـ {{name}}",
       "accountOptionsAria": "خيارات الحساب",
       "customerAccount": "حساب العميل",
@@ -458,24 +452,7 @@
       "savedAssistants": "المساعدون المحفوظون",
       "accountSettings": "إعدادات الحساب",
       "openMenu": "فتح قائمة التنقل",
-      "closeMenu": "إغلاق قائمة التنقل",
-      "notificationsList": {
-        "notif-1": {
-          "title": "مساعد متاح اليوم",
-          "description": "فتحت Maya Collins موعداً الساعة 2:00 مساءً في وسط المدينة.",
-          "time": "منذ 12 د"
-        },
-        "notif-2": {
-          "title": "اكتمل الحجز السابق",
-          "description": "إيصال استلام الصيدلية جاهز للمراجعة.",
-          "time": "منذ ساعتين"
-        },
-        "notif-3": {
-          "title": "مرحباً بك في مشواري",
-          "description": "استكشف مساعدين محليين موثّقين لمشاويرك اليومية.",
-          "time": "أمس"
-        }
-      }
+      "closeMenu": "إغلاق قائمة التنقل"
     },
     "overview": {
       "portraitAlt": "صورة {{name}}",
@@ -518,7 +495,7 @@
       "showingCount": "عرض {{visible}} من أصل {{total}} تقييم مطابق",
       "showingCountSingular": "عرض {{visible}} من أصل {{total}} تقييم مطابق",
       "showFewerReviews": "عرض تقييمات أقل",
-      "viewAllSampleReviews": "عرض جميع التقييمات"
+      "viewAllReviews": "عرض جميع التقييمات"
     },
     "sidebar": {
       "ariaLabel": "طلب المساعد",
