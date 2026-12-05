@@ -56,6 +56,9 @@
       "payTitle": "Payment required for {{ref}}",
       "paySubtitle": "You approved completion. Upload your Sham Cash transfer proof to finish.",
       "payCta": "Proceed to payment",
+      "paymentPendingTitle": "Payment awaiting approval for {{ref}}",
+      "paymentPendingSubtitle": "Your Sham Cash transfer proof was submitted and is awaiting admin approval.",
+      "paymentPendingCta": "View booking",
       "approveTitle": "{{ref}} is ready for your review",
       "approveSubtitle": "{{assistant}} marked this task complete. Review any expenses and approve.",
       "approveCta": "Review task"
@@ -283,6 +286,10 @@
       "heading": "Expenses & booking actions",
       "approveCompletion": "Approve completion",
       "proceedToPayment": "Proceed to payment",
+      "paymentAwaitingApprovalBadge": "Awaiting approval",
+      "viewPaymentStatus": "View payment status",
+      "paymentAwaitingApprovalHint": "Your Sham Cash transfer proof has been submitted and is currently awaiting admin approval. Once approved, your booking will be marked complete.",
+      "paymentRejectedHint": "Your previous payment proof was rejected. Please upload a new transfer receipt.",
       "rateAssistantAndReceipt": "Rate assistant & view receipt",
       "viewReceiptAndReview": "View receipt & review",
       "completedReviewHint": "Payment confirmed! Open the receipt page to rate your assistant.",
@@ -297,6 +304,9 @@
       "inProgress": "Your assistant is actively working on this task.",
       "pendingReview": "Task marked complete. Review any logged expenses and approve completion.",
       "awaitingPayment": "Completion approved! Please submit your Sham Cash transfer proof.",
+      "awaitingApprovalHeadline": "Payment awaiting approval",
+      "awaitingPaymentApproval": "You submitted your Sham Cash transfer proof. Your request is awaiting admin approval.",
+      "awaitingPaymentApprovalNext": "We'll notify you as soon as your payment is approved so you can view your receipt and rate your assistant.",
       "completed": "This booking and payment are verified and complete.",
       "cancelled": "This booking was cancelled.",
       "rejected": "This request was declined by the assistant."
@@ -1069,11 +1079,14 @@
     "page": {
       "title": "Complete your payment",
       "subtitle": "Your task is complete. Transfer the amount via Sham Cash and upload your transfer receipt below.",
+      "pendingTitle": "Payment awaiting approval",
+      "pendingSubtitle": "Your Sham Cash transfer proof has been received and is currently awaiting admin approval.",
       "emptyTitle": "Booking not found",
       "emptySubtitle": "Select a booking awaiting payment from My Bookings."
     },
     "actions": {
       "backToBookings": "Back to My Bookings",
+      "trackBooking": "Track booking",
       "viewConfirmation": "View payment confirmation",
       "payLater": "Pay later",
       "submitProof": "Submit payment proof"
@@ -1171,7 +1184,9 @@
           "placeholder": "Enter transaction ID if shown in Sham Cash"
         },
         "safetyTipLabel": "Safety tip:",
-        "safetyTip": "Meshwari will never ask for your Sham Cash password or one-time verification code. Only use the official app and the wallet details shown in your live account."
+        "safetyTip": "Meshwari will never ask for your Sham Cash password or one-time verification code. Only use the official app and the wallet details shown in your live account.",
+        "rejectedTitle": "Previous payment proof was rejected",
+        "rejectedBody": "Please verify the transfer details and upload a clear Sham Cash receipt."
       },
       "cash": {
         "title": "Cash to Assistant",
@@ -1198,13 +1213,14 @@
     },
     "submission": {
       "shamCashTitle": "Payment proof submitted",
-      "shamCashSubtitle": "Your Sham Cash transfer proof has been submitted and is pending review.",
+      "shamCashSubtitle": "Your Sham Cash transfer proof has been submitted and is awaiting admin approval.",
       "cashTitle": "Cash handoff recorded",
       "bookingSubmittedAt": "Booking {{ref}} · Submitted at {{time}}",
       "bookingRefLabel": "Booking reference",
       "submittedAtLabel": "Submitted at",
-      "pendingReviewBadge": "Pending review",
+      "pendingReviewBadge": "Awaiting approval",
       "pendingDemoBadge": "Pending verification · Demo",
+      "awaitingApprovalNotice": "Your payment proof is awaiting admin approval. Once approved, you'll be able to view the final receipt and rate your assistant.",
       "methodLabel": "Payment method",
       "shamCashMethodValue": "Sham Cash (Wallet transfer)",
       "cashMethodValue": "Cash to Assistant",

@@ -11,11 +11,18 @@ import {
   useTasks,
   useTaskSteps,
 } from '../../../hooks/tasks/use-tasks';
+import { useNotificationsList } from '../../../hooks/notifications/use-notifications-api';
 import { useAssistantReviews } from '../../../hooks/reviews/use-reviews';
 import { getPersonDisplayName, getUserInitials } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatDate, formatTime } from '../../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
 import { getTaskStatusTranslationKey, TASK_STATUS } from '../../../constants/task-status';
+import {
+  clearTaskPaymentPending,
+  findPaymentRejectionNotification,
+  resolveTaskPaymentState,
+  usePendingPayments,
+} from '../../../utils/pending-payments';
 import {
   markTaskAsReviewed,
   useReviewedTaskIds,
@@ -230,6 +237,7 @@ export function useBookingTracking(initialBooking = null) {
   const tasksListQuery = useTasks({ page: 1, limit: 20 });
   const [selectedTaskId, setSelectedTaskId] = useState(null);
   const reviewedTaskIds = useReviewedTaskIds();
+  const pendingPayments = usePendingPayments();
 
   const defaultTaskId = useMemo(() => {
     const items = tasksListQuery.data?.items || [];
@@ -252,6 +260,13 @@ export function useBookingTracking(initialBooking = null) {
   const taskDetailQuery = useTaskDetail(resolvedTaskId);
   const stepsQuery = useTaskSteps(resolvedTaskId);
   const expensesQuery = useTaskExpenses(resolvedTaskId);
+  const hasPendingPaymentEntry = Boolean(
+    resolvedTaskId && pendingPayments[String(resolvedTaskId)]
+  );
+  const notificationsQuery = useNotificationsList(
+    { page: 1, limit: 20 },
+    { enabled: Boolean(resolvedTaskId) && hasPendingPaymentEntry }
+  );
   const assistantId = taskDetailQuery.data?.assistantId;
   const assistantReviewsQuery = useAssistantReviews(
     assistantId,
@@ -299,6 +314,42 @@ export function useBookingTracking(initialBooking = null) {
     }
   }, [resolvedTaskId, serverReviewForTask]);
 
+  useEffect(() => {
+    const task = taskDetailQuery.data;
+    if (!resolvedTaskId || !task) return;
+    if (String(task.status || '').toUpperCase() !== TASK_STATUS.AWAITING_PAYMENT) {
+      clearTaskPaymentPending(resolvedTaskId);
+      return;
+    }
+    const localEntry = pendingPayments[String(resolvedTaskId)];
+    if (
+      localEntry &&
+      findPaymentRejectionNotification(
+        notificationsQuery.data?.items,
+        resolvedTaskId,
+        localEntry.submittedAtIso
+      )
+    ) {
+      clearTaskPaymentPending(resolvedTaskId);
+    }
+  }, [
+    notificationsQuery.data?.items,
+    pendingPayments,
+    resolvedTaskId,
+    taskDetailQuery.data,
+  ]);
+
+  const paymentState = useMemo(
+    () => resolveTaskPaymentState(taskDetailQuery.data, pendingPayments),
+    [pendingPayments, taskDetailQuery.data]
+  );
+
+  useEffect(() => {
+    if (resolvedTaskId && paymentState.isRejected) {
+      clearTaskPaymentPending(resolvedTaskId);
+    }
+  }, [paymentState.isRejected, resolvedTaskId]);
+
   const booking = useMemo(() => {
     if (taskDetailQuery.data) {
       const mapped = mapTaskToBooking(
@@ -312,8 +363,28 @@ export function useBookingTracking(initialBooking = null) {
         const hasReview = Boolean(
           serverReviewForTask || reviewedTaskIds.has(Number(mapped.id))
         );
+        const isAwaitingApproval =
+          mapped.status === TASK_STATUS.AWAITING_PAYMENT &&
+          paymentState.isPendingApproval;
         return {
           ...mapped,
+          ...(isAwaitingApproval
+            ? {
+                statusHeadline: t(
+                  'bookingTracking.liveStatus.awaitingApprovalHeadline'
+                ),
+                statusSubtext: t(
+                  'bookingTracking.liveStatus.awaitingPaymentApproval'
+                ),
+                nextStepDescription: t(
+                  'bookingTracking.liveStatus.awaitingPaymentApprovalNext'
+                ),
+              }
+            : {}),
+          isPaymentPendingApproval: isAwaitingApproval,
+          isPaymentRejected: paymentState.isRejected,
+          paymentRejectionReason: paymentState.rejectionReason,
+          pendingPayment: paymentState.payment,
           review: serverReviewForTask || mapped.review,
           hasReview,
           ...(customNote ? { notes: customNote, hasCustomNotes: true } : {}),
@@ -327,6 +398,7 @@ export function useBookingTracking(initialBooking = null) {
     expensesQuery.data,
     initialBooking,
     lang,
+    paymentState,
     reviewedTaskIds,
     serverReviewForTask,
     stepsQuery.data,

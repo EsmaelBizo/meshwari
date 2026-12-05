@@ -7,12 +7,24 @@ import {
 } from '../../services/api/payments.api';
 import { QUERY_KEYS } from '../../services/api/query-keys';
 import { useAuthStore } from '../../store/auth-store';
+import { markTaskPaymentPending } from '../../utils/pending-payments';
 
 export function useSubmitTaskPaymentProof(taskId) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (payload) => submitTaskPaymentProof(taskId, payload),
-    onSuccess: () => {
+    onSuccess: (created, variables) => {
+      if (taskId) {
+        markTaskPaymentPending(taskId, {
+          paymentId: created?.id ?? null,
+          status: created?.status || 'PENDING',
+          bookingReference: `MW-${taskId}`,
+          transferReference:
+            created?.transferReference || variables?.transferReference || '',
+          receiptFileName: variables?.proof?.name || '',
+          submittedAtIso: created?.createdAt || new Date().toISOString(),
+        });
+      }
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
       if (taskId) {
         queryClient.invalidateQueries({ queryKey: QUERY_KEYS.tasks.detail(taskId) });

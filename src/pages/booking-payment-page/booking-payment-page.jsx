@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, CreditCard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useNavigate } from 'react-router-dom';
@@ -12,9 +12,16 @@ import {
   ROUTES,
 } from '../../constants/route-name';
 import { getTaskStatusTranslationKey, TASK_STATUS } from '../../constants/task-status';
+import { useNotificationsList } from '../../hooks/notifications/use-notifications-api';
 import { useTaskDetail } from '../../hooks/tasks/use-tasks';
 import { centsToUnits, formatDate } from '../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
+import {
+  clearTaskPaymentPending,
+  findPaymentRejectionNotification,
+  resolveTaskPaymentState,
+  usePendingPayments,
+} from '../../utils/pending-payments';
 import PaymentMethodSection from './sections/payment-method-section/payment-method-section';
 import AmountDueCard from './sections/payment-summary-section/components/amount-due-card';
 import BookingDetailsCard from './sections/payment-summary-section/components/booking-details-card';
@@ -42,6 +49,7 @@ export function BookingPaymentPage({
   bookingId,
   booking: initialBooking = null,
   onPaymentSubmitted,
+  onTrackBooking,
   onPayLater,
   onViewTaskDetails,
 }) {
@@ -52,6 +60,43 @@ export function BookingPaymentPage({
 
   const taskId = parseTaskId(bookingId);
   const taskDetailQuery = useTaskDetail(taskId);
+  const pendingPayments = usePendingPayments();
+  const hasLocalPending = Boolean(taskId && pendingPayments[String(taskId)]);
+  const notificationsQuery = useNotificationsList(
+    { page: 1, limit: 20 },
+    { enabled: Boolean(taskId) && hasLocalPending }
+  );
+
+  useEffect(() => {
+    const task = taskDetailQuery.data;
+    if (!taskId || !task) return;
+    if (String(task.status || '').toUpperCase() !== TASK_STATUS.AWAITING_PAYMENT) {
+      clearTaskPaymentPending(taskId);
+      return;
+    }
+    const localEntry = pendingPayments[String(taskId)];
+    if (
+      localEntry &&
+      findPaymentRejectionNotification(
+        notificationsQuery.data?.items,
+        taskId,
+        localEntry.submittedAtIso
+      )
+    ) {
+      clearTaskPaymentPending(taskId);
+    }
+  }, [notificationsQuery.data?.items, pendingPayments, taskDetailQuery.data, taskId]);
+
+  const pendingPaymentState = useMemo(
+    () => resolveTaskPaymentState(taskDetailQuery.data, pendingPayments),
+    [pendingPayments, taskDetailQuery.data]
+  );
+
+  useEffect(() => {
+    if (taskId && pendingPaymentState.isRejected) {
+      clearTaskPaymentPending(taskId);
+    }
+  }, [pendingPaymentState.isRejected, taskId]);
 
   const resolvedBooking = useMemo(() => {
     const task = taskDetailQuery.data;
@@ -112,9 +157,12 @@ export function BookingPaymentPage({
         currency: 'USD',
         taskId: task.id,
         bookingReference: `MW-${task.id}`,
-        statusKey: `common:status.${getTaskStatusTranslationKey(
-          task.status || TASK_STATUS.COMPLETED
-        )}`,
+        statusKey: pendingPaymentState.isPendingApproval
+          ? 'dashboard:bookingTracking.actions.paymentAwaitingApprovalBadge'
+          : `common:status.${getTaskStatusTranslationKey(
+              task.status || TASK_STATUS.COMPLETED
+            )}`,
+        statusIntent: pendingPaymentState.isPendingApproval ? 'warning' : 'primary',
         totalAmount: totalUnits,
         hourlyRate: hourlyRateUnits,
         hours,
@@ -160,7 +208,7 @@ export function BookingPaymentPage({
     }
 
     return initialBooking;
-  }, [initialBooking, lang, t, taskDetailQuery.data]);
+  }, [initialBooking, lang, pendingPaymentState.isPendingApproval, t, taskDetailQuery.data]);
 
   const handleViewTaskDetails = () => {
     if (onViewTaskDetails) {
@@ -241,13 +289,21 @@ export function BookingPaymentPage({
     );
   }
 
+  const isAwaitingApproval = pendingPaymentState.isPendingApproval;
+
   return (
     <div className="bg-[var(--color-background)] text-[var(--color-text-primary)]">
       <div className="msw-container py-5 sm:py-6 lg:py-7">
         <header className="mb-6 sm:mb-7">
-          <h1 className="msw-page-title">{t('bookingPayment.page.title')}</h1>
+          <h1 className="msw-page-title">
+            {isAwaitingApproval
+              ? t('bookingPayment.page.pendingTitle')
+              : t('bookingPayment.page.title')}
+          </h1>
           <p className="mt-1.5 max-w-2xl text-sm sm:text-[15px] text-[var(--color-text-muted)]">
-            {t('bookingPayment.page.subtitle')}
+            {isAwaitingApproval
+              ? t('bookingPayment.page.pendingSubtitle')
+              : t('bookingPayment.page.subtitle')}
           </p>
         </header>
 
@@ -259,7 +315,17 @@ export function BookingPaymentPage({
           <Reveal delay={0} className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
             <PaymentMethodSection
               booking={resolvedBooking}
+              pendingPaymentState={pendingPaymentState}
               onPaymentSubmitted={onPaymentSubmitted}
+              onTrackBooking={
+                onTrackBooking ||
+                ((_payment, target) =>
+                  navigate(
+                    buildBookingTrackingRoute(
+                      target?.bookingReference || bookingId || ''
+                    )
+                  ))
+              }
               onPayLater={onPayLater}
             />
           </Reveal>

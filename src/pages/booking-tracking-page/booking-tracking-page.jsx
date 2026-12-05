@@ -3,6 +3,7 @@ import {
   AlertCircle,
   CheckCircle2,
   ClipboardList,
+  Clock,
   CreditCard,
   Receipt,
   Star,
@@ -73,6 +74,8 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
   const hasPendingExpenses = expenses.some((exp) => exp.status === 'PENDING');
   const canApproveCompletion = booking?.status === TASK_STATUS.PENDING_CLIENT_REVIEW;
   const canPay = booking?.status === TASK_STATUS.AWAITING_PAYMENT;
+  const isPaymentPendingApproval =
+    canPay && Boolean(booking?.isPaymentPendingApproval);
   const isCompleted = booking?.status === TASK_STATUS.COMPLETED;
   const canCancel =
     booking?.status === TASK_STATUS.PENDING || booking?.status === TASK_STATUS.ACCEPTED;
@@ -258,7 +261,7 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                               })}
                             </Button>
                           )}
-                          {canPay && (
+                          {canPay && !isPaymentPendingApproval && (
                             <Button
                               type="button"
                               variant="primary"
@@ -270,6 +273,22 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                                 defaultValue: 'Proceed to payment',
                               })}
                             </Button>
+                          )}
+                          {isPaymentPendingApproval && (
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Badge intent="warning" size="md" dot>
+                                {t('bookingTracking.actions.paymentAwaitingApprovalBadge')}
+                              </Badge>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => navigate(buildBookingPaymentRoute(booking.reference))}
+                              >
+                                <Clock className="h-4 w-4" aria-hidden="true" />
+                                {t('bookingTracking.actions.viewPaymentStatus')}
+                              </Button>
+                            </div>
                           )}
                           {isCompleted && (
                             <Button
@@ -306,6 +325,25 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                           )}
                         </div>
                       </div>
+
+                      {isPaymentPendingApproval && (
+                        <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[var(--color-warning-border)] bg-[var(--color-warning-bg)] p-3.5 text-xs leading-relaxed text-[var(--color-text-primary)]">
+                          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-warning)]" aria-hidden="true" />
+                          <span>
+                            {t('bookingTracking.actions.paymentAwaitingApprovalHint')}
+                          </span>
+                        </div>
+                      )}
+
+                      {canPay && !isPaymentPendingApproval && booking?.isPaymentRejected && (
+                        <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-[var(--color-error-border)] bg-[var(--color-error-bg)] p-3.5 text-xs leading-relaxed text-[var(--color-error)]">
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>
+                            {booking.paymentRejectionReason ||
+                              t('bookingTracking.actions.paymentRejectedHint')}
+                          </span>
+                        </div>
+                      )}
 
                       {isCompleted && !booking.hasReview && (
                         <p className="mt-2 text-xs text-[var(--color-primary-text)] font-medium">

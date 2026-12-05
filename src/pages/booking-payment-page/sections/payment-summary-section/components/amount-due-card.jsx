@@ -38,7 +38,7 @@ export function AmountDueCard({ booking, className = '' }) {
           </p>
         </div>
 
-        <Badge intent="primary" size="md" dot>
+        <Badge intent={booking.statusIntent || 'primary'} size="md" dot>
           {statusLabel}
         </Badge>
       </div>

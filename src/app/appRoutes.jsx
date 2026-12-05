@@ -569,7 +569,7 @@ function BookingPaymentRoute() {
     <BookingPaymentPage
       bookingId={bookingId}
       onPayLater={() => navigate(ROUTES.CUSTOMER_BOOKINGS)}
-      onPaymentSubmitted={(_payment, booking) =>
+      onTrackBooking={(_payment, booking) =>
         navigate(buildBookingTrackingRoute(booking?.bookingReference || bookingId || ''))
       }
     />

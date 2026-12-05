@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, CreditCard, Star } from 'lucide-react';
+import { CheckCircle2, Clock, CreditCard, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getPersonDisplayName, getUserInitials } from '../../components/auth/auth-navigation';
 import Button from '../../components/ui/button';
@@ -10,12 +10,19 @@ import {
 } from '../../constants/route-name';
 import { TASK_STATUS } from '../../constants/task-status';
 import { useBrowseAssistants } from '../../hooks/assistants/use-assistants';
+import { useNotificationsList } from '../../hooks/notifications/use-notifications-api';
 import { useAssistantReviews } from '../../hooks/reviews/use-reviews';
 import { useTasks } from '../../hooks/tasks/use-tasks';
 import { useMyProfile } from '../../hooks/users/use-my-profile';
 import { useScrollProgress } from '../../hooks/use-scroll-progress';
 import { centsToUnits } from '../../i18n/formatters';
 import { useAuthStore } from '../../store/auth-store';
+import {
+  clearTaskPaymentPending,
+  findPaymentRejectionNotification,
+  resolveTaskPaymentState,
+  usePendingPayments,
+} from '../../utils/pending-payments';
 import {
   markTaskAsReviewed,
   useReviewedTaskIds,
@@ -91,6 +98,35 @@ export function CustomerDashboardPage({
   const assistantsQuery = useBrowseAssistants({ availableOnly: true, limit: 10 });
   const tasksQuery = useTasks({ page: 1, limit: 10 });
   const reviewedTaskIds = useReviewedTaskIds();
+  const pendingPayments = usePendingPayments();
+  const hasAnyPendingPayment = Object.keys(pendingPayments).length > 0;
+  const notificationsQuery = useNotificationsList(
+    { page: 1, limit: 20 },
+    { enabled: hasAnyPendingPayment }
+  );
+
+  useEffect(() => {
+    const items = tasksQuery.data?.items || [];
+    if (items.length === 0) return;
+    const notifications = notificationsQuery.data?.items || [];
+    items.forEach((item) => {
+      const localEntry = pendingPayments[String(item.id)];
+      if (!localEntry) return;
+      if (String(item.status || '').toUpperCase() !== TASK_STATUS.AWAITING_PAYMENT) {
+        clearTaskPaymentPending(item.id);
+        return;
+      }
+      if (
+        findPaymentRejectionNotification(
+          notifications,
+          item.id,
+          localEntry.submittedAtIso
+        )
+      ) {
+        clearTaskPaymentPending(item.id);
+      }
+    });
+  }, [notificationsQuery.data?.items, pendingPayments, tasksQuery.data?.items]);
 
   const assistants = useMemo(() => {
     const liveItems = assistantsQuery.data?.items || [];
@@ -147,6 +183,14 @@ export function CustomerDashboardPage({
       (item) => item.status === TASK_STATUS.AWAITING_PAYMENT
     );
     if (awaitingPayment) {
+      const paymentState = resolveTaskPaymentState(awaitingPayment, pendingPayments);
+      if (paymentState.isPendingApproval) {
+        return {
+          kind: 'paymentPending',
+          task: awaitingPayment,
+          route: buildBookingTrackingRoute(`MW-${awaitingPayment.id}`),
+        };
+      }
       return {
         kind: 'pay',
         task: awaitingPayment,
@@ -168,6 +212,7 @@ export function CustomerDashboardPage({
     candidateReviewsQuery.isLoading,
     completedCandidate,
     isCandidateAlreadyReviewedOnServer,
+    pendingPayments,
     tasksQuery.data,
   ]);
 
@@ -273,11 +318,25 @@ export function CustomerDashboardPage({
       <main className="flex-1">
         {pendingAction && onOpenRoute && (
           <div className="msw-container pt-4 sm:pt-5">
-            <div className="flex flex-col gap-3 rounded-2xl border border-[var(--color-primary-border)]/35 bg-[var(--color-primary-soft)]/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div
+              className={`flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
+                pendingAction.kind === 'paymentPending'
+                  ? 'border-[var(--color-warning-border)] bg-[var(--color-warning-bg)]'
+                  : 'border-[var(--color-primary-border)]/35 bg-[var(--color-primary-soft)]/70'
+              }`}
+            >
               <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface)] text-[var(--color-primary-text)] shadow-[var(--shadow-xs)]">
+                <span
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface)] shadow-[var(--shadow-xs)] ${
+                    pendingAction.kind === 'paymentPending'
+                      ? 'text-[var(--color-warning)]'
+                      : 'text-[var(--color-primary-text)]'
+                  }`}
+                >
                   {pendingAction.kind === 'rate' ? (
                     <Star className="h-5 w-5" aria-hidden="true" />
+                  ) : pendingAction.kind === 'paymentPending' ? (
+                    <Clock className="h-5 w-5" aria-hidden="true" />
                   ) : pendingAction.kind === 'pay' ? (
                     <CreditCard className="h-5 w-5" aria-hidden="true" />
                   ) : (
@@ -302,7 +361,7 @@ export function CustomerDashboardPage({
               </div>
               <Button
                 type="button"
-                variant="primary"
+                variant={pendingAction.kind === 'paymentPending' ? 'outline' : 'primary'}
                 size="sm"
                 onClick={() => onOpenRoute(pendingAction.route)}
                 className="w-full shrink-0 sm:w-auto"
