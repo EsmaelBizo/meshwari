@@ -235,7 +235,7 @@ export function AssistantTopNav({
                     {profileName}
                   </p>
                   <p className="text-xs text-[var(--color-text-muted)]">
-                    {profileRole} · ★ {profile.rating}
+                    {profileRole} · <span className="text-[#F5B400]">★</span> {profile.rating}
                   </p>
                 </div>
                 <button

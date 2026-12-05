@@ -876,7 +876,7 @@ export function FinanceQualityPage() {
             {Number(qualityData.averageRating ?? 0).toFixed(2)}
           </span>
           <div>
-            <div className="text-amber-500 text-sm">
+            <div className="text-[#F5B400] text-sm">
               {'★'.repeat(Math.round(Number(qualityData.averageRating ?? 0)))}
             </div>
             <p className="text-xs font-bold text-[var(--color-text-primary)]">
@@ -940,7 +940,7 @@ export function FinanceQualityPage() {
                   <div className="min-w-0 flex-1 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-bold text-[var(--color-text-primary)]">{author}</span>
-                      <span className="text-amber-500">{'★'.repeat(Number(rev.rating) || 0)}</span>
+                      <span className="text-[#F5B400]">{'★'.repeat(Number(rev.rating) || 0)}</span>
                     </div>
                     {rev.comment && (
                       <p className="mt-1 italic text-[var(--color-text-secondary)]">“{rev.comment}”</p>

@@ -39,8 +39,8 @@
     }
   },
   "findAssistants": {
-    "pageTitle": "ابحث عن المساعد المناسب",
-    "pageSubtitle": "مساعدة محلية متقنة للتسوق والاستلام والمشاوير اليومية.",
+    "pageTitle": "تصفّح الخدمات واختر مساعدك",
+    "pageSubtitle": "استكشف الخدمات المتاحة واختر المساعد المناسب لتنفيذ طلبك.",
     "dismissNotice": "إغلاق الرسالة",
     "filtersApplied": "تم تطبيق عوامل التصفية — عرض {{count}} مساعدون مطابقون.",
     "filtersAppliedSingular": "تم تطبيق عوامل التصفية — عرض {{count}} مساعد مطابق.",
@@ -159,6 +159,7 @@
       "verifiedAria": "مساعد موثّق",
       "verifiedTitle": "مساعد موثّق في مشواري",
       "completedJobs": "{{count}} مهمة منجزة",
+      "moreServicesAria": "خدمات إضافية عددها {{count}}",
       "startingFrom": "يبدأ من",
       "perTask": "/ مهمة",
       "viewProfile": "عرض الملف الشخصي",

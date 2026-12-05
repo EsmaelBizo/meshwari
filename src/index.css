@@ -2,6 +2,54 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+.meshwari-assistant-map-icon {
+  background: transparent;
+  border: 0;
+}
+
+.meshwari-assistant-map-marker {
+  display: block;
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+
+.meshwari-assistant-map-marker__pulse,
+.meshwari-assistant-map-marker__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+.meshwari-assistant-map-marker__pulse {
+  width: 100%;
+  height: 100%;
+  background: rgb(0 109 103 / 24%);
+  animation: meshwari-assistant-map-pulse 1.8s ease-out infinite;
+}
+
+.meshwari-assistant-map-marker__dot {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  background: #006d67;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+}
+
+@keyframes meshwari-assistant-map-pulse {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
 /* ==========================================================================
    MESHWARI DESIGN SYSTEM — SINGLE SOURCE OF TRUTH (LIGHT & DARK THEMES)
    Brand Identity: Deep Teal (#006D67), Fresh Lime (#A4C639), Dark Pine (#182E2C).

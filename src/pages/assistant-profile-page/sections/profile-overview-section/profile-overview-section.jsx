@@ -166,7 +166,7 @@ export function ProfileOverviewSection({
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-b border-[var(--color-divider)]/80 pb-5 text-sm text-[var(--color-text-primary)]">
           <div className="inline-flex items-center gap-1.5">
             <Star
-              className="h-4 w-4 fill-[#D99B26] text-[#D99B26]"
+              className="h-4 w-4 fill-[#F5B400] text-[#F5B400]"
               aria-hidden="true"
             />
             <span className="font-semibold">{formattedRating}</span>

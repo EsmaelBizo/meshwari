@@ -184,7 +184,7 @@ export function AssistantPickerModal({
                       {hasRating ? (
                         <span className="inline-flex items-center gap-1 font-semibold text-[#D97706]">
                           <Star
-                            className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]"
+                            className="h-3.5 w-3.5 fill-[#F5B400] text-[#F5B400]"
                             aria-hidden="true"
                           />
                           {formattedRating} ({formattedReviewCount})

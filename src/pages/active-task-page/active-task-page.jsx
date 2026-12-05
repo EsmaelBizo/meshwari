@@ -13,6 +13,7 @@ import {
   useOnTheWayTask,
   useStartTask,
   useTaskDetail,
+  useTaskSteps,
   useTasks,
   useUpdateTaskStep,
 } from '../../hooks/tasks/use-tasks';
@@ -157,6 +158,7 @@ export function ActiveTaskPage({
 
   const liveTaskId = activeApiTaskSummary?.id || null;
   const taskDetailQuery = useTaskDetail(shouldFetchLive ? liveTaskId : null);
+  const taskStepsQuery = useTaskSteps(shouldFetchLive ? liveTaskId : null);
 
   const onTheWayMutation = useOnTheWayTask();
   const startTaskMutation = useStartTask();
@@ -193,8 +195,27 @@ export function ActiveTaskPage({
 
   const isLoading =
     isLoadingProp ||
-    (shouldFetchLive && (tasksQuery.isLoading || (Boolean(liveTaskId) && taskDetailQuery.isLoading && !taskDetailQuery.data)));
-  const error = errorProp || (shouldFetchLive ? tasksQuery.error || taskDetailQuery.error : null);
+    (shouldFetchLive &&
+      (tasksQuery.isLoading ||
+        (Boolean(liveTaskId) &&
+          (taskDetailQuery.isLoading || taskStepsQuery.isLoading) &&
+          (!taskDetailQuery.data || !taskStepsQuery.data))));
+  const error =
+    errorProp ||
+    (shouldFetchLive
+      ? tasksQuery.error || taskDetailQuery.error || taskStepsQuery.error
+      : null);
+
+  const taskSteps = useMemo(() => {
+    if (!shouldFetchLive) return task?.steps || [];
+    return (taskStepsQuery.data || []).map((step, index) => ({
+      id: step.id,
+      number: index + 1,
+      title: step.title,
+      description: step.description || '',
+      completed: Boolean(step.isDone),
+    }));
+  }, [shouldFetchLive, task?.steps, taskStepsQuery.data]);
 
   const isCompleted =
     task?.status === TASK_STATUS.PENDING_CLIENT_REVIEW ||
@@ -216,7 +237,6 @@ export function ActiveTaskPage({
     );
   }, [task?.status]);
 
-  const taskSteps = task?.steps;
   const completedStepsCount = useMemo(() => {
     if (!taskSteps?.length) return 0;
     return taskSteps.filter((step) => step.completed).length;
@@ -251,11 +271,12 @@ export function ActiveTaskPage({
 
   const handleToggleStep = async (stepId) => {
     if (!task) return;
-    const targetStep = task.steps.find((step) => step.id === stepId);
+    const targetStep = taskSteps.find((step) => step.id === stepId);
+    if (!targetStep) return;
     const nextDone = !targetStep?.completed;
     const allWillBeDone =
       nextDone &&
-      task.steps.every((step) => (step.id === stepId ? true : step.completed));
+      taskSteps.every((step) => (step.id === stepId ? true : step.completed));
 
     if (shouldFetchLive && liveTaskId) {
       try {
@@ -273,7 +294,7 @@ export function ActiveTaskPage({
         showToast(getLocalizedApiErrorMessage(err, t));
       }
     } else {
-      const updatedSteps = task.steps.map((step) =>
+      const updatedSteps = taskSteps.map((step) =>
         step.id === stepId ? { ...step, completed: nextDone } : step
       );
       setLocalTaskOverrides((prev) => ({
@@ -331,6 +352,15 @@ export function ActiveTaskPage({
 
     setIsStatusModalOpen(false);
     showToast(t('activeTask.states.statusUpdatedToast', { status: statusLabel }));
+  };
+
+  const handleRetry = () => {
+    if (onRetry) return onRetry();
+    const refetches = [tasksQuery.refetch()];
+    if (liveTaskId) {
+      refetches.push(taskDetailQuery.refetch(), taskStepsQuery.refetch());
+    }
+    return Promise.all(refetches);
   };
 
   const taskTitle = task?.title || '';
@@ -413,7 +443,7 @@ export function ActiveTaskPage({
                 <Button
                   variant="primary"
                   size="sm"
-                  onClick={onRetry || (() => tasksQuery.refetch())}
+                  onClick={handleRetry}
                 >
                   {t('activeTask.states.tryAgain')}
                 </Button>
@@ -451,7 +481,7 @@ export function ActiveTaskPage({
                 <TaskExecutionCard
                   task={task}
                   statusMeta={statusMeta}
-                  steps={task.steps}
+                  steps={taskSteps}
                   progressPercent={progressPercent}
                   completedStepsCount={completedStepsCount}
                   onToggleStep={handleToggleStep}

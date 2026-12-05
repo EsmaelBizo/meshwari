@@ -14,12 +14,20 @@ const TAG_TONES = {
   lime: 'bg-[var(--color-accent-soft)] text-[var(--color-accent-text)]',
 };
 
+const MAX_VISIBLE_TAGS = 3;
+
 /**
  * Assistant summary card.
  */
 export function AssistantCard({ assistant, onViewProfile }) {
   const { t, i18n } = useTranslation(['services', 'common']);
   const avatarClasses = AVATAR_TONES[assistant.avatarTone] || AVATAR_TONES.mint;
+  const tags = Array.isArray(assistant.tags) ? assistant.tags : [];
+  const visibleTags = tags.slice(0, MAX_VISIBLE_TAGS);
+  const hiddenTagCount = tags.length - visibleTags.length;
+  const formattedHiddenTagCount = formatNumber(hiddenTagCount, {
+    language: i18n.language,
+  });
 
   const specialty = assistant.specialty
     ? t(`findAssistants.assistants.${assistant.id}.specialty`, {
@@ -123,9 +131,9 @@ export function AssistantCard({ assistant, onViewProfile }) {
           </div>
         </div>
 
-        {/* Skill / trait badges */}
+        {/* Show a compact set of services and skills to keep cards short. */}
         <div className="mt-3.5 flex flex-wrap gap-1.5">
-          {(assistant.tags || []).map((tag) => (
+          {visibleTags.map((tag) => (
             <span
               key={tag.id || tag.label}
               className={`inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-semibold ${
@@ -137,6 +145,19 @@ export function AssistantCard({ assistant, onViewProfile }) {
                 : tag.label}
             </span>
           ))}
+          {hiddenTagCount > 0 && (
+            <span
+                aria-label={t('findAssistants.card.moreServicesAria', {
+                  count: formattedHiddenTagCount,
+                })}
+                title={t('findAssistants.card.moreServicesAria', {
+                  count: formattedHiddenTagCount,
+                })}
+                className="inline-flex items-center rounded-lg bg-[var(--color-background-secondary)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-secondary)]"
+            >
+                +{formattedHiddenTagCount}
+            </span>
+          )}
         </div>
       </div>
 

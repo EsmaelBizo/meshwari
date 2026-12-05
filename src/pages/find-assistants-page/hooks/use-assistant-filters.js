@@ -45,10 +45,13 @@ function deriveQuickFilter(filters) {
 /**
  * Page-local hook for searching, filtering, sorting, and paginating assistants.
  */
-export function useAssistantFilters(assistants = []) {
+export function useAssistantFilters(assistants = [], initialSearchQuery = '') {
   const { t, i18n } = useTranslation(['services', 'common']);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
-  const [searchInput, setSearchInput] = useState('');
+  const [filters, setFilters] = useState(() => ({
+    ...DEFAULT_FILTERS,
+    searchQuery: initialSearchQuery,
+  }));
+  const [searchInput, setSearchInput] = useState(initialSearchQuery);
   const [currentPage, setCurrentPage] = useState(1);
 
   const activeQuickFilter = useMemo(() => deriveQuickFilter(filters), [filters]);

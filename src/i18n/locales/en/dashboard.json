@@ -64,34 +64,15 @@
       "approveCta": "Review task"
     },
     "hero": {
-      "titlePrefix": "Your Personal Assistant,",
-      "titleHighlight": "On Demand.",
-      "subtitle": "Delegate your daily tasks and save your time. Book a trusted assistant by the hour (1–4 hrs) for shopping, pickups, and multi-stop errands with verified completion proof.",
-      "searchFormAria": "Start an errand request",
-      "searchInputLabel": "Describe the errand or task you need help with today",
-      "searchPlaceholder": "What errand or task can we handle today?",
-      "clearAria": "Clear errand description",
-      "submitAria": "Plan this errand",
-      "planButton": "Plan",
-      "validationError": "Enter a brief errand description or pick one of the presets below.",
-      "presetsGroupAria": "Popular errand templates",
-      "presets": {
-        "market-pharmacy": {
-          "label": "Market & Pharmacy Run",
-          "prompt": "Pick up prescription from Al-Shifa Pharmacy and fresh produce from the local market",
-          "category": "Shopping & Pharmacy"
-        },
-        "urgent-pickup": {
-          "label": "Urgent Pickup & Drop-off",
-          "prompt": "Collect signed documents from downtown office and deliver to home address",
-          "category": "Pickup & Drop-off"
-        },
-        "grocery-shopping": {
-          "label": "Grocery List Shopping",
-          "prompt": "Weekly supermarket grocery list with photo receipt verification and doorstep drop-off",
-          "category": "Grocery Shopping"
-        }
-      }
+      "titlePrefix": "Meshwari services,",
+      "titleHighlight": "for what you need.",
+      "subtitle": "Browse available services and choose the right assistant for your request.",
+      "searchFormAria": "Search available services",
+      "searchInputLabel": "Search for a service",
+      "searchPlaceholder": "What service are you looking for?",
+      "clearAria": "Clear search",
+      "submitAria": "Browse services",
+      "browseButton": "Browse services"
     },
     "planner": {
       "headingLine1": "Delegate your",
@@ -310,6 +291,15 @@
       "completed": "This booking and payment are verified and complete.",
       "cancelled": "This booking was cancelled.",
       "rejected": "This request was declined by the assistant."
+    },
+    "map": {
+      "title": "Assistant location",
+      "demoBadge": "Demo",
+      "simulationNotice": "This is a simulated map animation, not a real location or live GPS tracking.",
+      "onTheWay": "Assistant is on the way to your location",
+      "inProgress": "Assistant is working on the task",
+      "assistantMarker": "Simulated assistant location",
+      "destinationMarker": "Task destination"
     },
     "progress": {
       "heading": "Task progress",
@@ -708,6 +698,7 @@
       "taskPayment": "Task payment",
       "taskSteps": "Task steps",
       "taskStepsDescription": "Follow the sequence and mark each step complete as you progress.",
+      "noSteps": "No execution steps have been saved for this task.",
       "stepsCompleted": "{{completed}} of {{total}} completed",
       "markCompleteAria": "Mark complete: Step {{number}}, {{title}}",
       "markIncompleteAria": "Mark incomplete: Step {{number}}, {{title}}",

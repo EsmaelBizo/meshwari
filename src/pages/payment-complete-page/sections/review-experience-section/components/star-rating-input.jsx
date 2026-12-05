@@ -103,8 +103,8 @@ export function StarRatingInput({
                 aria-hidden="true"
                 className={`h-5 w-5 sm:h-[22px] sm:w-[22px] transition-transform duration-150 group-hover:scale-110 ${
                   isFilled
-                    ? 'fill-[var(--color-accent)] text-[var(--color-accent-text)]'
-                    : 'fill-[var(--color-border)] text-[var(--color-border)] group-hover:fill-[var(--color-accent)]/50 group-hover:text-[var(--color-accent)]/70'
+                    ? 'fill-[#F5B400] text-[#F5B400]'
+                    : 'fill-[var(--color-border)] text-[var(--color-border)] group-hover:fill-[#F5B400]/50 group-hover:text-[#F5B400]/70'
                 }`}
               />
             </button>

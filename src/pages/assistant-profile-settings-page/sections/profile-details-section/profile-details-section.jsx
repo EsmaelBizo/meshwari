@@ -95,7 +95,7 @@ export function ProfileDetailsSection({
             {savedProfile.rating !== null && savedProfile.ratingCount > 0 && (
               <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-background-secondary)] px-2.5 py-1 text-xs font-semibold text-[var(--color-text-primary)]">
                 <Star
-                  className="h-3.5 w-3.5 fill-[#D97706] text-[#D97706]"
+                  className="h-3.5 w-3.5 fill-[#F5B400] text-[#F5B400]"
                   aria-hidden="true"
                 />
                 <span>{savedProfile.rating.toFixed(1)}</span>

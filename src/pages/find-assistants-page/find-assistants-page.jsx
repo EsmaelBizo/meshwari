@@ -14,6 +14,7 @@ import './find-assistants-page.css';
 export function FindAssistantsPage({
   assistants = [],
   isLoading = false,
+  initialSearchQuery = '',
   onSelectAssistant,
   onViewFullProfile,
 }) {
@@ -40,7 +41,7 @@ export function FindAssistantsPage({
     handleSearchInputChange,
     handleSearchSubmit,
     resetAllFilters,
-  } = useAssistantFilters(assistants);
+  } = useAssistantFilters(assistants, initialSearchQuery);
 
   const showTransientNotice = (message) => {
     setNotice(message);

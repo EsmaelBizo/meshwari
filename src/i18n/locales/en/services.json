@@ -39,8 +39,8 @@
     }
   },
   "findAssistants": {
-    "pageTitle": "Find the right assistant",
-    "pageSubtitle": "Skilled local help for shopping, pickups, and everyday errands.",
+    "pageTitle": "Browse services and find your assistant",
+    "pageSubtitle": "Explore available services and choose the right assistant for your request.",
     "dismissNotice": "Dismiss message",
     "filtersApplied": "Filters applied — showing {{count}} matching assistants.",
     "filtersAppliedSingular": "Filters applied — showing {{count}} matching assistant.",
@@ -159,6 +159,7 @@
       "verifiedAria": "Verified assistant",
       "verifiedTitle": "Verified Meshwari assistant",
       "completedJobs": "{{count}} completed jobs",
+      "moreServicesAria": "{{count}} more services",
       "startingFrom": "Starting from",
       "perTask": "/ task",
       "viewProfile": "View profile",

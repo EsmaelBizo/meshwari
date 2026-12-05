@@ -92,7 +92,7 @@ export function AssistantPreviewCard({
               <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--color-text-primary)]">
                 <span className="tabular-nums">{assistant.rating ?? '—'}</span>
                 <Star
-                  className="h-3 w-3 fill-[var(--color-text-primary)] text-[var(--color-text-primary)]"
+                  className="h-3 w-3 fill-[#F5B400] text-[#F5B400]"
                   aria-hidden="true"
                 />
               </span>

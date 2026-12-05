@@ -97,7 +97,7 @@ export function ReviewExperienceSection({
                       aria-hidden="true"
                       className={`h-4 w-4 ${
                         star <= submittedReview.rating
-                          ? 'fill-[var(--color-accent)] text-[var(--color-accent-text)]'
+                          ? 'fill-[#F5B400] text-[#F5B400]'
                           : 'fill-[var(--color-border)] text-[var(--color-border)]'
                       }`}
                     />

@@ -9,13 +9,11 @@ import {
   buildPaymentCompleteRoute,
 } from '../../constants/route-name';
 import { TASK_STATUS } from '../../constants/task-status';
-import { useBrowseAssistants } from '../../hooks/assistants/use-assistants';
 import { useNotificationsList } from '../../hooks/notifications/use-notifications-api';
 import { useAssistantReviews } from '../../hooks/reviews/use-reviews';
 import { useTasks } from '../../hooks/tasks/use-tasks';
 import { useMyProfile } from '../../hooks/users/use-my-profile';
 import { useScrollProgress } from '../../hooks/use-scroll-progress';
-import { centsToUnits } from '../../i18n/formatters';
 import { useAuthStore } from '../../store/auth-store';
 import {
   clearTaskPaymentPending,
@@ -27,75 +25,20 @@ import {
   markTaskAsReviewed,
   useReviewedTaskIds,
 } from '../../utils/reviewed-tasks';
-import {
-  DURATION_OPTIONS,
-  ERRAND_PRESETS,
-} from './data/customer-dashboard-data';
 import CustomerFooter from './sections/customer-footer/customer-footer';
 import CustomerHeader from './sections/customer-header/customer-header';
-import ErrandHeroSection from './sections/errand-hero-section/errand-hero-section';
-import ErrandPlannerSection from './sections/errand-planner-section/errand-planner-section';
-
-function mapDashboardAssistant(item, fallbackName = '') {
-  const user = item?.user || item || {};
-  const rawName =
-    (typeof item?.fullName === 'string' && item.fullName.trim()) ||
-    (typeof user?.fullName === 'string' && user.fullName.trim()) ||
-    [user.firstName || item?.firstName, user.lastName || item?.lastName]
-      .filter((part) => typeof part === 'string' && part.trim())
-      .join(' ') ||
-    item?.name ||
-    '';
-  const name = rawName || fallbackName;
-  const services = Array.isArray(item?.services) ? item.services : [];
-  const serviceRate = services.find((service) => Number.isFinite(Number(service?.hourlyRate)))
-    ?.hourlyRate;
-  const hourlyCents = Number.isFinite(Number(item?.hourlyRate))
-    ? Number(item.hourlyRate)
-    : Number(serviceRate);
-  const ratingCount = Number(item?.ratingCount ?? 0);
-  const ratingRaw = item?.ratingAvg ?? item?.averageRating ?? item?.rating;
-  const rating =
-    ratingCount > 0 && Number.isFinite(Number(ratingRaw)) ? Number(ratingRaw) : null;
-  const initials = name
-    ? name
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((p) => p[0])
-        .join('')
-        .toUpperCase()
-    : 'A';
-  const specialty = services
-    .map((s) => s?.category?.name || s?.name || '')
-    .filter(Boolean)
-    .join(' · ');
-
-  return {
-    id: String(item.userId ?? item.id),
-    name,
-    initials: initials || 'A',
-    rating,
-    completedTasks: Number(item.tasksDone ?? item.completedTasksCount ?? item.completedJobs ?? 0) || 0,
-    hourlyRate: Number.isFinite(hourlyCents) ? centsToUnits(hourlyCents) : null,
-    area: item.workArea || item.city || '',
-    specialty: specialty || item.workArea || item.city || '',
-    isAvailable: Boolean(item.isAvailable),
-    bio: item.bio || '',
-  };
-}
+import ServiceSearchHeroSection from './sections/service-search-hero-section/service-search-hero-section';
 
 export function CustomerDashboardPage({
   showHeader = true,
   showFooter = true,
-  onContinueToRequest,
+  onBrowseServices,
   onOpenRoute,
 } = {}) {
   const { t } = useTranslation(['dashboard', 'common']);
   const { isScrolled } = useScrollProgress(12);
   const user = useAuthStore((state) => state.user);
   const profileQuery = useMyProfile({ enabled: showHeader });
-  const assistantsQuery = useBrowseAssistants({ availableOnly: true, limit: 10 });
   const tasksQuery = useTasks({ page: 1, limit: 10 });
   const reviewedTaskIds = useReviewedTaskIds();
   const pendingPayments = usePendingPayments();
@@ -127,12 +70,6 @@ export function CustomerDashboardPage({
       }
     });
   }, [notificationsQuery.data?.items, pendingPayments, tasksQuery.data?.items]);
-
-  const assistants = useMemo(() => {
-    const liveItems = assistantsQuery.data?.items || [];
-    const fallbackName = t('common:roles.assistant');
-    return liveItems.map((item) => mapDashboardAssistant(item, fallbackName));
-  }, [assistantsQuery.data, t]);
 
   const completedCandidate = useMemo(() => {
     const items = tasksQuery.data?.items || [];
@@ -228,77 +165,13 @@ export function CustomerDashboardPage({
 
   const [activeNavId, setActiveNavId] = useState('home');
   const [query, setQuery] = useState('');
-  const [selectedPresetId, setSelectedPresetId] = useState(null);
-  const [selectedHours, setSelectedHours] = useState(2);
-  const [assistantIndex, setAssistantIndex] = useState(0);
-  const [hasValidationError, setHasValidationError] = useState(false);
-
-  const safeIndex = assistants.length > 0 ? assistantIndex % assistants.length : 0;
-  const currentAssistant = assistants[safeIndex] || null;
-
-  const validationError = hasValidationError
-    ? t('customerDashboard.hero.validationError')
-    : '';
-
-  const handleQueryChange = (value) => {
-    setQuery(value);
-    if (hasValidationError && value.trim().length > 0) {
-      setHasValidationError(false);
-    }
-    if (selectedPresetId) {
-      const matched = ERRAND_PRESETS.find((item) => {
-        const localizedPrompt = t(`customerDashboard.hero.presets.${item.id}.prompt`, {
-          defaultValue: item.prompt,
-        });
-        return localizedPrompt === value || item.prompt === value;
-      });
-      if (!matched) {
-        setSelectedPresetId(null);
-      }
-    }
-  };
 
   const handleClearQuery = () => {
     setQuery('');
-    setSelectedPresetId(null);
-    setHasValidationError(false);
   };
 
-  const handleSelectPreset = (preset) => {
-    setSelectedPresetId(preset.id);
-    setQuery(
-      t(`customerDashboard.hero.presets.${preset.id}.prompt`, {
-        defaultValue: preset.prompt,
-      })
-    );
-    setSelectedHours(preset.recommendedHours);
-    setHasValidationError(false);
-  };
-
-  const handleOpenDraftPreview = () => {
-    if (!query.trim()) {
-      setHasValidationError(true);
-      return;
-    }
-    setHasValidationError(false);
-    onContinueToRequest?.({
-      query,
-      presetId: selectedPresetId,
-      durationHours: selectedHours,
-      assistantId: currentAssistant?.id,
-    });
-  };
-
-  const handleSelectPreviousAssistant = () => {
-    if (assistants.length === 0) return;
-    setAssistantIndex(
-      (prev) => (prev - 1 + assistants.length) % assistants.length
-    );
-  };
-
-  const handleSelectNextAssistant = () => {
-    if (assistants.length === 0) return;
-    setAssistantIndex((prev) => (prev + 1) % assistants.length);
+  const handleBrowseServices = () => {
+    onBrowseServices?.(query.trim());
   };
 
   return (
@@ -334,7 +207,10 @@ export function CustomerDashboardPage({
                   }`}
                 >
                   {pendingAction.kind === 'rate' ? (
-                    <Star className="h-5 w-5" aria-hidden="true" />
+                    <Star
+                      className="h-5 w-5 fill-[#F5B400] text-[#F5B400]"
+                      aria-hidden="true"
+                    />
                   ) : pendingAction.kind === 'paymentPending' ? (
                     <Clock className="h-5 w-5" aria-hidden="true" />
                   ) : pendingAction.kind === 'pay' ? (
@@ -372,28 +248,11 @@ export function CustomerDashboardPage({
           </div>
         )}
 
-        <ErrandHeroSection
+        <ServiceSearchHeroSection
           query={query}
-          selectedPresetId={selectedPresetId}
-          presets={ERRAND_PRESETS}
-          validationError={validationError}
-          onQueryChange={handleQueryChange}
+          onQueryChange={setQuery}
           onClearQuery={handleClearQuery}
-          onSelectPreset={handleSelectPreset}
-          onSubmitSearch={handleOpenDraftPreview}
-        />
-
-        <ErrandPlannerSection
-          durationOptions={DURATION_OPTIONS}
-          selectedHours={selectedHours}
-          assistant={currentAssistant}
-          isLoadingAssistants={assistantsQuery.isLoading}
-          assistantIndex={safeIndex}
-          totalAssistants={assistants.length}
-          onSelectHours={setSelectedHours}
-          onSelectPreviousAssistant={handleSelectPreviousAssistant}
-          onSelectNextAssistant={handleSelectNextAssistant}
-          onContinueToRequest={handleOpenDraftPreview}
+          onSubmitSearch={handleBrowseServices}
         />
       </main>
 

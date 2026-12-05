@@ -270,7 +270,7 @@ All three customer-facing pages were adapted to Meshwari's latest architecture, 
 ## Stage 8 — NestJS Authentication API Integration & Demo Auth Removal
 
 ### 1. Integrated Authentication Endpoints
-Base URL configured via `VITE_API_BASE_URL` (defaulting to `http://localhost:3000` in `.env` / `.env.example`):
+Base URL configured via `VITE_API_BASE_URL` (defaulting to `https://mushari-production.up.railway.app` in `.env` / `.env.example`):
 - `POST /auth/register`: Registers `CLIENT` or `ASSISTANT` accounts (`{ fullName, phone, password, role }`). `ADMIN` is never exposed for public registration.
 - `POST /auth/login`: Authenticates with `{ phone, password }`, storing `{ user, accessToken, refreshToken, expiresIn }` and redirecting by role.
 - `POST /auth/refresh`: Exchanges `{ refreshToken }` for rotated `{ accessToken, refreshToken, expiresIn }`.
@@ -279,7 +279,7 @@ Base URL configured via `VITE_API_BASE_URL` (defaulting to `http://localhost:300
 - `POST /auth/logout-others`: Revokes all other active sessions on the server and invalidates the `['auth', 'sessions']` query.
 
 ### 2. API Client & Authentication Architecture
-- **Environment Config**: `.env` and `.env.example` define `VITE_API_BASE_URL=http://localhost:3000`, read once in `src/services/api/client.js`.
+- **Environment Config**: `.env` and `.env.example` define `VITE_API_BASE_URL=https://mushari-production.up.railway.app`, read once in `src/services/api/client.js`.
 - **API Layer (`src/services/api/`)**:
   - `client.js`: Centralized Axios instance setting `Content-Type: application/json`, `Accept-Language`, and `Authorization: Bearer <accessToken>`.
   - `auth.api.js`: Typed/structured wrappers strictly for the 6 documented `/auth/*` endpoints.
@@ -322,7 +322,7 @@ Base URL configured via `VITE_API_BASE_URL` (defaulting to `http://localhost:300
   - Local relative import audit across `src/`.
   - 100% EN/AR JSON key parity across all 7 translation namespaces.
   - Zero remaining demo auth artifacts (`INITIAL_ACTIVE_SESSIONS`, `restorePreviewSession`, `previewWorkspacesTitle`, hardcoded `Sarah Morgan` / `Jordan Davis` in layouts/profile).
-- **Unverified in Offline Sandbox** (requires local `npm install` and running NestJS backend at `http://localhost:3000`):
+- **Unverified in Offline Sandbox** (requires local `npm install` and access to the API at `https://mushari-production.up.railway.app`):
   - `npm run build` (`vite build`) — `node_modules/` is not bundled and `npm install` is disabled in the offline sandbox.
   - Live API calls (`POST /auth/register`, `POST /auth/login`, `POST /auth/refresh` rotation & concurrent `401` queue, `GET /auth/sessions`, `POST /auth/logout`, `POST /auth/logout-others`) and live HTTP `400`/`401`/`403`/`409`/`429` responses.
   - Live browser visual verification across EN/AR, RTL/LTR, and Light/Dark/System themes.
@@ -435,7 +435,7 @@ Base URL configured via `VITE_API_BASE_URL` (defaulting to `http://localhost:300
 ## Stage 11 — Full NestJS Backend API Integration (Postman Contract)
 
 ### 1. API Client, Environment & Money Formatting
-- **Environment**: `VITE_API_BASE_URL=http://localhost:3000` in `.env` and `.env.example`, read centrally in `src/services/api/client.js`.
+- **Environment**: `VITE_API_BASE_URL=https://mushari-production.up.railway.app` in `.env` and `.env.example`, read centrally in `src/services/api/client.js`.
 - **Multipart `FormData` Support (`src/services/api/client.js`)**: Request interceptor deletes `Content-Type` when `config.data instanceof FormData` so Axios/browser generates the `multipart/form-data; boundary=...` header for `POST /verification`, `POST /tasks/:id/proofs`, and `POST /payments/tasks/:taskId`.
 - **Response & Blob Helpers (`src/services/api/response-utils.js`, `src/hooks/use-protected-image.js`)**: Standardized `{ success: true, data }` unwrapping, array/paginated list normalization (`normalizePaginatedResponse`), and authenticated `Blob` object URL fetching for `GET /verification/:id/file?kind=...` and `GET /payments/:id/proof`.
 - **Integer Cents Formatting (`src/i18n/formatters.js`)**: Added `centsToUnits(cents)` and `formatCents(cents, options)` to convert backend integer cents (`1000 = $10.00`) across all customer, assistant, and admin views.
@@ -458,7 +458,7 @@ Base URL configured via `VITE_API_BASE_URL` (defaulting to `http://localhost:300
   - `admin-dashboard.api.js`: `GET /admin/analytics/overview`, `GET /admin/operations/summary`, `GET /admin/operations/requests`, `GET /admin/accounts/summary`, `GET /admin/accounts`, `GET /admin/finance/summary`, `GET /admin/finance/transactions`, `GET /admin/finance/settlements/summary`, `GET /admin/quality`.
 
 ### 3. Running Frontend with NestJS Backend
-1. Start the NestJS backend at `http://localhost:3000` and run `npx prisma migrate deploy && npx prisma db seed`.
-2. Ensure `.env` contains `VITE_API_BASE_URL=http://localhost:3000`.
+1. Make sure the API at `https://mushari-production.up.railway.app` is available.
+2. Ensure `.env` contains `VITE_API_BASE_URL=https://mushari-production.up.railway.app`.
 3. Install dependencies and start Vite: `npm install && npm run dev`.
 4. See `BACKEND_API_GAPS.md` for frontend features awaiting additional backend endpoints.

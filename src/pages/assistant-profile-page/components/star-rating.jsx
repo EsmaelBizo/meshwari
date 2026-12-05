@@ -45,7 +45,7 @@ export function StarRating({
             aria-hidden="true"
             className={`${iconSize} ${
               isFilled
-                ? 'fill-[#D99B26] text-[#D99B26]'
+                ? 'fill-[#F5B400] text-[#F5B400]'
                 : 'fill-[var(--color-surface-muted)] text-[var(--color-border)]'
             }`}
           />

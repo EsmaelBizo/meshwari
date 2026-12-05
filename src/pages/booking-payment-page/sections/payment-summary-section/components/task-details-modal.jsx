@@ -75,7 +75,7 @@ export function TaskDetailsModal({ booking, isOpen, onClose }) {
           </div>
           <div className="flex items-center gap-1 text-xs font-semibold text-[var(--color-text-primary)] msw-num">
             <Star
-              className="h-3.5 w-3.5 fill-[var(--color-accent)] text-[var(--color-accent)]"
+              className="h-3.5 w-3.5 fill-[#F5B400] text-[#F5B400]"
               aria-hidden="true"
             />
             <span>{booking.assistant.rating}</span>

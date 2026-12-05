@@ -76,17 +76,23 @@ export function EarningsSettlementsPage() {
     const grossCents = txItems
       .filter((tx) => tx.type === 'EARNING')
       .reduce((sum, tx) => sum + Number(tx.amount ?? 0), 0);
+    const approvedExpensesCents = txItems
+      .filter((tx) => tx.type === 'EXPENSE')
+      .reduce((sum, tx) => sum + Math.abs(Number(tx.amount ?? 0)), 0);
     const commissionCents = txItems
       .filter((tx) => tx.type === 'COMMISSION')
       .reduce((sum, tx) => sum + Math.abs(Number(tx.amount ?? 0)), 0);
 
     const taskPayments = centsToUnits(grossCents);
+    const approvedExpenses = centsToUnits(approvedExpensesCents);
     const adjustments = -centsToUnits(commissionCents);
-    const total = centsToUnits(Math.max(0, grossCents - commissionCents));
+    const total = centsToUnits(
+      grossCents + approvedExpensesCents - commissionCents
+    );
 
     return {
       taskPayments,
-      approvedExpenses: 0,
+      approvedExpenses,
       adjustments,
       total,
       grossEarnings: taskPayments,

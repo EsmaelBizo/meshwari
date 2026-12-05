@@ -45,7 +45,7 @@ export function RatingBreakdown({
             <span className="inline-flex w-8 shrink-0 items-center justify-end gap-0.5 text-xs font-medium text-[var(--color-text-secondary)]">
               <span>{formattedStars}</span>
               <Star
-                className="h-3 w-3 fill-[var(--color-text-muted)] text-[var(--color-text-muted)]"
+                className="h-3 w-3 fill-[#F5B400] text-[#F5B400]"
                 aria-hidden="true"
               />
             </span>

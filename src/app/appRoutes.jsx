@@ -350,10 +350,11 @@ function CustomerDashboardRoute() {
     <CustomerDashboardPage
       showHeader={false}
       showFooter={false}
-      onContinueToRequest={(draft) =>
-        navigate(ROUTES.CREATE_REQUEST, { state: draft })
+      onBrowseServices={(searchQuery) =>
+        navigate(ROUTES.FIND_ASSISTANTS, {
+          state: { searchQuery },
+        })
       }
-      onBrowseAssistants={() => navigate(ROUTES.FIND_ASSISTANTS)}
       onOpenRoute={(route) => {
         if (route) navigate(route);
       }}
@@ -363,6 +364,7 @@ function CustomerDashboardRoute() {
 
 function FindAssistantsRoute() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { t } = useTranslation(['services', 'common']);
   const [selectedForService, setSelectedForService] = useState(null);
   const assistantsQuery = useBrowseAssistants({ limit: 50 });
@@ -391,6 +393,7 @@ function FindAssistantsRoute() {
       <FindAssistantsPage
         assistants={liveAssistants}
         isLoading={assistantsQuery.isLoading}
+        initialSearchQuery={location.state?.searchQuery ?? ''}
         onSelectAssistant={(assistant) => {
           setSelectedForService(assistant);
         }}

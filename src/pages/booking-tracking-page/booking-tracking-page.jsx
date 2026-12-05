@@ -26,6 +26,7 @@ import { TASK_STATUS } from '../../constants/task-status';
 import { centsToUnits, formatCurrency } from '../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import AssistantProfileModal from './components/assistant-profile-modal';
+import AssistantLocationMap from './components/assistant-location-map';
 import BookingTrackingHeader from './components/booking-tracking-header';
 import { useBookingTracking } from './hooks/use-booking-tracking';
 import BookingSidebarSection from './sections/booking-sidebar-section/booking-sidebar-section';
@@ -79,6 +80,9 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
   const isCompleted = booking?.status === TASK_STATUS.COMPLETED;
   const canCancel =
     booking?.status === TASK_STATUS.PENDING || booking?.status === TASK_STATUS.ACCEPTED;
+  const canTrackAssistant =
+    booking?.status === TASK_STATUS.ON_THE_WAY ||
+    booking?.status === TASK_STATUS.IN_PROGRESS;
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
@@ -233,6 +237,12 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                   <TaskProgressSection booking={booking} />
                 </Reveal>
 
+                {canTrackAssistant && (
+                  <Reveal delay={0.5}>
+                    <AssistantLocationMap status={booking.status} />
+                  </Reveal>
+                )}
+
                 {/* Live Customer Actions & Expenses Review */}
                 {(expenses.length > 0 || canApproveCompletion || canPay || canCancel || isCompleted) && (
                   <Reveal delay={0}>
@@ -297,7 +307,10 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                               size="sm"
                               onClick={() => navigate(buildPaymentCompleteRoute(booking.reference))}
                             >
-                              <Star className="h-4 w-4" aria-hidden="true" />
+                              <Star
+                                className="h-4 w-4 fill-[#F5B400] text-[#F5B400]"
+                                aria-hidden="true"
+                              />
                               {booking.hasReview
                                 ? t('bookingTracking.actions.viewReceiptAndReview')
                                 : t('bookingTracking.actions.rateAssistantAndReceipt')}

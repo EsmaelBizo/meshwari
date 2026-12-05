@@ -81,7 +81,7 @@ export function AssistantCard({ assistant, onViewProfile, onOpenChat }) {
 
       <div className="mt-3.5 flex items-center gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]">
         <Star
-          className="h-4 w-4 fill-[#E5A91D] text-[#E5A91D]"
+          className="h-4 w-4 fill-[#F5B400] text-[#F5B400]"
           aria-hidden="true"
         />
         <span

@@ -127,7 +127,7 @@ export function AssistantProfileModal({ isOpen, onClose, assistant }) {
             </p>
             <p className="mt-1 flex items-center gap-1.5 font-display text-lg font-bold tabular-nums text-[var(--color-text-primary)]">
               <Star
-                className="h-4 w-4 fill-[#E5A91D] text-[#E5A91D]"
+                className="h-4 w-4 fill-[#F5B400] text-[#F5B400]"
                 aria-hidden="true"
               />
               {assistant.rating != null

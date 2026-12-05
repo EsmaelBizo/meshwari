@@ -53,7 +53,7 @@ export function StepVisual({ stepId, stepBadge }) {
                   <span className="inline-flex items-center gap-1 text-[9px] text-[var(--color-text-secondary)]">
                     <span>{t('howItWorks.visuals.step02Verified')}</span>
                     <span aria-hidden="true">•</span>
-                    <Star className="h-2.5 w-2.5 fill-[var(--color-primary-text)] text-[var(--color-primary-text)]" aria-hidden="true" />
+                    <Star className="h-2.5 w-2.5 fill-[#F5B400] text-[#F5B400]" aria-hidden="true" />
                     <span dir="ltr" className="msw-ltr-isolate">4.9</span>
                   </span>
                 </div>

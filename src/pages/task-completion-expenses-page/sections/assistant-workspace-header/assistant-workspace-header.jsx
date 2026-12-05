@@ -236,7 +236,7 @@ export function AssistantWorkspaceHeader({
                     </p>
                     <p className="flex items-center gap-1 text-xs text-[var(--meshwari-ink-muted)]">
                       <Star
-                        className="h-3.5 w-3.5 fill-[var(--meshwari-lime)] text-[var(--meshwari-lime)]"
+                        className="h-3.5 w-3.5 fill-[#F5B400] text-[#F5B400]"
                         aria-hidden="true"
                       />
                       {Number.isFinite(rating) && rating > 0 && (

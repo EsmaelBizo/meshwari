@@ -352,7 +352,7 @@ export function CreateRequestPage({
                         {formattedSelectedRating ? (
                           <span className="inline-flex items-center gap-0.5 font-semibold text-[#D97706]">
                             <Star
-                              className="h-3 w-3 fill-[#F59E0B] text-[#F59E0B]"
+                              className="h-3 w-3 fill-[#F5B400] text-[#F5B400]"
                               aria-hidden="true"
                             />
                             {formattedSelectedRating}
