@@ -5,48 +5,9 @@ import {
   useMarkNotificationRead,
   useNotificationsList,
 } from '../../../hooks/notifications/use-notifications-api';
-import {
-  buildBookingPaymentRoute,
-  buildBookingTrackingRoute,
-  buildPaymentCompleteRoute,
-} from '../../../constants/route-name';
+import { ROUTES } from '../../../constants/route-name';
 import { formatDate } from '../../../i18n/formatters';
-
-const TASK_STATUSES = new Set([
-  'PENDING',
-  'ACCEPTED',
-  'ON_THE_WAY',
-  'IN_PROGRESS',
-  'PENDING_CLIENT_REVIEW',
-  'AWAITING_PAYMENT',
-  'COMPLETED',
-  'CANCELLED',
-  'REJECTED',
-]);
-
-function getTaskRoute(item) {
-  const taskId = item.taskId ?? item.data?.taskId ?? item.referenceId;
-  const cleanedTaskId = String(taskId ?? '').replace(/^MW-/i, '').trim();
-  if (!/^\d+$/.test(cleanedTaskId)) return null;
-
-  const candidateStatus = String(
-    item.taskStatus ?? item.data?.taskStatus ?? item.status ?? ''
-  ).toUpperCase();
-  const status = TASK_STATUSES.has(candidateStatus) ? candidateStatus : '';
-  const type = String(item.type || item.category || '').toLowerCase();
-  const bookingReference = `MW-${cleanedTaskId}`;
-
-  if (
-    status === 'AWAITING_PAYMENT' ||
-    (type.includes('payment') && !['COMPLETED', 'PAID'].includes(status))
-  ) {
-    return buildBookingPaymentRoute(bookingReference);
-  }
-  if (status === 'COMPLETED') {
-    return buildPaymentCompleteRoute(bookingReference);
-  }
-  return buildBookingTrackingRoute(bookingReference);
-}
+import { resolveNotificationTarget } from '../../../utils/notification-navigation';
 
 function mapApiNotification(item, lang) {
   const createdAt = item.createdAt ? new Date(item.createdAt) : new Date();
@@ -57,14 +18,9 @@ function mapApiNotification(item, lang) {
     : type.includes('offer')
       ? 'offers'
       : 'booking';
-  const explicitRoute = item.targetRoute || item.actionPath || item.data?.targetRoute;
+  const target = resolveNotificationTarget(item, 'CLIENT');
   const targetRoute =
-    typeof explicitRoute === 'string' &&
-    explicitRoute.startsWith('/') &&
-    !explicitRoute.startsWith('//') &&
-    !explicitRoute.includes('\\')
-      ? explicitRoute
-      : getTaskRoute(item);
+    target?.to && target.to !== ROUTES.CUSTOMER_NOTIFICATIONS ? target.to : null;
 
   return {
     id: item.id,
@@ -78,6 +34,7 @@ function mapApiNotification(item, lang) {
     referenceId: item.taskId ? `MW-${item.taskId}` : item.referenceId || '',
     detail: item.detail || {},
     targetRoute,
+    targetState: target?.state,
     raw: item,
   };
 }
@@ -229,7 +186,7 @@ export function useNotifications({ onNavigateToRoute } = {}) {
         markReadMutation.mutate(notification.id);
       }
       if (notification?.targetRoute && typeof onNavigateToRoute === 'function') {
-        onNavigateToRoute(notification.targetRoute);
+        onNavigateToRoute(notification.targetRoute, notification.targetState);
         return;
       }
       setSelectedNotificationId(notification?.id ?? null);

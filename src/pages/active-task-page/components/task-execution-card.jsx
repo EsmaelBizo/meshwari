@@ -30,18 +30,12 @@ export function TaskExecutionCard({
   const language = i18n.resolvedLanguage || i18n.language;
   const firstIncompleteIndex = steps.findIndex((step) => !step.completed);
 
-  const statusLabel = t(`activeTask.statuses.${statusMeta.value}.label`, {
-    defaultValue: statusMeta.label,
+  const statusLabel = t(`common:status.${statusMeta.translationKey}`, {
+    defaultValue: statusMeta.value,
   });
-  const category = t('activeTask.mock.category', {
-    defaultValue: task.category,
-  });
-  const scheduledTime = t('activeTask.mock.scheduledTime', {
-    defaultValue: task.scheduledTime,
-  });
-  const estimatedTime = t('activeTask.mock.estimatedTime', {
-    defaultValue: task.estimatedTime,
-  });
+  const category = task.category || task.title || '—';
+  const scheduledTime = task.scheduledTime || task.slotLabel || '—';
+  const estimatedTime = task.estimatedTime || '—';
 
   return (
     <section
@@ -70,7 +64,7 @@ export function TaskExecutionCard({
                 dir="ltr"
                 className="font-medium text-[var(--color-text-secondary)] msw-ltr-isolate"
               >
-                {task.id}
+                {task.code || task.id}
               </span>
             </p>
           </div>
@@ -147,12 +141,9 @@ export function TaskExecutionCard({
           {steps.map((step, index) => {
             const isCurrent = index === firstIncompleteIndex;
             const isLast = index === steps.length - 1;
-            const stepTitle = t(`activeTask.mock.steps.${step.id}.title`, {
-              defaultValue: step.title,
-            });
-            const stepDescription = t(`activeTask.mock.steps.${step.id}.description`, {
-              defaultValue: step.description,
-            });
+            const stepNumber = step.number ?? index + 1;
+            const stepTitle = step.title || '';
+            const stepDescription = step.description || '';
 
             return (
               <li key={step.id} className="relative flex gap-3.5 pb-5 last:pb-0">
@@ -174,11 +165,11 @@ export function TaskExecutionCard({
                   aria-label={
                     step.completed
                       ? t('activeTask.execution.markIncompleteAria', {
-                          number: step.number,
+                          number: stepNumber,
                           title: stepTitle,
                         })
                       : t('activeTask.execution.markCompleteAria', {
-                          number: step.number,
+                          number: stepNumber,
                           title: stepTitle,
                         })
                   }
@@ -193,7 +184,7 @@ export function TaskExecutionCard({
                   {step.completed ? (
                     <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
                   ) : (
-                    <span>{formatNumber(step.number, { language })}</span>
+                    <span>{formatNumber(stepNumber, { language })}</span>
                   )}
                 </button>
 

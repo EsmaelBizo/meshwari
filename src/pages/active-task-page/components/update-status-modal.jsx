@@ -108,13 +108,13 @@ export function UpdateStatusModal({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-[var(--color-text-primary)]">
-                      {t(`activeTask.statuses.${option.value}.label`, {
-                        defaultValue: option.label,
+                      {t(`common:status.${option.translationKey || option.value}`, {
+                        defaultValue: option.value,
                       })}
                     </span>
                     <span className="mt-0.5 block text-xs text-[var(--color-text-muted)]">
-                      {t(`activeTask.statuses.${option.value}.description`, {
-                        defaultValue: option.description,
+                      {t(`activeTask.statuses.${option.translationKey || option.value}.description`, {
+                        defaultValue: '',
                       })}
                     </span>
                   </span>

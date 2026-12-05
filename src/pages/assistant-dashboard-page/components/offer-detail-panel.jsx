@@ -28,33 +28,15 @@ export function OfferDetailPanel({ offer, onAccept, onDecline }) {
     );
   }
 
-  const title = t(`assistantDashboard.offers.items.${offer.id}.title`, {
-    defaultValue: offer.title,
-  });
-  const category = t(`assistantDashboard.offers.items.${offer.id}.category`, {
-    defaultValue: offer.category,
-  });
-  const customerName = t(`assistantDashboard.offers.items.${offer.id}.customerName`, {
-    defaultValue: offer.customerName,
-  });
-  const schedule = t(`assistantDashboard.offers.items.${offer.id}.schedule`, {
-    defaultValue: offer.schedule,
-  });
-  const duration = t(`assistantDashboard.offers.items.${offer.id}.duration`, {
-    defaultValue: offer.duration,
-  });
-  const pickupLocation = t(`assistantDashboard.offers.items.${offer.id}.pickupLocation`, {
-    defaultValue: offer.pickupLocation,
-  });
-  const dropoffLocation = t(`assistantDashboard.offers.items.${offer.id}.dropoffLocation`, {
-    defaultValue: offer.dropoffLocation,
-  });
-  const itemsSummary = t(`assistantDashboard.offers.items.${offer.id}.itemsSummary`, {
-    defaultValue: offer.itemsSummary,
-  });
-  const notes = t(`assistantDashboard.offers.items.${offer.id}.notes`, {
-    defaultValue: offer.notes,
-  });
+  const title = offer.title || '';
+  const category = offer.category || '';
+  const customerName = offer.customerName || '';
+  const schedule = offer.schedule || '—';
+  const duration = offer.duration || '—';
+  const pickupLocation = offer.pickupLocation || '—';
+  const dropoffLocation = offer.dropoffLocation || '—';
+  const itemsSummary = offer.itemsSummary || '—';
+  const notes = offer.notes || '';
 
   return (
     <section
@@ -138,17 +120,19 @@ export function OfferDetailPanel({ offer, onAccept, onDecline }) {
           <p className="text-xs font-medium text-[var(--color-text-secondary)]">
             {t('assistantDashboard.offerDetail.guaranteedBasePay')}
           </p>
-          <p className="text-xs text-[var(--color-text-muted)]">
-            {t('assistantDashboard.offerDetail.estimatedTip', {
-              amount: formatCurrency(offer.estimatedTip, { language }),
-            })}
-          </p>
+          {Number(offer.estimatedTip) > 0 && (
+            <p className="text-xs text-[var(--color-text-muted)]">
+              {t('assistantDashboard.offerDetail.estimatedTip', {
+                amount: formatCurrency(offer.estimatedTip, { language }),
+              })}
+            </p>
+          )}
         </div>
         <p
           dir="ltr"
           className="font-display text-2xl font-bold tabular-nums text-[var(--color-primary-text)] msw-ltr-isolate"
         >
-          {formatCurrency(offer.payout, { language })}
+          {offer.payout == null ? '—' : formatCurrency(offer.payout, { language })}
         </p>
       </div>
 

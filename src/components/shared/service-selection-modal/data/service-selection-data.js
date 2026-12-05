@@ -20,38 +20,9 @@ export const SERVICE_ICON_MAP = {
   custom: Sparkles,
 };
 
-/**
- * Local mock assistant used when ServiceSelectionModal is rendered standalone
- * without external props. Replace with real assistant data during integration.
- */
-export const DEFAULT_ASSISTANT = {
-  id: 'assistant-104',
-  name: 'Omar Al-Masri',
-  initials: 'OA',
-  rating: 4.9,
-  completedTasks: 128,
-  isAvailable: true,
-};
+export const DEFAULT_ASSISTANT = null;
 
-/**
- * Local mock services matching the Figma design reference.
- */
-export const DEFAULT_ASSISTANT_SERVICES = [
-  {
-    id: 'shopping-assistance',
-    slug: 'shopping-assistance',
-    title: 'Shopping Assistance',
-    description: 'Shopping list and delivery details',
-    iconKey: 'shopping-cart',
-  },
-  {
-    id: 'pickup-dropoff',
-    slug: 'pickup-dropoff',
-    title: 'Pickup & Drop-off',
-    description: 'Pickup and drop-off details',
-    iconKey: 'package',
-  },
-];
+export const DEFAULT_ASSISTANT_SERVICES = [];
 
 export function resolveServiceIcon(iconKey) {
   return SERVICE_ICON_MAP[iconKey] || Package;

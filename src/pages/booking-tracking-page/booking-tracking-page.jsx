@@ -23,7 +23,6 @@ import { centsToUnits, formatCurrency } from '../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import AssistantProfileModal from './components/assistant-profile-modal';
 import BookingTrackingHeader from './components/booking-tracking-header';
-import SupportRequestModal from './components/support-request-modal';
 import { useBookingTracking } from './hooks/use-booking-tracking';
 import BookingSidebarSection from './sections/booking-sidebar-section/booking-sidebar-section';
 import LatestUpdatesSection from './sections/latest-updates-section/latest-updates-section';
@@ -57,9 +56,7 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
     updateFeedback,
     copiedReference,
     isAssistantModalOpen,
-    isSupportModalOpen,
     setIsAssistantModalOpen,
-    setIsSupportModalOpen,
     handleCheckForUpdates,
     handleUpdateNotes,
     handleCopyReference,
@@ -79,7 +76,7 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
       {showHeader && (
         <BookingTrackingHeader
-          onOpenSupport={() => setIsSupportModalOpen(true)}
+          onOpenSupport={() => navigate(ROUTES.CUSTOMER_PROFILE_SUPPORT)}
         />
       )}
 
@@ -349,7 +346,7 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                   onCopyReference={handleCopyReference}
                   onViewAssistantProfile={() => setIsAssistantModalOpen(true)}
                   onOpenChat={booking?.id ? () => setIsChatOpen(true) : undefined}
-                  onOpenSupport={() => setIsSupportModalOpen(true)}
+                  onOpenSupport={() => navigate(ROUTES.CUSTOMER_PROFILE_SUPPORT)}
                 />
               </Reveal>
             </div>
@@ -364,12 +361,6 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
             isOpen={isAssistantModalOpen}
             onClose={() => setIsAssistantModalOpen(false)}
             assistant={booking.assistant}
-          />
-
-          <SupportRequestModal
-            isOpen={isSupportModalOpen}
-            onClose={() => setIsSupportModalOpen(false)}
-            bookingReference={booking.reference}
           />
 
           <TaskChatDrawer

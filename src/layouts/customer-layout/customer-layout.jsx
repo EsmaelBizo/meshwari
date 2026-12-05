@@ -9,6 +9,7 @@ import BrandLogo from '../../components/shared/brand-logo';
 import WorkspaceHeader from '../components/workspace-header';
 import { ROUTES } from '../../constants/route-name';
 import { formatDate } from '../../i18n/formatters';
+import { resolveNotificationTarget } from '../../utils/notification-navigation';
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -48,13 +49,17 @@ export function CustomerLayout() {
     { label: t('nav.support'), to: ROUTES.CUSTOMER_PROFILE_SUPPORT, end: false },
   ];
 
-  const liveNotifications = (notifData?.items || []).map((item) => ({
-    id: item.id,
-    title: item.title || item.body || item.message || '',
-    time: item.createdAt ? formatDate(item.createdAt, { language: lang }) : '',
-    unread: item.readAt == null,
-    to: ROUTES.CUSTOMER_NOTIFICATIONS,
-  }));
+  const liveNotifications = (notifData?.items || []).map((item) => {
+    const target = resolveNotificationTarget(item, 'CLIENT');
+    return {
+      id: item.id,
+      title: item.title || item.body || item.message || '',
+      time: item.createdAt ? formatDate(item.createdAt, { language: lang }) : '',
+      unread: item.readAt == null,
+      to: target?.to || ROUTES.CUSTOMER_NOTIFICATIONS,
+      state: target?.state,
+    };
+  });
 
   const customerProfileLinks = [
     { label: t('notifications.title'), to: ROUTES.CUSTOMER_NOTIFICATIONS, icon: Bell },

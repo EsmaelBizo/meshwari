@@ -6,7 +6,6 @@ import DocumentUploadZone from './components/document-upload-zone';
 import OnboardingHeader from '../../components/shared/onboarding-header';
 import OnboardingProgressBar from '../../components/shared/onboarding-step-bar';
 import VerificationGuidelines from './components/verification-guidelines';
-import VerificationHelpModal from './components/verification-help-modal';
 import {
   DOCUMENT_TYPES,
   ONBOARDING_PROGRESS,
@@ -34,8 +33,6 @@ export function IdentityVerificationPage({ onBack, onContinue } = {}) {
     statusNotice,
     completedRequiredCount,
     requiredCount,
-    isHelpOpen,
-    setIsHelpOpen,
     handleDocumentTypeChange,
     handleSelectFile,
     handleRemoveFile,
@@ -59,7 +56,7 @@ export function IdentityVerificationPage({ onBack, onContinue } = {}) {
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
-      <OnboardingHeader onOpenHelp={() => setIsHelpOpen(true)} />
+      <OnboardingHeader />
 
       <OnboardingProgressBar
         currentStep={ONBOARDING_PROGRESS.currentStep}
@@ -222,11 +219,6 @@ export function IdentityVerificationPage({ onBack, onContinue } = {}) {
           </div>
         </div>
       </main>
-
-      <VerificationHelpModal
-        isOpen={isHelpOpen}
-        onClose={() => setIsHelpOpen(false)}
-      />
 
     </div>
   );

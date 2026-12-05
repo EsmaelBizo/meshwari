@@ -86,24 +86,12 @@ export function AvailableOffersList({
             const isSelected = offer.id === selectedOfferId;
             const Icon = ICON_MAP[offer.iconType] || Package;
 
-            const title = t(`assistantDashboard.offers.items.${offer.id}.title`, {
-              defaultValue: offer.title,
-            });
-            const category = t(`assistantDashboard.offers.items.${offer.id}.category`, {
-              defaultValue: offer.category,
-            });
-            const schedule = t(`assistantDashboard.offers.items.${offer.id}.schedule`, {
-              defaultValue: offer.schedule,
-            });
-            const duration = t(`assistantDashboard.offers.items.${offer.id}.duration`, {
-              defaultValue: offer.duration,
-            });
-            const distance = t(`assistantDashboard.offers.items.${offer.id}.distance`, {
-              defaultValue: offer.distance,
-            });
-            const flexibility = t(`assistantDashboard.offers.items.${offer.id}.flexibility`, {
-              defaultValue: offer.flexibility,
-            });
+            const title = offer.title || '';
+            const category = offer.category || '';
+            const schedule = offer.schedule || '—';
+            const duration = offer.duration || '—';
+            const distance = offer.distance || '—';
+            const flexibility = offer.flexibility || '';
 
             return (
               <button

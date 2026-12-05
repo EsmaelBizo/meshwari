@@ -21,9 +21,7 @@ export function TaskDetailsSection({ booking, onUpdateNotes }) {
   const language = i18n.resolvedLanguage || i18n.language;
   const [isEditingNotes, setIsEditingNotes] = useState(false);
 
-  const displayedNotes = booking.hasCustomNotes
-    ? booking.notes
-    : t('bookingTracking.details.defaultNotes', { defaultValue: booking.notes });
+  const displayedNotes = booking.notes || '';
   const [draftNotes, setDraftNotes] = useState(displayedNotes);
 
   const formattedScheduledDate = booking.schedule?.date
@@ -47,34 +45,28 @@ export function TaskDetailsSection({ booking, onUpdateNotes }) {
       id: 'duration',
       icon: Clock,
       label: t('bookingTracking.details.cards.duration.label'),
-      value: t('bookingTracking.details.cards.duration.value', {
-        defaultValue: booking.schedule.duration,
-      }),
-      subtext: t('bookingTracking.details.cards.duration.subtext', {
-        defaultValue: booking.schedule.durationNote,
-      }),
+      value: booking.schedule.duration || '—',
+      subtext:
+        booking.schedule.durationNote ||
+        t('bookingTracking.details.cards.duration.subtext'),
     },
     {
       id: 'address',
       icon: MapPin,
       label: t('bookingTracking.details.cards.address.label'),
-      value: t('bookingTracking.details.cards.address.value', {
-        defaultValue: booking.location.deliveryAddress,
-      }),
-      subtext: t('bookingTracking.details.cards.address.subtext', {
-        defaultValue: booking.location.deliveryNote,
-      }),
+      value: booking.location.deliveryAddress || '—',
+      subtext:
+        booking.location.deliveryNote ||
+        t('bookingTracking.details.cards.address.subtext'),
     },
     {
       id: 'store',
       icon: Store,
       label: t('bookingTracking.details.cards.store.label'),
-      value: t('bookingTracking.details.cards.store.value', {
-        defaultValue: booking.location.storePreference,
-      }),
-      subtext: t('bookingTracking.details.cards.store.subtext', {
-        defaultValue: booking.location.storeNote,
-      }),
+      value: booking.location.storePreference || '—',
+      subtext:
+        booking.location.storeNote ||
+        t('bookingTracking.details.cards.store.subtext'),
     },
   ];
 
@@ -109,11 +101,11 @@ export function TaskDetailsSection({ booking, onUpdateNotes }) {
           </p>
         </div>
 
-        <span className="inline-flex items-center rounded-full border border-[var(--color-divider)] bg-[var(--color-background)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)]">
-          {t('bookingTracking.details.serviceCategory', {
-            defaultValue: booking.serviceCategory,
-          })}
-        </span>
+        {booking.serviceCategory && (
+          <span className="inline-flex items-center rounded-full border border-[var(--color-divider)] bg-[var(--color-background)] px-3 py-1 text-xs font-semibold text-[var(--color-text-primary)]">
+            {booking.serviceCategory}
+          </span>
+        )}
       </div>
 
       {/* Task headline row */}
@@ -123,9 +115,7 @@ export function TaskDetailsSection({ booking, onUpdateNotes }) {
         </span>
         <div className="min-w-0">
           <h3 className="font-display text-lg font-bold text-[var(--color-text-primary)] sm:text-xl">
-            {t('bookingTracking.details.taskTitle', {
-              defaultValue: booking.title,
-            })}
+            {booking.title}
           </h3>
           <p className="mt-0.5 text-xs text-[var(--color-text-muted)] sm:text-sm">
             <span dir="ltr" className="msw-ltr-isolate">
@@ -191,9 +181,7 @@ export function TaskDetailsSection({ booking, onUpdateNotes }) {
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" />
                 </span>
                 <span className="font-medium">
-                  {t(`bookingTracking.details.shoppingItems.${item.id}`, {
-                    defaultValue: item.name,
-                  })}
+                  {item.name}
                 </span>
               </span>
               <span

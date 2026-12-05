@@ -14,6 +14,7 @@ import {
 import { getPersonDisplayName, getUserInitials } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatDate, formatTime } from '../../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
+import { getTaskStatusTranslationKey, TASK_STATUS } from '../../../constants/task-status';
 
 function parseTaskId(bookingId) {
   if (!bookingId) return null;
@@ -22,27 +23,15 @@ function parseTaskId(bookingId) {
 }
 
 const STATUS_STEP_MAP = {
-  PENDING: 1,
-  ACCEPTED: 1,
-  ON_THE_WAY: 2,
-  IN_PROGRESS: 3,
-  PENDING_CLIENT_REVIEW: 4,
-  AWAITING_PAYMENT: 4,
-  COMPLETED: 4,
-  REJECTED: 1,
-  CANCELLED: 1,
-};
-
-const TASK_STATUS_KEY_MAP = {
-  PENDING: 'pending',
-  ACCEPTED: 'accepted',
-  ON_THE_WAY: 'onTheWay',
-  IN_PROGRESS: 'inProgress',
-  PENDING_CLIENT_REVIEW: 'pendingClientReview',
-  AWAITING_PAYMENT: 'awaitingPayment',
-  COMPLETED: 'completed',
-  CANCELLED: 'cancelled',
-  REJECTED: 'rejected',
+  [TASK_STATUS.PENDING]: 1,
+  [TASK_STATUS.ACCEPTED]: 1,
+  [TASK_STATUS.ON_THE_WAY]: 2,
+  [TASK_STATUS.IN_PROGRESS]: 3,
+  [TASK_STATUS.PENDING_CLIENT_REVIEW]: 4,
+  [TASK_STATUS.AWAITING_PAYMENT]: 4,
+  [TASK_STATUS.COMPLETED]: 4,
+  [TASK_STATUS.REJECTED]: 1,
+  [TASK_STATUS.CANCELLED]: 1,
 };
 
 function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
@@ -56,11 +45,23 @@ function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
     ? formatTime(task.scheduledAt, { language: lang })
     : '—';
   const hours = Number(task.hours || 1);
-  const hourlyRateCents = Number(task.hourlyRate ?? task.category?.hourlyRate ?? 0);
+  const taskHourlyRateCents = Number(task.hourlyRate);
+  const categoryHourlyRateCents = Number(task.category?.hourlyRate);
+  const hourlyRateCents =
+    Number.isFinite(taskHourlyRateCents) && taskHourlyRateCents > 0
+      ? taskHourlyRateCents
+      : Number.isFinite(categoryHourlyRateCents) && categoryHourlyRateCents > 0
+        ? categoryHourlyRateCents
+        : 0;
   const serviceFeeUnits = centsToUnits(hourlyRateCents * hours);
   const purchaseBudgetUnits = centsToUnits(task.estimatedBudget || 0);
   const expensesTotalUnits = centsToUnits(task.expensesTotal || 0);
-  const totalPriceUnits = centsToUnits(task.totalPrice || hourlyRateCents * hours);
+  const reportedTotalCents = Number(task.totalPrice);
+  const totalPriceUnits = centsToUnits(
+    Number.isFinite(reportedTotalCents) && reportedTotalCents > 0
+      ? reportedTotalCents
+      : hourlyRateCents * hours + Number(task.expensesTotal || 0)
+  );
 
   const ratingCount = Number(assistantProfile.ratingCount ?? 0);
   const assistantRating =
@@ -74,9 +75,8 @@ function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
     .filter(Boolean);
 
   const currentStep = STATUS_STEP_MAP[task.status] || 1;
-  const normalizedStatus = String(task.status || 'PENDING').toUpperCase();
   const statusHeadline = t(
-    `common:status.${TASK_STATUS_KEY_MAP[normalizedStatus] || 'pending'}`,
+    `common:status.${getTaskStatusTranslationKey(task.status, 'pending')}`,
     {
       defaultValue: String(task.status || '').replaceAll('_', ' '),
     }
@@ -235,7 +235,6 @@ export function useBookingTracking(initialBooking = null) {
   const [customNote, setCustomNote] = useState('');
   const [actionError, setActionError] = useState('');
   const [isAssistantModalOpen, setIsAssistantModalOpen] = useState(false);
-  const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
 
   const copyTimerRef = useRef(null);
 
@@ -347,9 +346,7 @@ export function useBookingTracking(initialBooking = null) {
     updateFeedback,
     copiedReference,
     isAssistantModalOpen,
-    isSupportModalOpen,
     setIsAssistantModalOpen,
-    setIsSupportModalOpen,
     handleCheckForUpdates,
     handleUpdateNotes,
     handleCopyReference,

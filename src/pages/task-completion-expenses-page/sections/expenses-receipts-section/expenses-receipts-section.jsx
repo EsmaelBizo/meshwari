@@ -7,7 +7,6 @@ import {
   Paperclip,
   Plus,
   ReceiptText,
-  Trash2,
   X,
 } from 'lucide-react';
 import Button from '../../../../components/ui/button';
@@ -31,7 +30,6 @@ export function ExpensesReceiptsSection({
   onSelectReceipt,
   onClearReceipt,
   onAddExpense,
-  onRemoveExpense,
   completedStepsCount,
   totalStepsCount,
   hasProofPhoto,
@@ -208,9 +206,7 @@ export function ExpensesReceiptsSection({
           ) : (
             <ul className="space-y-2.5" aria-label={t('taskCompletion.expenses.listAria')}>
               {expenses.map((item) => {
-                const localizedDesc = t(`taskCompletion.expenses.mock.${item.id}`, {
-                  defaultValue: item.description,
-                });
+                const localizedDesc = item.description || '';
                 return (
                   <li
                     key={item.id}
@@ -245,19 +241,6 @@ export function ExpensesReceiptsSection({
                       >
                         {formatCurrency(item.amount, language)}
                       </span>
-
-                      {!isSubmitted && (
-                        <button
-                          type="button"
-                          onClick={() => onRemoveExpense(item.id)}
-                          aria-label={t('taskCompletion.expenses.removeExpenseAria', {
-                            description: localizedDesc,
-                          })}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--meshwari-ink-subtle)] transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-error)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-error)]/30 cursor-pointer"
-                        >
-                          <Trash2 className="h-4 w-4" aria-hidden="true" />
-                        </button>
-                      )}
                     </div>
                   </li>
                 );

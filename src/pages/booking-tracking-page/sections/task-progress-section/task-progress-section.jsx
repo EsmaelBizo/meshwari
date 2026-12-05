@@ -16,7 +16,6 @@ export function TaskProgressSection({ booking }) {
   const {
     currentStep,
     totalSteps,
-    latestUpdateId,
     statusHeadline,
     statusSubtext,
     statusTimestamp,
@@ -24,29 +23,9 @@ export function TaskProgressSection({ booking }) {
     nextStepDescription,
   } = booking;
 
-  const localizedHeadline = latestUpdateId
-    ? t(`bookingTracking.updates.entries.${latestUpdateId}.title`, {
-        defaultValue: statusHeadline,
-      })
-    : t('bookingTracking.progress.statusHeadline', {
-        defaultValue: statusHeadline,
-      });
-
-  const localizedSubtext = latestUpdateId
-    ? t(`bookingTracking.updates.entries.${latestUpdateId}.description`, {
-        defaultValue: statusSubtext,
-      })
-    : t('bookingTracking.progress.statusSubtext', {
-        defaultValue: statusSubtext,
-      });
-
-  const localizedTimestamp = latestUpdateId
-    ? t(`bookingTracking.updates.entries.${latestUpdateId}.timestamp`, {
-        defaultValue: statusTimestamp,
-      })
-    : t('bookingTracking.progress.statusTimestamp', {
-        defaultValue: statusTimestamp,
-      });
+  const localizedHeadline = statusHeadline || '';
+  const localizedSubtext = statusSubtext || '';
+  const localizedTimestamp = statusTimestamp || '';
 
   return (
     <section
@@ -176,9 +155,11 @@ export function TaskProgressSection({ booking }) {
           </div>
         </div>
 
-        <time className="shrink-0 ps-[54px] text-xs font-medium text-[var(--color-text-subtle)] sm:ps-0">
-          {localizedTimestamp}
-        </time>
+        {localizedTimestamp && (
+          <time className="shrink-0 ps-[54px] text-xs font-medium text-[var(--color-text-subtle)] sm:ps-0">
+            {localizedTimestamp}
+          </time>
+        )}
       </div>
 
       {/* "What happens next?" info callout */}
@@ -188,14 +169,10 @@ export function TaskProgressSection({ booking }) {
         </span>
         <div>
           <p className="text-sm font-semibold text-[var(--color-text-primary)]">
-            {t('bookingTracking.progress.nextStepTitle', {
-              defaultValue: nextStepTitle,
-            })}
+            {nextStepTitle || t('bookingTracking.progress.nextStepTitle')}
           </p>
           <p className="mt-0.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-            {t('bookingTracking.progress.nextStepDescription', {
-              defaultValue: nextStepDescription,
-            })}
+            {nextStepDescription || t('bookingTracking.progress.nextStepDescription')}
           </p>
         </div>
       </div>

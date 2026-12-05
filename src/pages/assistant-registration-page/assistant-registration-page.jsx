@@ -10,7 +10,6 @@ import RegistrationFormCard from './components/registration-form-card';
 import InfoModal from './components/info-modal';
 import {
   CURRENT_STEP,
-  HELP_TOPIC_IDS,
   LEGAL_DOC_SECTIONS,
 } from './data/registration-content';
 import { useRegistrationForm } from './hooks/use-registration-form';
@@ -37,7 +36,7 @@ export function AssistantRegistration({ onContinue } = {}) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--meshwari-paper)] text-[var(--meshwari-pine)]">
-      <OnboardingHeader onOpenHelp={() => setActiveModal('help')} />
+      <OnboardingHeader />
 
       <StepProgressBar currentStep={CURRENT_STEP} />
 
@@ -72,31 +71,7 @@ export function AssistantRegistration({ onContinue } = {}) {
         </div>
       </main>
 
-      {/* Need Help? Modal */}
-      <InfoModal
-        isOpen={activeModal === 'help'}
-        title={t('registration.modals.helpTitle')}
-        subtitle={t('registration.modals.helpSubtitle')}
-        onClose={() => setActiveModal(null)}
-      >
-        <div className="space-y-4">
-          {HELP_TOPIC_IDS.map((topicId) => (
-            <div
-              key={topicId}
-              className="rounded-2xl border border-[var(--meshwari-mint)] bg-[var(--meshwari-surface)] p-4"
-            >
-              <h3 className="font-display text-sm font-semibold text-[var(--meshwari-pine)]">
-                {t(`registration.modals.helpTopics.${topicId}.question`)}
-              </h3>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--meshwari-ink-soft)]">
-                {t(`registration.modals.helpTopics.${topicId}.answer`)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </InfoModal>
-
-      {/* Terms of Service / Privacy Policy Preview Modal */}
+      {/* Terms of Service / Privacy Policy Modal */}
       <InfoModal
         isOpen={Boolean(legalDocType)}
         title={legalDocType ? t(`registration.modals.legal.${legalDocType}.title`) : ''}

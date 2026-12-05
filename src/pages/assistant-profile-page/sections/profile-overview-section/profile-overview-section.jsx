@@ -40,30 +40,14 @@ export function ProfileOverviewSection({
     window.setTimeout(() => setCopiedLink(false), 2200);
   };
 
-  const experienceLevel = assistant.liveProfile
-    ? assistant.experienceLevelCode
-      ? t(`common:experienceLevels.${assistant.experienceLevelCode}`, {
-          defaultValue: assistant.experienceLevel || '—',
-        })
-      : assistant.experienceLevel || '—'
-    : t('assistantProfile.mockData.experienceLevel', {
-        defaultValue: assistant.experienceLevel,
-      });
-  const specialtySummary = assistant.liveProfile
-    ? assistant.specialtySummary || '—'
-    : t('assistantProfile.mockData.specialtySummary', {
-        defaultValue: assistant.specialtySummary,
-      });
-  const location = assistant.liveProfile
-    ? assistant.location || '—'
-    : t('assistantProfile.mockData.location', {
-        defaultValue: assistant.location,
-      });
-  const aboutText = assistant.liveProfile
-    ? assistant.about || '—'
-    : t('assistantProfile.mockData.about', {
-        defaultValue: assistant.about,
-      });
+  const experienceLevel = assistant.experienceLevelCode
+    ? t(`common:experienceLevels.${assistant.experienceLevelCode}`, {
+        defaultValue: assistant.experienceLevel || '—',
+      })
+    : assistant.experienceLevel || '—';
+  const specialtySummary = assistant.specialtySummary || '—';
+  const location = assistant.location || '—';
+  const aboutText = assistant.about || '—';
 
   const formattedRating =
     assistant.rating == null

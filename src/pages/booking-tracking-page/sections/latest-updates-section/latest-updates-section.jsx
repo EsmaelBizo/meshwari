@@ -72,47 +72,51 @@ export function LatestUpdatesSection({
       )}
 
       {/* Updates timeline list */}
-      <ol className="mt-5 space-y-3" aria-label={t('bookingTracking.updates.listAria')}>
-        {updates.map((entry) => {
-          const isLime = entry.tone === 'lime';
-          return (
-            <li
-              key={entry.id}
-              className="flex flex-col gap-2 rounded-xl border border-[var(--color-divider)] bg-[var(--color-background)]/70 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-            >
-              <div className="flex items-start gap-3.5">
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                    isLime
-                      ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-text)]'
-                      : 'bg-[var(--color-primary-soft)] text-[var(--color-primary-text)]'
-                  }`}
-                >
-                  <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-[var(--color-text-primary)]">
-                    {t(`bookingTracking.updates.entries.${entry.id}.title`, {
-                      defaultValue: entry.title,
-                    })}
-                  </p>
-                  <p className="mt-0.5 text-sm text-[var(--color-text-muted)]">
-                    {t(`bookingTracking.updates.entries.${entry.id}.description`, {
-                      defaultValue: entry.description,
-                    })}
-                  </p>
+      {updates.length === 0 ? (
+        <p className="mt-5 rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-background)]/50 px-4 py-5 text-center text-sm text-[var(--color-text-muted)]">
+          {t('bookingTracking.updates.empty', {
+            defaultValue: 'No step updates recorded yet.',
+          })}
+        </p>
+      ) : (
+        <ol className="mt-5 space-y-3" aria-label={t('bookingTracking.updates.listAria')}>
+          {updates.map((entry) => {
+            const isLime = entry.tone === 'lime';
+            return (
+              <li
+                key={entry.id}
+                className="flex flex-col gap-2 rounded-xl border border-[var(--color-divider)] bg-[var(--color-background)]/70 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+              >
+                <div className="flex items-start gap-3.5">
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                      isLime
+                        ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent-text)]'
+                        : 'bg-[var(--color-primary-soft)] text-[var(--color-primary-text)]'
+                    }`}
+                  >
+                    <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--color-text-primary)]">
+                      {entry.title}
+                    </p>
+                    <p className="mt-0.5 text-sm text-[var(--color-text-muted)]">
+                      {entry.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <time className="shrink-0 ps-[50px] text-xs font-medium text-[var(--color-text-subtle)] sm:ps-0">
-                {t(`bookingTracking.updates.entries.${entry.id}.timestamp`, {
-                  defaultValue: entry.timestamp,
-                })}
-              </time>
-            </li>
-          );
-        })}
-      </ol>
+                {entry.timestamp && (
+                  <time className="shrink-0 ps-[50px] text-xs font-medium text-[var(--color-text-subtle)] sm:ps-0">
+                    {entry.timestamp}
+                  </time>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </section>
   );
 }

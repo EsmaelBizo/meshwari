@@ -282,7 +282,7 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
       setShowBackNotice(false);
 
       const payload = {
-        dateOfBirth: values.dateOfBirth,
+        dateOfBirth: values.dateOfBirth.trim(),
         currentCity: values.currentCity.trim(),
         shortBio: values.shortBio.trim(),
         profilePhoto: values.profilePhoto,
@@ -291,11 +291,11 @@ export function usePersonalInfoForm({ onContinue, onBack } = {}) {
 
       if (isAuthenticated) {
         try {
-          await updateAssistantProfileMutation.mutateAsync({
-            bio: payload.shortBio,
-            dateOfBirth: payload.dateOfBirth,
-            city: payload.currentCity,
-          });
+          const requestBody = {};
+          if (payload.shortBio) requestBody.bio = payload.shortBio;
+          if (payload.dateOfBirth) requestBody.dateOfBirth = payload.dateOfBirth;
+          if (payload.currentCity) requestBody.city = payload.currentCity;
+          await updateAssistantProfileMutation.mutateAsync(requestBody);
         } catch (error) {
           setSubmitError(getLocalizedApiErrorMessage(error, t));
           return;

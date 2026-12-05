@@ -18,11 +18,9 @@ export function MobileRequestBar({ assistant, onRequestClick }) {
         maximumFractionDigits: 0,
       })
     : '—';
-  const rateUnit = assistant.liveProfile
-    ? assistant.startingRate?.unit || ''
-    : t('assistantProfile.mockData.rateUnit', {
-        defaultValue: assistant.startingRate?.unit,
-      });
+  const rateUnit = t(`common:units.${assistant.startingRate?.unit || 'hour'}`, {
+    defaultValue: assistant.startingRate?.unit || '',
+  });
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-divider)] bg-[var(--color-surface-glass-scrolled)] px-4 py-3 shadow-[0_-10px_28px_rgba(0,60,57,0.08)] backdrop-blur-md lg:hidden">

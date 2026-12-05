@@ -12,7 +12,7 @@ const AVATAR_TONES = {
  * Individual customer review item.
  */
 export function ReviewCard({ review }) {
-  const { t, i18n } = useTranslation(['services', 'common']);
+  const { i18n } = useTranslation(['services', 'common']);
   const avatarTone = AVATAR_TONES[review.avatarTone] || AVATAR_TONES.teal;
   const isHighRating = review.rating >= 4;
 
@@ -24,13 +24,8 @@ export function ReviewCard({ review }) {
   const formattedDate = review.timestamp
     ? formatDate(`${review.timestamp}T12:00:00`, { language: i18n.language })
     : review.date;
-  const serviceLabel = t(
-    `assistantProfile.mockData.services.${review.serviceId}.title`,
-    { defaultValue: review.serviceLabel }
-  );
-  const comment = t(`assistantProfile.mockData.reviews.${review.id}.comment`, {
-    defaultValue: review.comment,
-  });
+  const serviceLabel = review.serviceLabel || '';
+  const comment = review.comment || '';
 
   return (
     <article className="py-5 first:pt-2 last:pb-1">
@@ -68,9 +63,11 @@ export function ReviewCard({ review }) {
               {formattedRating}
             </span>
 
-            <span className="inline-flex items-center rounded-md bg-[var(--color-background-secondary)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-text-primary)]">
-              {serviceLabel}
-            </span>
+            {serviceLabel && (
+              <span className="inline-flex items-center rounded-md bg-[var(--color-background-secondary)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-text-primary)]">
+                {serviceLabel}
+              </span>
+            )}
           </div>
 
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">

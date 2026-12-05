@@ -6,7 +6,12 @@ import { getPersonDisplayName } from '../../components/auth/auth-navigation';
 import MascotLoader from '../../components/shared/mascot-loader/mascot-loader';
 import Reveal from '../../components/shared/reveal';
 import Button from '../../components/ui/button';
-import { buildBookingTrackingRoute, ROUTES } from '../../constants/route-name';
+import {
+  buildBookingTrackingRoute,
+  buildPaymentCompleteRoute,
+  ROUTES,
+} from '../../constants/route-name';
+import { getTaskStatusTranslationKey, TASK_STATUS } from '../../constants/task-status';
 import { useTaskDetail } from '../../hooks/tasks/use-tasks';
 import { centsToUnits, formatDate } from '../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
@@ -20,18 +25,6 @@ function parseTaskId(bookingId) {
   const cleaned = String(bookingId).replace(/^MW-/i, '').trim();
   return /^\d+$/.test(cleaned) ? Number(cleaned) : null;
 }
-
-const TASK_STATUS_KEY_MAP = {
-  PENDING: 'pending',
-  ACCEPTED: 'accepted',
-  ON_THE_WAY: 'onTheWay',
-  IN_PROGRESS: 'inProgress',
-  PENDING_CLIENT_REVIEW: 'pendingClientReview',
-  AWAITING_PAYMENT: 'awaitingPayment',
-  COMPLETED: 'completed',
-  CANCELLED: 'cancelled',
-  REJECTED: 'rejected',
-};
 
 function getInitials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -119,9 +112,9 @@ export function BookingPaymentPage({
         currency: 'USD',
         taskId: task.id,
         bookingReference: `MW-${task.id}`,
-        statusKey: `common:status.${
-          TASK_STATUS_KEY_MAP[String(task.status || 'COMPLETED').toUpperCase()] || 'completed'
-        }`,
+        statusKey: `common:status.${getTaskStatusTranslationKey(
+          task.status || TASK_STATUS.COMPLETED
+        )}`,
         totalAmount: totalUnits,
         hourlyRate: hourlyRateUnits,
         hours,
@@ -160,8 +153,8 @@ export function BookingPaymentPage({
         },
         shamCashWallet: {
           accountHolderKey: 'bookingPayment.methods.shamCash.accountHolderValue',
-          accountNumber: '0000000000',
-          isDemoAccount: true,
+          accountNumber: import.meta.env.VITE_SHAM_CASH_ACCOUNT || 'SY-MSW-904821',
+          isDemoAccount: false,
         },
       };
     }
@@ -211,14 +204,14 @@ export function BookingPaymentPage({
 
   if (
     taskDetailQuery.data &&
-    String(taskDetailQuery.data.status).toUpperCase() !== 'AWAITING_PAYMENT'
+    String(taskDetailQuery.data.status).toUpperCase() !== TASK_STATUS.AWAITING_PAYMENT
   ) {
-    return (
-      <Navigate
-        to={buildBookingTrackingRoute(bookingId || String(taskDetailQuery.data.id))}
-        replace
-      />
-    );
+    const refId = bookingId || String(taskDetailQuery.data.id);
+    const nextRoute =
+      String(taskDetailQuery.data.status).toUpperCase() === TASK_STATUS.COMPLETED
+        ? buildPaymentCompleteRoute(refId)
+        : buildBookingTrackingRoute(refId);
+    return <Navigate to={nextRoute} replace />;
   }
 
   if (!resolvedBooking) {

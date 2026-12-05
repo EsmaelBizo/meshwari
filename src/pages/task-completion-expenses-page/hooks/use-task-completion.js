@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   useAddTaskExpense,
   useCompleteTask,
+  useTaskDetail,
   useTaskExpenses,
   useTasks,
   useTaskSteps,
@@ -10,6 +12,10 @@ import {
   useUploadTaskProofs,
 } from '../../../hooks/tasks/use-tasks';
 import { getPersonDisplayName } from '../../../components/auth/auth-navigation';
+import {
+  normalizeTaskStatus,
+  TASK_STATUS,
+} from '../../../constants/task-status';
 import { centsToUnits, formatCurrency, formatDate, formatTime } from '../../../i18n/formatters';
 import {
   NOTES_MAX_LENGTH,
@@ -17,9 +23,16 @@ import {
   RECEIPT_CONSTRAINTS,
 } from '../data/task-completion-data';
 
+const COMPLETION_STATUS_PRIORITY = [
+  TASK_STATUS.IN_PROGRESS,
+  TASK_STATUS.ON_THE_WAY,
+  TASK_STATUS.ACCEPTED,
+  TASK_STATUS.PENDING_CLIENT_REVIEW,
+];
+
 /**
  * TaskCompletionExpenses workflow hook connected to:
- * - GET /tasks?status=IN_PROGRESS
+ * - GET /tasks & GET /tasks/:id
  * - GET /tasks/:id/steps & PATCH /tasks/:id/steps/:stepId
  * - GET /tasks/:id/expenses & POST /tasks/:id/expenses (cents)
  * - POST /tasks/:id/proofs (multipart/form-data)
@@ -28,16 +41,29 @@ import {
 export function useTaskCompletion() {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
+  const location = useLocation();
+  const requestedTaskId = location.state?.taskId
+    ? Number(location.state.taskId)
+    : null;
 
-  const activeTasksQuery = useTasks({ status: 'IN_PROGRESS', page: 1, limit: 5 });
-  const activeTask = activeTasksQuery.data?.items?.[0] || null;
-  const pendingReviewTasksQuery = useTasks(
-    { status: 'PENDING_CLIENT_REVIEW', page: 1, limit: 5 },
-    { enabled: !activeTask }
-  );
-  const pendingReviewTask = pendingReviewTasksQuery.data?.items?.[0] || null;
-  const selectedTask = activeTask || pendingReviewTask;
-  const taskId = selectedTask?.id || null;
+  const tasksQuery = useTasks({ page: 1, limit: 20 });
+  const explicitTaskQuery = useTaskDetail(requestedTaskId);
+
+  const selectedFromList = useMemo(() => {
+    const items = tasksQuery.data?.items || [];
+    if (requestedTaskId) {
+      const explicit = items.find((item) => Number(item.id) === requestedTaskId);
+      if (explicit) return explicit;
+    }
+    for (const status of COMPLETION_STATUS_PRIORITY) {
+      const found = items.find((item) => item.status === status);
+      if (found) return found;
+    }
+    return null;
+  }, [requestedTaskId, tasksQuery.data]);
+
+  const selectedTask = explicitTaskQuery.data || selectedFromList;
+  const taskId = requestedTaskId || selectedTask?.id || null;
 
   const stepsQuery = useTaskSteps(taskId);
   const expensesQuery = useTaskExpenses(taskId);
@@ -83,7 +109,8 @@ export function useTaskCompletion() {
   const taskSummary = useMemo(() => {
     const sourceTask = submittedTaskSummary || selectedTask;
     if (!sourceTask) return null;
-    const clientName = getPersonDisplayName(sourceTask.client, '');
+    const clientName =
+      getPersonDisplayName(sourceTask.client, '') || t('common:roles.client');
     const taskHourlyRateCents = Number(sourceTask.hourlyRate);
     const categoryHourlyRateCents = Number(sourceTask.category?.hourlyRate);
     const hourlyRateCents =
@@ -92,6 +119,13 @@ export function useTaskCompletion() {
         : Number.isFinite(categoryHourlyRateCents) && categoryHourlyRateCents > 0
           ? categoryHourlyRateCents
           : 0;
+    const hours = Number(sourceTask.hours ?? 1);
+    const totalPriceCents = Number(sourceTask.totalPrice);
+    const estimatedPaymentCents =
+      Number.isFinite(totalPriceCents) && totalPriceCents > 0
+        ? totalPriceCents
+        : hourlyRateCents * hours;
+    const canonicalStatus = normalizeTaskStatus(sourceTask.status, TASK_STATUS.IN_PROGRESS);
     return {
       id: sourceTask.id,
       taskCode: `MW-${sourceTask.id}`,
@@ -105,13 +139,18 @@ export function useTaskCompletion() {
         ? formatDate(sourceTask.scheduledAt, { language })
         : '—',
       hourlyRate: centsToUnits(hourlyRateCents),
-      hours: Number(sourceTask.hours ?? 1),
-      status: String(sourceTask.status || 'IN_PROGRESS').toLowerCase(),
+      estimatedPayment: centsToUnits(estimatedPaymentCents),
+      hours,
+      status: canonicalStatus,
     };
   }, [language, selectedTask, submittedTaskSummary, t]);
 
   const taskStatus = taskSummary?.status || 'none';
-  const isSubmitted = taskStatus === 'pending_client_review' || Boolean(submittedDate);
+  const isSubmitted =
+    taskStatus === TASK_STATUS.PENDING_CLIENT_REVIEW ||
+    taskStatus === TASK_STATUS.AWAITING_PAYMENT ||
+    taskStatus === TASK_STATUS.COMPLETED ||
+    Boolean(submittedDate);
 
   const steps = useMemo(() => {
     const apiSteps = stepsQuery.data || [];
@@ -280,7 +319,7 @@ export function useTaskCompletion() {
     try {
       await uploadProofsMutation.mutateAsync([proofPhoto.file]);
       await completeTaskMutation.mutateAsync({
-        report: notes.trim() || t('activeTask.statuses.completed.label'),
+        report: notes.trim() || t('common:status.pendingClientReview'),
       });
       setSubmittedTaskSummary(selectedTask);
       setSubmittedDate(new Date());
@@ -338,11 +377,13 @@ export function useTaskCompletion() {
     : null;
 
   return {
-    isLoading: activeTasksQuery.isLoading || pendingReviewTasksQuery.isLoading,
-    error: activeTasksQuery.error || pendingReviewTasksQuery.error,
+    isLoading:
+      tasksQuery.isLoading ||
+      (Boolean(requestedTaskId) && explicitTaskQuery.isLoading && !explicitTaskQuery.data),
+    error: tasksQuery.error || explicitTaskQuery.error,
     refetch: () => {
-      activeTasksQuery.refetch();
-      pendingReviewTasksQuery.refetch();
+      tasksQuery.refetch();
+      if (requestedTaskId) explicitTaskQuery.refetch();
     },
     taskSummary,
     taskStatus,

@@ -3,7 +3,6 @@ import { Info, X } from 'lucide-react';
 import Reveal from '../../components/shared/reveal';
 import Button from '../../components/ui/button';
 import { ROUTES } from '../../constants/route-name';
-import HelpSupportModal from './components/help-support-modal';
 import OnboardingHeader from '../../components/shared/onboarding-header';
 import ReviewTimelineCard from './components/review-timeline-card';
 import StatusSummaryCard from './components/status-summary-card';
@@ -23,9 +22,6 @@ export function ApplicationStatusPage({
     progress,
     application,
     timelineSteps,
-    isHelpOpen,
-    openHelp,
-    closeHelp,
     isDetailsExpanded,
     toggleDetails,
     copiedRef,
@@ -37,7 +33,7 @@ export function ApplicationStatusPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--meshwari-paper)] text-[var(--meshwari-pine)]">
-      <OnboardingHeader onHelpClick={openHelp} homeHref={homeHref} />
+      <OnboardingHeader homeHref={homeHref} />
 
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-4 pt-5 pb-10 sm:px-6 sm:pt-6 sm:pb-12 lg:px-8">
         {/* Step 6 of 6 segmented progress indicator */}
@@ -133,13 +129,6 @@ export function ApplicationStatusPage({
         </div>
       </main>
 
-      <HelpSupportModal
-        isOpen={isHelpOpen}
-        onClose={closeHelp}
-        referenceId={application.referenceId}
-        copiedRef={copiedRef}
-        onCopyReferenceId={copyReferenceId}
-      />
     </div>
   );
 }

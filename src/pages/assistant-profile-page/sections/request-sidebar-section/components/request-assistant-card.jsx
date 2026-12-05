@@ -25,58 +25,34 @@ export function RequestAssistantCard({
         maximumFractionDigits: 0,
       })
     : '—';
-  const rateUnit = assistant.liveProfile
-    ? t(`common:units.${assistant.startingRate?.unit || 'hour'}`, {
-        defaultValue: assistant.startingRate?.unit || '',
-      })
-    : t('assistantProfile.mockData.rateUnit', {
-        defaultValue: assistant.startingRate?.unit,
-      });
-  const rateDisclaimer = assistant.liveProfile
-    ? assistant.startingRate?.disclaimer || ''
-    : t('assistantProfile.mockData.rateDisclaimer', {
-        defaultValue: assistant.startingRate?.disclaimer,
-      });
-  const requestFootnote = assistant.liveProfile
-    ? assistant.requestFootnote || ''
-    : t('assistantProfile.mockData.requestFootnote', {
-        defaultValue: assistant.requestFootnote,
-      });
+  const rateUnit = t(`common:units.${assistant.startingRate?.unit || 'hour'}`, {
+    defaultValue: assistant.startingRate?.unit || '',
+  });
+  const rateDisclaimer = assistant.startingRate?.disclaimer || '';
+  const requestFootnote = assistant.requestFootnote || '';
 
   const infoRows = [
     {
       id: 'availability',
       icon: Clock,
       label: t('assistantProfile.sidebar.availability'),
-      value: assistant.liveProfile
-        ? assistant.availabilityKey
-          ? t(`findAssistants.availabilityLabels.${assistant.availabilityKey}`, {
-              defaultValue: assistant.availability?.value || '—',
-            })
-          : assistant.availability?.value || '—'
-        : t('assistantProfile.mockData.availabilityValue', {
-            defaultValue: assistant.availability?.value,
-          }),
+      value: assistant.availabilityKey
+        ? t(`findAssistants.availabilityLabels.${assistant.availabilityKey}`, {
+            defaultValue: assistant.availability?.value || '—',
+          })
+        : assistant.availability?.value || '—',
     },
     {
       id: 'work-area',
       icon: MapPin,
       label: t('assistantProfile.sidebar.workArea'),
-      value: assistant.liveProfile
-        ? assistant.workArea?.value || '—'
-        : t('assistantProfile.mockData.workAreaValue', {
-            defaultValue: assistant.workArea?.value,
-          }),
+      value: assistant.workArea?.value || '—',
     },
     {
       id: 'good-to-know',
       icon: Info,
       label: t('assistantProfile.sidebar.goodToKnow'),
-      value: assistant.liveProfile
-        ? assistant.goodToKnow?.value || '—'
-        : t('assistantProfile.mockData.goodToKnowValue', {
-            defaultValue: assistant.goodToKnow?.value,
-          }),
+      value: assistant.goodToKnow?.value || '—',
     },
   ];
 

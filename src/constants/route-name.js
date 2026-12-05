@@ -49,16 +49,16 @@ export const ROUTES = {
   ADMIN_FINANCE_QUALITY: '/admin/finance-quality',
 };
 
-export const buildAssistantProfileRoute = (assistantId = 'maya-collins') =>
+export const buildAssistantProfileRoute = (assistantId = '') =>
   `/customer/assistants/${encodeURIComponent(assistantId)}`;
 
-export const buildBookingTrackingRoute = (bookingId = 'MW-4821') =>
+export const buildBookingTrackingRoute = (bookingId = '') =>
   `/customer/bookings/${encodeURIComponent(bookingId)}`;
 
-export const buildBookingPaymentRoute = (bookingId = 'MW-10284') =>
+export const buildBookingPaymentRoute = (bookingId = '') =>
   `/customer/bookings/${encodeURIComponent(bookingId)}/payment`;
 
-export const buildPaymentCompleteRoute = (bookingId = 'MW-10284') =>
+export const buildPaymentCompleteRoute = (bookingId = '') =>
   `/customer/bookings/${encodeURIComponent(bookingId)}/payment-complete`;
 
 export const LANDING_SECTIONS = {

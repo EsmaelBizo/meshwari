@@ -28,19 +28,18 @@ import { mapAdminRequestRow } from '../../utils/admin-mappers';
 import { useAdminHeader } from '../../layouts/admin-layout/admin-header-store';
 import { downloadCsvFile } from '../../utils/export-csv';
 
+import {
+  ALL_TASK_STATUSES,
+  TASK_STATUS,
+  TASK_STATUS_TRANSLATION_KEYS,
+} from '../../../../constants/task-status';
+
 const SERVICE_BADGE_COLORS = {
   teal: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-text)]',
   info: 'bg-[var(--color-info-bg)] text-[var(--color-info)]',
   purple: 'bg-purple-500/10 text-purple-700 dark:text-purple-300',
   warning: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)]',
   lime: 'bg-[var(--color-accent-soft)] text-[var(--color-accent-text)]',
-};
-
-const OVERVIEW_STATUS_TO_BACKEND = {
-  matching: 'PENDING',
-  inProgress: 'IN_PROGRESS',
-  awaitingConfirmation: 'PENDING_CLIENT_REVIEW',
-  completed: 'COMPLETED',
 };
 
 function buildSmoothPath(points) {
@@ -73,7 +72,7 @@ export function OverviewPage() {
   const requestsQuery = useAdminOperationsRequests({
     page: currentPage,
     limit: pageSize,
-    status: statusFilter !== 'all' ? OVERVIEW_STATUS_TO_BACKEND[statusFilter] : undefined,
+    status: statusFilter !== 'all' ? statusFilter : undefined,
     search: search.trim() || undefined,
   });
 
@@ -503,10 +502,11 @@ export function OverviewPage() {
               className="msw-input h-9 px-3 text-xs cursor-pointer"
             >
               <option value="all">{t('overview.ledger.allStatuses')}</option>
-              <option value="inProgress">{t('statuses.inProgress')}</option>
-              <option value="matching">{t('statuses.matching')}</option>
-              <option value="completed">{t('statuses.completed')}</option>
-              <option value="awaitingConfirmation">{t('statuses.awaitingConfirmation')}</option>
+              {ALL_TASK_STATUSES.map((statusCode) => (
+                <option key={statusCode} value={statusCode}>
+                  {t(`common:status.${TASK_STATUS_TRANSLATION_KEYS[statusCode]}`)}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -554,13 +554,17 @@ export function OverviewPage() {
                         <span
                           aria-hidden="true"
                           className={`h-2 w-2 rounded-full ${
-                            row.status === 'matching'
+                            row.status === TASK_STATUS.PENDING
                               ? 'bg-[var(--color-info)]'
-                              : row.status === 'awaitingConfirmation'
+                              : row.status === TASK_STATUS.PENDING_CLIENT_REVIEW ||
+                                  row.status === TASK_STATUS.AWAITING_PAYMENT
                                 ? 'bg-[var(--color-warning)]'
-                                : row.status === 'completed'
-                                  ? 'bg-[var(--color-text-subtle)]'
-                                  : 'bg-[var(--color-primary)]'
+                                : row.status === TASK_STATUS.COMPLETED
+                                  ? 'bg-[var(--color-success)]'
+                                  : row.status === TASK_STATUS.CANCELLED ||
+                                      row.status === TASK_STATUS.REJECTED
+                                    ? 'bg-[var(--color-error)]'
+                                    : 'bg-[var(--color-primary)]'
                           }`}
                         />
                         {row.id}
@@ -602,7 +606,7 @@ export function OverviewPage() {
                       ) : (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-info-border)] bg-[var(--color-info-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-info)]">
                           <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
-                          {t('statuses.matching')}...
+                          {t('common:status.pending')}
                         </span>
                       )}
                     </td>
@@ -610,16 +614,7 @@ export function OverviewPage() {
                       $ {row.value.toLocaleString()}
                     </td>
                     <td className="px-4 py-3.5">
-                      <AdminStatusBadge
-                        statusKey={row.status === 'completed' ? 'delivered' : row.status}
-                        customLabel={
-                          row.status === 'matching'
-                            ? `${t('statuses.matching')} (${row.matchingEta || t('overview.matchingEtaDefault')})`
-                            : row.status === 'awaitingConfirmation'
-                              ? t('statuses.awaitingDropoff')
-                              : undefined
-                        }
-                      />
+                      <AdminStatusBadge statusKey={row.status} />
                     </td>
                   </tr>
                 ))}

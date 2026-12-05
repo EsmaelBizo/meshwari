@@ -79,14 +79,9 @@ export function ReviewExperienceSection({
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="msw-subheading text-base font-bold text-[var(--color-text-primary)]">
-                  {t('dashboard:paymentComplete.review.submitted.title')}
-                </h3>
-                <Badge intent="neutral" size="sm">
-                  {t('dashboard:paymentComplete.review.submitted.localPreviewBadge')}
-                </Badge>
-              </div>
+              <h3 className="msw-subheading text-base font-bold text-[var(--color-text-primary)]">
+                {t('dashboard:paymentComplete.review.submitted.title')}
+              </h3>
               <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
                 {t('dashboard:paymentComplete.review.submitted.body', {
                   name: assistant?.name,

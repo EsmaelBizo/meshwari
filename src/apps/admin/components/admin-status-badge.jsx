@@ -1,6 +1,47 @@
 import { useTranslation } from 'react-i18next';
+import {
+  TASK_STATUS,
+  TASK_STATUS_BADGE_CLASS,
+  TASK_STATUS_TRANSLATION_KEYS,
+} from '../../../constants/task-status';
 
 const STATUS_STYLE_MAP = {
+  [TASK_STATUS.PENDING]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.PENDING],
+    dot: 'bg-[var(--color-warning)]',
+  },
+  [TASK_STATUS.ACCEPTED]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.ACCEPTED],
+    dot: 'bg-[var(--color-info)]',
+  },
+  [TASK_STATUS.ON_THE_WAY]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.ON_THE_WAY],
+    dot: 'bg-[var(--color-primary)]',
+  },
+  [TASK_STATUS.IN_PROGRESS]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.IN_PROGRESS],
+    dot: 'bg-[var(--color-primary)]',
+  },
+  [TASK_STATUS.PENDING_CLIENT_REVIEW]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.PENDING_CLIENT_REVIEW],
+    dot: 'bg-[var(--color-warning)]',
+  },
+  [TASK_STATUS.AWAITING_PAYMENT]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.AWAITING_PAYMENT],
+    dot: 'bg-[var(--color-warning)]',
+  },
+  [TASK_STATUS.COMPLETED]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.COMPLETED],
+    dot: 'bg-[var(--color-success)]',
+  },
+  [TASK_STATUS.CANCELLED]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.CANCELLED],
+    dot: 'bg-[var(--color-error)]',
+  },
+  [TASK_STATUS.REJECTED]: {
+    pill: TASK_STATUS_BADGE_CLASS[TASK_STATUS.REJECTED],
+    dot: 'bg-[var(--color-error)]',
+  },
   inProgress: {
     pill: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]',
     dot: 'bg-[var(--color-success)]',
@@ -25,37 +66,9 @@ const STATUS_STYLE_MAP = {
     pill: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]',
     dot: 'bg-[var(--color-success)]',
   },
-  feeCollection: {
-    pill: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]',
-    dot: '',
-  },
-  matching: {
-    pill: 'bg-[var(--color-info-bg)] text-[var(--color-info)] border-[var(--color-info-border)]',
-    dot: 'bg-[var(--color-info)]',
-  },
-  awaitingDropoff: {
-    pill: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]',
-    dot: 'bg-[var(--color-warning)]',
-  },
-  awaitingConfirmation: {
-    pill: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]',
-    dot: 'bg-[var(--color-warning)]',
-  },
-  awaitingAssignment: {
-    pill: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]',
-    dot: 'bg-[var(--color-warning)]',
-  },
   pending: {
     pill: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning-border)]',
     dot: 'bg-[var(--color-warning)]',
-  },
-  scheduled: {
-    pill: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25',
-    dot: 'bg-purple-500',
-  },
-  settlement: {
-    pill: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25',
-    dot: '',
   },
   suspended: {
     pill: 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error-border)]',
@@ -68,10 +81,6 @@ const STATUS_STYLE_MAP = {
   rejected: {
     pill: 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error-border)]',
     dot: 'bg-[var(--color-error)]',
-  },
-  refund: {
-    pill: 'bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error-border)]',
-    dot: '',
   },
   paid: {
     pill: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success-border)]',
@@ -99,30 +108,31 @@ const STATUS_STYLE_MAP = {
   },
 };
 
-const STATUS_ALIAS_MAP = {
-  PENDING: 'pending',
+const NON_TASK_ALIAS_MAP = {
   APPROVED: 'verified',
   VERIFIED: 'verified',
-  REJECTED: 'rejected',
   PAID: 'paid',
   ACTIVE: 'active',
   SUSPENDED: 'suspended',
   BANNED: 'suspended',
   BLOCKED: 'suspended',
-  ACCEPTED: 'inProgress',
-  ON_THE_WAY: 'inProgress',
-  IN_PROGRESS: 'inProgress',
-  PENDING_CLIENT_REVIEW: 'awaitingConfirmation',
-  AWAITING_PAYMENT: 'awaitingConfirmation',
-  COMPLETED: 'completed',
-  CANCELLED: 'cancelled',
 };
 
 export function AdminStatusBadge({ statusKey, customLabel, showDot = true }) {
-  const { t } = useTranslation('admin');
-  const normalizedKey = STATUS_ALIAS_MAP[String(statusKey || '').toUpperCase()] || statusKey;
-  const style = STATUS_STYLE_MAP[normalizedKey] || STATUS_STYLE_MAP.delivered;
-  const label = customLabel || t(`statuses.${normalizedKey}`, { defaultValue: normalizedKey });
+  const { t } = useTranslation(['admin', 'common']);
+  const upperKey = String(statusKey || '').trim().toUpperCase();
+  const isCanonicalTaskStatus = Boolean(TASK_STATUS_TRANSLATION_KEYS[upperKey]);
+
+  const resolvedKey = isCanonicalTaskStatus
+    ? upperKey
+    : NON_TASK_ALIAS_MAP[upperKey] || statusKey;
+
+  const style = STATUS_STYLE_MAP[resolvedKey] || STATUS_STYLE_MAP.delivered;
+  const label =
+    customLabel ||
+    (isCanonicalTaskStatus
+      ? t(`common:status.${TASK_STATUS_TRANSLATION_KEYS[upperKey]}`)
+      : t(`admin:statuses.${resolvedKey}`, { defaultValue: resolvedKey }));
 
   return (
     <span

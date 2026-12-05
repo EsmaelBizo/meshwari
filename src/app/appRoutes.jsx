@@ -14,6 +14,7 @@ import {
   buildBookingTrackingRoute,
   ROUTES,
 } from '../constants/route-name';
+import { getTaskStatusTranslationKey } from '../constants/task-status';
 import MascotLoader from '../components/shared/mascot-loader/mascot-loader';
 import ServiceSelectionModal from '../components/shared/service-selection-modal/service-selection-modal';
 import { getPersonDisplayName, getUserInitials } from '../components/auth/auth-navigation';
@@ -604,6 +605,7 @@ function PaymentCompleteRoute() {
       receiptNumber: `RCP-${task.id}`,
       bookingReference: `MW-${task.id}`,
       status: task.status,
+      statusKey: `common:status.${getTaskStatusTranslationKey(task.status, 'completed')}`,
       paymentDate: task.updatedAt ? formatDate(task.updatedAt) : '',
       totalPaid: centsToUnits(totalPaidCents),
       serviceName: task.category?.name || task.description || '',
@@ -677,8 +679,10 @@ function CustomerNotificationsRoute() {
 
   return (
     <CustomerNotificationsPage
-      onNavigateToRoute={(targetRoute) => {
-        if (targetRoute) navigate(targetRoute);
+      onNavigateToRoute={(targetRoute, navState) => {
+        if (targetRoute) {
+          navigate(targetRoute, navState ? { state: navState } : undefined);
+        }
       }}
     />
   );
@@ -689,7 +693,11 @@ function AssistantDashboardRoute() {
   return (
     <AssistantDashboard
       showHeader={false}
-      onOpenActiveTask={() => navigate(ROUTES.ACTIVE_TASK)}
+      onOpenActiveTask={(taskId) =>
+        navigate(ROUTES.ACTIVE_TASK, {
+          state: taskId ? { taskId } : undefined,
+        })
+      }
     />
   );
 }
@@ -699,7 +707,11 @@ function ActiveTaskRoute() {
   return (
     <ActiveTaskPage
       showNavigation={false}
-      onOpenCompletionPage={() => navigate(ROUTES.TASK_COMPLETION)}
+      onOpenCompletionPage={(taskId) =>
+        navigate(ROUTES.TASK_COMPLETION, {
+          state: taskId ? { taskId } : undefined,
+        })
+      }
     />
   );
 }

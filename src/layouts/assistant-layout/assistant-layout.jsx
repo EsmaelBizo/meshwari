@@ -8,6 +8,7 @@ import {
 import WorkspaceHeader from '../components/workspace-header';
 import { ROUTES } from '../../constants/route-name';
 import { formatDate } from '../../i18n/formatters';
+import { resolveNotificationTarget } from '../../utils/notification-navigation';
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -46,13 +47,17 @@ export function AssistantLayout() {
     { label: t('nav.earnings'), to: ROUTES.ASSISTANT_EARNINGS, end: false },
   ];
 
-  const liveNotifications = (notifData?.items || []).map((item) => ({
-    id: item.id,
-    title: item.title || item.body || item.message || '',
-    time: item.createdAt ? formatDate(item.createdAt, { language: lang }) : '',
-    unread: item.readAt == null,
-    to: ROUTES.ASSISTANT_DASHBOARD,
-  }));
+  const liveNotifications = (notifData?.items || []).map((item) => {
+    const target = resolveNotificationTarget(item, 'ASSISTANT');
+    return {
+      id: item.id,
+      title: item.title || item.body || item.message || '',
+      time: item.createdAt ? formatDate(item.createdAt, { language: lang }) : '',
+      unread: item.readAt == null,
+      to: target?.to || ROUTES.ASSISTANT_DASHBOARD,
+      state: target?.state,
+    };
+  });
 
   const assistantProfileLinks = [
     { label: t('nav.profileSettings'), to: ROUTES.ASSISTANT_PROFILE_SETTINGS, icon: Settings },

@@ -5,7 +5,6 @@ import {
   ALL_SERVICES,
   CATEGORY_SERVICES,
   EXPERIENCE_LEVELS,
-  HELP_FAQ_IDS,
   ONBOARDING_STEP_META,
 } from './data/services-setup-data';
 import { useServicesSetupForm } from './hooks/use-services-setup-form';
@@ -15,7 +14,6 @@ import { ServiceOptionCard } from './components/service-option-card';
 import { CustomServicesCard } from './components/custom-services-card';
 import { ExperienceSelectCard } from './components/experience-select-card';
 import { OnboardingFooterActions } from './components/onboarding-footer-actions';
-import { HelpModal } from './components/help-modal';
 
 /**
  * AssistantServicesSetupPage — Step 4 of 6 ("Services & skills") in Meshwari's
@@ -35,7 +33,6 @@ export function AssistantServicesSetupPage({ onBack, onContinue } = {}) {
     validationErrorKey,
     apiError,
     showBackNotice,
-    isHelpOpen,
     toggleService,
     selectAllServices,
     clearServices,
@@ -45,14 +42,12 @@ export function AssistantServicesSetupPage({ onBack, onContinue } = {}) {
     handleExperienceChange,
     handleContinue,
     handleBack,
-    openHelp,
-    closeHelp,
     dismissBackNotice,
   } = useServicesSetupForm({ onContinue });
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)] flex flex-col">
-      <OnboardingHeader onOpenHelp={openHelp} />
+      <OnboardingHeader />
 
       <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 pt-5 pb-10 sm:px-6 sm:pt-6 sm:pb-12 lg:px-8 lg:pt-6 lg:pb-12">
         <StepProgressBar
@@ -188,12 +183,6 @@ export function AssistantServicesSetupPage({ onBack, onContinue } = {}) {
           onContinue={handleContinue}
         />
       </main>
-
-      <HelpModal
-        isOpen={isHelpOpen}
-        onClose={closeHelp}
-        faqIds={HELP_FAQ_IDS}
-      />
 
     </div>
   );

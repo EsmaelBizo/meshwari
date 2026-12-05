@@ -26,15 +26,10 @@ import { mapAdminRequestRow } from '../../utils/admin-mappers';
 import { useAdminHeader } from '../../layouts/admin-layout/admin-header-store';
 import { downloadCsvFile } from '../../utils/export-csv';
 
-const UI_STATUS_TO_BACKEND = {
-  matching: 'PENDING',
-  awaitingAssignment: 'PENDING',
-  scheduled: 'ACCEPTED',
-  inProgress: 'IN_PROGRESS',
-  awaitingConfirmation: 'PENDING_CLIENT_REVIEW',
-  completed: 'COMPLETED',
-  cancelled: 'CANCELLED',
-};
+import {
+  ALL_TASK_STATUSES,
+  TASK_STATUS_TRANSLATION_KEYS,
+} from '../../../../constants/task-status';
 
 export function RequestsBookingPage() {
   const { t, i18n } = useTranslation(['admin', 'common']);
@@ -55,7 +50,7 @@ export function RequestsBookingPage() {
   const requestsQuery = useAdminOperationsRequests({
     page: currentPage,
     limit: pageSize,
-    status: statusFilter !== 'all' ? UI_STATUS_TO_BACKEND[statusFilter] : undefined,
+    status: statusFilter !== 'all' ? statusFilter : undefined,
     categoryId: serviceFilter !== 'all' ? Number(serviceFilter) : undefined,
     area: areaFilter !== 'all' ? areaFilter : undefined,
     search: search.trim() || undefined,
@@ -256,12 +251,11 @@ export function RequestsBookingPage() {
               className="msw-input h-9 px-3 text-xs cursor-pointer"
             >
               <option value="all">{t('requests.queue.allStatuses')}</option>
-              <option value="inProgress">{t('statuses.inProgress')}</option>
-              <option value="matching">{t('statuses.matching')}</option>
-              <option value="completed">{t('statuses.completed')}</option>
-              <option value="awaitingConfirmation">{t('statuses.awaitingConfirmation')}</option>
-              <option value="cancelled">{t('statuses.cancelled')}</option>
-              <option value="scheduled">{t('statuses.scheduled')}</option>
+              {ALL_TASK_STATUSES.map((statusCode) => (
+                <option key={statusCode} value={statusCode}>
+                  {t(`common:status.${TASK_STATUS_TRANSLATION_KEYS[statusCode]}`)}
+                </option>
+              ))}
             </select>
 
             <select

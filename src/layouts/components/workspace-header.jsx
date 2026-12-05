@@ -104,7 +104,9 @@ export function WorkspaceHeader({
       });
     }
     setIsNotifOpen(false);
-    if (item.to) navigate(item.to);
+    if (item.to) {
+      navigate(item.to, item.state ? { state: item.state } : undefined);
+    }
   };
 
   const handleSignOut = async () => {

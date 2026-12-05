@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AlertCircle, CheckCircle2, ClipboardX, X } from 'lucide-react';
 import {
@@ -15,8 +16,11 @@ import {
   useTasks,
   useUpdateTaskStep,
 } from '../../hooks/tasks/use-tasks';
-import { formatDate, formatTime } from '../../i18n/formatters';
-import { getAssistantTaskStatus } from '../../constants/task-status';
+import { centsToUnits, formatDate, formatTime } from '../../i18n/formatters';
+import {
+  normalizeTaskStatus,
+  TASK_STATUS,
+} from '../../constants/task-status';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import { useAuthStore } from '../../store/auth-store';
 import MascotLoader from '../../components/shared/mascot-loader/mascot-loader';
@@ -31,12 +35,20 @@ import {
 } from './data/active-task-data';
 import { useTaskTimer } from './hooks/use-task-timer';
 
+const ACTIVE_TASK_STATUSES = [
+  TASK_STATUS.IN_PROGRESS,
+  TASK_STATUS.ON_THE_WAY,
+  TASK_STATUS.ACCEPTED,
+  TASK_STATUS.PENDING_CLIENT_REVIEW,
+];
+
 function mapTaskFromApi(apiTask, lang, t) {
   if (!apiTask) return null;
-  const clientName = getPersonDisplayName(apiTask.client, '');
+  const clientName =
+    getPersonDisplayName(apiTask.client, '') || t('common:roles.client');
   const scheduledLabel = apiTask.scheduledAt
     ? `${formatDate(apiTask.scheduledAt, { language: lang })} · ${formatTime(apiTask.scheduledAt, { language: lang })}`
-    : '';
+    : '—';
   const elapsedSeconds = apiTask.startedAt
     ? Math.max(0, Math.floor((Date.now() - new Date(apiTask.startedAt).getTime()) / 1000))
     : 0;
@@ -51,24 +63,48 @@ function mapTaskFromApi(apiTask, lang, t) {
         ? hours * hourlyCents
         : null;
 
+  const categoryTitle =
+    apiTask.category?.name ||
+    apiTask.description ||
+    t('common:taskFallbackTitle', { id: apiTask.id });
+
+  const durationText = `${hours} ${hours === 1 ? t('common:units.hour') : t('common:units.hours')}`;
+  const canonicalStatus = normalizeTaskStatus(apiTask.status, TASK_STATUS.ACCEPTED);
+
   return {
     id: apiTask.id,
     code: `MW-${apiTask.id}`,
-    title: apiTask.category?.name || apiTask.description || t('common:taskFallbackTitle', { id: apiTask.id }),
+    title: categoryTitle,
+    category: categoryTitle,
     clientName,
     slotLabel: scheduledLabel,
-    status: getAssistantTaskStatus(apiTask.status),
+    scheduledTime: scheduledLabel,
+    estimatedTime: durationText,
+    status: canonicalStatus,
     apiStatus: apiTask.status,
-    paymentAmount: paymentCents == null ? null : paymentCents / 100,
+    paymentAmount: paymentCents == null ? null : centsToUnits(paymentCents),
     initialElapsedSeconds: elapsedSeconds,
-    pickupLocation: apiTask.pickupAddress || apiTask.preferredStore || '',
-    dropoffLocation: apiTask.address || '',
-    specialInstructions: apiTask.description || '',
-    privacyNotice: '',
+    pickupLocation: {
+      label: apiTask.preferredStore || t('activeTask.instructions.pickupLocation'),
+      address: apiTask.pickupAddress || apiTask.preferredStore || '—',
+      note: '',
+    },
+    dropoffLocation: {
+      label: t('activeTask.instructions.dropoffLocation'),
+      address: apiTask.address || '—',
+      note: '',
+    },
+    specialInstructions: apiTask.description || '—',
+    privacyNotice: {
+      title: t('activeTask.instructions.privacyTitle'),
+      description: t('activeTask.instructions.privacyDescription'),
+    },
     steps: Array.isArray(apiTask.steps)
-      ? apiTask.steps.map((s) => ({
+      ? apiTask.steps.map((s, idx) => ({
           id: s.id,
+          number: idx + 1,
           title: s.title,
+          description: s.description || '',
           completed: Boolean(s.isDone),
         }))
       : [],
@@ -79,7 +115,7 @@ function mapTaskFromApi(apiTask, lang, t) {
 /**
  * ActiveTaskPage — Meshwari Assistant Active Task execution interface.
  * Connected to GET /tasks, GET /tasks/:id, PATCH /tasks/:id/on-the-way,
- * PATCH /tasks/:id/start, PATCH /tasks/:id/steps/:stepId, and PATCH /tasks/:id/complete.
+ * PATCH /tasks/:id/start, PATCH /tasks/:id/steps/:stepId.
  */
 export function ActiveTaskPage({
   initialTask,
@@ -91,7 +127,12 @@ export function ActiveTaskPage({
 }) {
   const { t, i18n } = useTranslation(['dashboard', 'common']);
   const language = i18n.resolvedLanguage || i18n.language;
+  const location = useLocation();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+  const requestedTaskId = location.state?.taskId
+    ? Number(location.state.taskId)
+    : null;
 
   const shouldFetchLive = !initialTask && isAuthenticated;
   const tasksQuery = useTasks(
@@ -101,15 +142,18 @@ export function ActiveTaskPage({
 
   const activeApiTaskSummary = useMemo(() => {
     const items = tasksQuery.data?.items || [];
-    const priority = ['IN_PROGRESS', 'ON_THE_WAY', 'ACCEPTED', 'PENDING_CLIENT_REVIEW'];
-    for (const status of priority) {
+    if (requestedTaskId) {
+      const explicit = items.find((item) => Number(item.id) === requestedTaskId);
+      if (explicit) return explicit;
+    }
+    for (const status of ACTIVE_TASK_STATUSES) {
       const found = items.find((item) => item.status === status);
       if (found) return found;
     }
     return null;
-  }, [tasksQuery.data]);
+  }, [requestedTaskId, tasksQuery.data]);
 
-  const liveTaskId = activeApiTaskSummary?.id ?? null;
+  const liveTaskId = requestedTaskId || activeApiTaskSummary?.id || null;
   const taskDetailQuery = useTaskDetail(shouldFetchLive ? liveTaskId : null);
 
   const onTheWayMutation = useOnTheWayTask();
@@ -118,7 +162,7 @@ export function ActiveTaskPage({
 
   const user = useAuthStore((state) => state.user);
   const assistantProfile = useMemo(() => {
-    const name = getPersonDisplayName(user, t('common:roles.assistant', { defaultValue: 'Assistant' }));
+    const name = getPersonDisplayName(user, t('common:roles.assistant'));
     return {
       name,
       initials: getUserInitials(name),
@@ -142,20 +186,28 @@ export function ActiveTaskPage({
     return { ...baseTask, ...localTaskOverrides };
   }, [baseTask, localTaskOverrides]);
 
-  const isLoading = isLoadingProp || (shouldFetchLive && tasksQuery.isLoading);
-  const error = errorProp || (shouldFetchLive ? tasksQuery.error : null);
+  const isLoading =
+    isLoadingProp ||
+    (shouldFetchLive && (tasksQuery.isLoading || (Boolean(liveTaskId) && taskDetailQuery.isLoading && !taskDetailQuery.data)));
+  const error = errorProp || (shouldFetchLive ? tasksQuery.error || taskDetailQuery.error : null);
 
-  const isCompleted = task?.status === 'completed';
+  const isCompleted =
+    task?.status === TASK_STATUS.PENDING_CLIENT_REVIEW ||
+    task?.status === TASK_STATUS.AWAITING_PAYMENT ||
+    task?.status === TASK_STATUS.COMPLETED;
 
   const { formattedTime, isRunning, toggleRunning } = useTaskTimer(
     task?.initialElapsedSeconds ?? 0,
-    Boolean(task) && task.status !== 'completed'
+    Boolean(task) && !isCompleted
   );
 
   const statusMeta = useMemo(() => {
     return (
-      TASK_STATUS_OPTIONS.find((item) => item.value === task?.status) ||
-      TASK_STATUS_OPTIONS[0]
+      TASK_STATUS_OPTIONS.find((item) => item.value === task?.status) || {
+        value: task?.status || TASK_STATUS.ACCEPTED,
+        translationKey: 'accepted',
+        badgeClass: TASK_STATUS_OPTIONS[0].badgeClass,
+      }
     );
   }, [task?.status]);
 
@@ -170,16 +222,17 @@ export function ActiveTaskPage({
     return Math.round((completedStepsCount / taskSteps.length) * 100);
   }, [completedStepsCount, taskSteps]);
 
-  const getCurrentTimeLabel = () =>
-    formatTime(new Date(), { language, hour: 'numeric', minute: '2-digit' });
-
   const showToast = (message) => {
     setFeedbackBanner(message);
   };
 
+  const openCompletion = () => {
+    onOpenCompletionPage?.(task?.id);
+  };
+
   const handleSelectNav = (navId) => {
     if (navId === 'completion-expenses') {
-      onOpenCompletionPage?.();
+      openCompletion();
       return;
     }
     if (navId !== 'active-tasks') {
@@ -195,43 +248,54 @@ export function ActiveTaskPage({
     if (!task) return;
     const targetStep = task.steps.find((step) => step.id === stepId);
     const nextDone = !targetStep?.completed;
+    const allWillBeDone =
+      nextDone &&
+      task.steps.every((step) => (step.id === stepId ? true : step.completed));
 
     if (shouldFetchLive && liveTaskId) {
       try {
         await updateStepMutation.mutateAsync({ stepId, isDone: nextDone });
-      } catch {
-        // Fallback optimistic state still prevented if API fails
-        return;
+        if (allWillBeDone) {
+          openCompletion();
+        }
+      } catch (err) {
+        showToast(getLocalizedApiErrorMessage(err, t));
       }
     } else {
       const updatedSteps = task.steps.map((step) =>
         step.id === stepId ? { ...step, completed: nextDone } : step
       );
-      const allDone = updatedSteps.every((step) => step.completed);
       setLocalTaskOverrides((prev) => ({
         ...prev,
         steps: updatedSteps,
-        status: allDone ? 'completed' : task.status === 'completed' ? 'in_progress' : task.status,
       }));
+      if (allWillBeDone) {
+        openCompletion();
+      }
     }
   };
 
   const handleSaveStatus = async ({ status, note }) => {
     const matchedStatus =
       TASK_STATUS_OPTIONS.find((opt) => opt.value === status) || statusMeta;
-    const statusLabel = t(`activeTask.statuses.${matchedStatus.value}.label`, {
-      defaultValue: matchedStatus.label,
-    });
+    const statusLabel = t(`common:status.${matchedStatus.translationKey}`);
+
+    if (status === TASK_STATUS.PENDING_CLIENT_REVIEW) {
+      setIsStatusModalOpen(false);
+      openCompletion();
+      return;
+    }
 
     if (shouldFetchLive && liveTaskId) {
       try {
-        if (status === 'en_route_pickup') {
+        if (status === TASK_STATUS.ON_THE_WAY && task?.status !== TASK_STATUS.ON_THE_WAY) {
           await onTheWayMutation.mutateAsync(liveTaskId);
-        } else if (status === 'in_progress') {
+        } else if (status === TASK_STATUS.IN_PROGRESS && task?.status !== TASK_STATUS.IN_PROGRESS) {
           await startTaskMutation.mutateAsync(liveTaskId);
         }
-      } catch {
+      } catch (err) {
         setIsStatusModalOpen(false);
+        showToast(getLocalizedApiErrorMessage(err, t));
         return;
       }
     } else if (task) {
@@ -244,7 +308,7 @@ export function ActiveTaskPage({
             status,
             label: t('activeTask.log.statusSet', { status: statusLabel }),
             note,
-            timestamp: getCurrentTimeLabel(),
+            timestamp: formatTime(new Date(), { language, hour: 'numeric', minute: '2-digit' }),
           },
           ...(prev.activityLog || task.activityLog || []),
         ],
@@ -257,11 +321,7 @@ export function ActiveTaskPage({
 
   const taskTitle = task?.title || '';
   const clientName = task?.clientName || '';
-  const slotLabel = task
-    ? task.apiStatus
-      ? task.slotLabel
-      : t('activeTask.mock.slotLabel', { defaultValue: task.slotLabel })
-    : '';
+  const slotLabel = task?.slotLabel || '—';
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
@@ -277,7 +337,7 @@ export function ActiveTaskPage({
       )}
 
       <main className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7">
-        {/* Local Feedback Toast Banner */}
+        {/* Feedback Toast Banner */}
         {feedbackBanner && (
           <div
             role="status"
@@ -302,7 +362,6 @@ export function ActiveTaskPage({
           </div>
         )}
 
-        {/* Loading State (CONTRIBUTING.md Section 14) */}
         {isLoading ? (
           <div className="space-y-6">
             <MascotLoader
@@ -320,7 +379,6 @@ export function ActiveTaskPage({
             </div>
           </div>
         ) : error ? (
-          /* Error State */
           <section
             role="alert"
             className="mx-auto max-w-lg rounded-3xl border border-[var(--color-divider)] bg-[var(--color-surface)] p-8 text-center shadow-[var(--shadow-sm)]"
@@ -349,7 +407,6 @@ export function ActiveTaskPage({
             )}
           </section>
         ) : !task ? (
-          /* Empty State */
           <section className="mx-auto max-w-lg rounded-3xl border border-[var(--color-divider)] bg-[var(--color-surface)] p-8 text-center shadow-[var(--shadow-sm)]">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-text)]">
               <ClipboardX className="h-6 w-6" aria-hidden="true" />
@@ -362,7 +419,6 @@ export function ActiveTaskPage({
             </p>
           </section>
         ) : (
-          /* Active Task Content */
           <>
             <TaskHeaderBar
               title={taskTitle}
@@ -385,7 +441,7 @@ export function ActiveTaskPage({
                   progressPercent={progressPercent}
                   completedStepsCount={completedStepsCount}
                   onToggleStep={handleToggleStep}
-                  onOpenCompletionPage={onOpenCompletionPage}
+                  onOpenCompletionPage={openCompletion}
                   onOpenStatusModal={() => setIsStatusModalOpen(true)}
                 />
               </Reveal>
@@ -404,7 +460,6 @@ export function ActiveTaskPage({
         )}
       </main>
 
-      {/* Modals (conditionally mounted for clean initial state without setState in useEffect) */}
       {task && isStatusModalOpen && (
         <UpdateStatusModal
           currentStatus={task.status}

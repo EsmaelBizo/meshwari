@@ -13,7 +13,6 @@ import {
 import CustomerFooter from './sections/customer-footer/customer-footer';
 import CustomerHeader from './sections/customer-header/customer-header';
 import ErrandHeroSection from './sections/errand-hero-section/errand-hero-section';
-import ErrandDraftModal from './sections/errand-planner-section/components/errand-draft-modal';
 import ErrandPlannerSection from './sections/errand-planner-section/errand-planner-section';
 
 function mapDashboardAssistant(item, fallbackName = '') {
@@ -98,13 +97,7 @@ export function CustomerDashboardPage({
   const [selectedHours, setSelectedHours] = useState(2);
   const [assistantIndex, setAssistantIndex] = useState(0);
   const [hasValidationError, setHasValidationError] = useState(false);
-  const [isDraftModalOpen, setIsDraftModalOpen] = useState(false);
 
-  const selectedPreset =
-    ERRAND_PRESETS.find((item) => item.id === selectedPresetId) || null;
-  const selectedDuration =
-    DURATION_OPTIONS.find((item) => item.hours === selectedHours) ||
-    DURATION_OPTIONS[1];
   const safeIndex = assistants.length > 0 ? assistantIndex % assistants.length : 0;
   const currentAssistant = assistants[safeIndex] || null;
 
@@ -153,7 +146,12 @@ export function CustomerDashboardPage({
       return;
     }
     setHasValidationError(false);
-    setIsDraftModalOpen(true);
+    onContinueToRequest?.({
+      query,
+      presetId: selectedPresetId,
+      durationHours: selectedHours,
+      assistantId: currentAssistant?.id,
+    });
   };
 
   const handleSelectPreviousAssistant = () => {
@@ -209,29 +207,6 @@ export function CustomerDashboardPage({
       </main>
 
       {showFooter && <CustomerFooter />}
-
-      <ErrandDraftModal
-        isOpen={isDraftModalOpen}
-        query={query}
-        preset={selectedPreset}
-        durationOption={selectedDuration}
-        assistant={currentAssistant}
-        onClose={() => setIsDraftModalOpen(false)}
-        onResetDraft={() => setIsDraftModalOpen(false)}
-        onContinueToRequest={
-          onContinueToRequest
-            ? () => {
-                setIsDraftModalOpen(false);
-                onContinueToRequest({
-                  query,
-                  presetId: selectedPresetId,
-                  durationHours: selectedHours,
-                  assistantId: currentAssistant?.id,
-                });
-              }
-            : undefined
-        }
-      />
     </div>
   );
 }

@@ -42,18 +42,12 @@ export function AssistantProfileModal({ isOpen, onClose, assistant }) {
   if (!isOpen || !assistant) return null;
 
   const assistantName = assistant?.name || '';
-  const assistantArea = t('bookingTracking.sidebar.assistant.area', {
-    defaultValue: assistant.area,
-  });
+  const assistantArea = assistant.area || '';
   const assistantBadge = t('bookingTracking.sidebar.assistant.badge', {
     defaultValue: assistant.badge,
   });
-  const assistantBio = t('bookingTracking.sidebar.assistant.bio', {
-    defaultValue: assistant.bio,
-  });
-  const responseTime = t('bookingTracking.sidebar.assistant.responseTime', {
-    defaultValue: assistant.responseTime,
-  });
+  const assistantBio = assistant.bio || '';
+  const responseTime = assistant.responseTime || '';
 
   const localizedSpecialties = assistant.specialties.map((specialty) => {
     const key = SPECIALTY_KEY_MAP[specialty];

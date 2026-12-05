@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Info, X } from 'lucide-react';
-import HelpModal from './components/help-modal';
 import OnboardingHeader from '../../components/shared/onboarding-header';
 import OnboardingProgress from '../../components/shared/onboarding-step-bar';
 import PersonalInfoForm from './components/personal-info-form';
@@ -11,19 +9,15 @@ import { usePersonalInfoForm } from './hooks/use-personal-info-form';
 
 /**
  * AssistantPersonalInfoPage (Step 2 of 6 in Meshwari Assistant Onboarding).
- * Standalone, responsive page component ready for integration under src/pages/assistant-personal-info-page/.
- *
- * Optional callbacks (`onContinue`, `onBack`) allow a parent onboarding container
- * to hook into step navigation later without modifying internal form logic.
  */
 export function AssistantPersonalInfoPage({ onContinue, onBack } = {}) {
   const { t } = useTranslation(['onboarding', 'common']);
-  const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   const {
     values,
     errors,
     errorCount,
+    submitError,
     photoPreviewUrl,
     maxBirthDate,
     minBirthDate,
@@ -40,7 +34,7 @@ export function AssistantPersonalInfoPage({ onContinue, onBack } = {}) {
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
-      <OnboardingHeader onOpenHelp={() => setIsHelpOpen(true)} />
+      <OnboardingHeader />
 
       <OnboardingProgress currentStep={CURRENT_STEP_NUMBER} />
 
@@ -82,12 +76,13 @@ export function AssistantPersonalInfoPage({ onContinue, onBack } = {}) {
             <ProfileTipCard className="mt-6 max-w-[440px] sm:mt-8" />
           </div>
 
-          {/* Right column: Elevated personal info form card or standalone preview */}
+          {/* Right column: Elevated personal info form card */}
           <div className="w-full lg:col-span-7 lg:ms-auto lg:max-w-[640px]">
             <PersonalInfoForm
               values={values}
               errors={errors}
               errorCount={errorCount}
+              submitError={submitError}
               photoPreviewUrl={photoPreviewUrl}
               maxBirthDate={maxBirthDate}
               minBirthDate={minBirthDate}
@@ -102,8 +97,6 @@ export function AssistantPersonalInfoPage({ onContinue, onBack } = {}) {
           </div>
         </div>
       </main>
-
-      <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
     </div>
   );
 }

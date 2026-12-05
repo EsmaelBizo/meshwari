@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import Reveal from '../../components/shared/reveal';
 import CustomerTopBar from './components/customer-top-bar';
 import MobileRequestBar from './components/mobile-request-bar';
-import RequestPreviewModal from './components/request-preview-modal';
 import ProfileOverviewSection from './sections/profile-overview-section/profile-overview-section';
 import RatingsReviewsSection from './sections/ratings-reviews-section/ratings-reviews-section';
 import RequestSidebarSection from './sections/request-sidebar-section/request-sidebar-section';
@@ -22,7 +21,6 @@ export function AssistantProfilePage({
   const { t } = useTranslation(['services', 'common']);
   const [selectedServiceId, setSelectedServiceId] = useState(null);
   const [isSaved, setIsSaved] = useState(false);
-  const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [supportNotice, setSupportNotice] = useState(false);
 
   if (!assistant) {
@@ -39,21 +37,13 @@ export function AssistantProfilePage({
     (service) => service.id === selectedServiceId
   );
 
-  const selectedServiceTitle = selectedService
-    ? t(`assistantProfile.mockData.services.${selectedService.id}.title`, {
-        defaultValue: selectedService.title,
-      })
-    : null;
+  const selectedServiceTitle = selectedService ? selectedService.title : null;
 
   const handleRequestClick = () => {
-    if (onRequestAssistant) {
-      onRequestAssistant({
-        assistantId: assistant.id,
-        serviceId: selectedServiceId,
-      });
-      return;
-    }
-    setIsRequestModalOpen(true);
+    onRequestAssistant?.({
+      assistantId: assistant.id,
+      serviceId: selectedServiceId,
+    });
   };
 
   const handleReadReviewsClick = () => {
@@ -152,15 +142,6 @@ export function AssistantProfilePage({
       <MobileRequestBar
         assistant={assistant}
         onRequestClick={handleRequestClick}
-      />
-
-      {/* Frontend-only request draft modal */}
-      <RequestPreviewModal
-        key={`${selectedServiceId || 'default'}-${isRequestModalOpen ? 'open' : 'closed'}`}
-        isOpen={isRequestModalOpen}
-        assistant={assistant}
-        initialServiceId={selectedServiceId}
-        onClose={() => setIsRequestModalOpen(false)}
       />
     </div>
   );

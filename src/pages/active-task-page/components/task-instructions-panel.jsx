@@ -26,29 +26,25 @@ export function TaskInstructionsPanel({
   const { t } = useTranslation(['dashboard', 'common']);
   const [copiedField, setCopiedField] = useState(null);
 
-  const pickupLabel = t('activeTask.mock.pickupLabel', {
-    defaultValue: pickupLocation.label,
-  });
-  const pickupAddress = t('activeTask.mock.pickupAddress', {
-    defaultValue: pickupLocation.address,
-  });
-  const pickupNote = t('activeTask.mock.pickupNote', {
-    defaultValue: pickupLocation.note,
-  });
+  const pickup =
+    typeof pickupLocation === 'string'
+      ? { label: t('activeTask.instructions.pickupLocation'), address: pickupLocation || '—', note: '' }
+      : pickupLocation || { label: t('activeTask.instructions.pickupLocation'), address: '—', note: '' };
+  const dropoff =
+    typeof dropoffLocation === 'string'
+      ? { label: t('activeTask.instructions.dropoffLocation'), address: dropoffLocation || '—', note: '' }
+      : dropoffLocation || { label: t('activeTask.instructions.dropoffLocation'), address: '—', note: '' };
 
-  const dropoffLabel = t('activeTask.mock.dropoffLabel', {
-    defaultValue: dropoffLocation.label,
-  });
-  const dropoffAddress = t('activeTask.mock.dropoffAddress', {
-    defaultValue: dropoffLocation.address,
-  });
-  const dropoffNote = t('activeTask.mock.dropoffNote', {
-    defaultValue: dropoffLocation.note,
-  });
+  const pickupLabel = pickup.label || t('activeTask.instructions.pickupLocation');
+  const pickupAddress = pickup.address || '—';
+  const pickupNote = pickup.note || '';
 
-  const localizedSpecialInstructions = t('activeTask.mock.specialInstructions', {
-    defaultValue: specialInstructions,
-  });
+  const dropoffLabel = dropoff.label || t('activeTask.instructions.dropoffLocation');
+  const dropoffAddress = dropoff.address || '—';
+  const dropoffNote = dropoff.note || '';
+
+  const localizedSpecialInstructions = specialInstructions || '—';
+  const privacy = typeof privacyNotice === 'object' && privacyNotice ? privacyNotice : {};
 
   const handleCopy = async (fieldKey, text) => {
     try {
@@ -199,14 +195,10 @@ export function TaskInstructionsPanel({
             />
             <div>
               <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
-                {t('activeTask.instructions.privacyTitle', {
-                  defaultValue: privacyNotice.title,
-                })}
+                {privacy.title || t('activeTask.instructions.privacyTitle')}
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                {t('activeTask.instructions.privacyDescription', {
-                  defaultValue: privacyNotice.description,
-                })}
+                {privacy.description || t('activeTask.instructions.privacyDescription')}
               </p>
             </div>
           </div>
@@ -224,43 +216,26 @@ export function TaskInstructionsPanel({
           </div>
 
           <ul className="mt-3.5 space-y-3">
-            {activityLog.slice(0, 4).map((entry) => {
-              const entryLabel = t(`activeTask.mock.activityLog.${entry.id}.label`, {
-                defaultValue: entry.label,
-              });
-              const entryNote = entry.note
-                ? t(`activeTask.mock.activityLog.${entry.id}.note`, {
-                    defaultValue: entry.note,
-                  })
-                : '';
-              const entryTimestamp = t(
-                `activeTask.mock.activityLog.${entry.id}.timestamp`,
-                {
-                  defaultValue: entry.timestamp,
-                }
-              );
-
-              return (
-                <li
-                  key={entry.id}
-                  className="border-s-2 border-[var(--color-border)] ps-3 text-xs"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[var(--color-text-primary)]">
-                      {entryLabel}
-                    </span>
-                    <span className="shrink-0 text-[11px] text-[var(--color-text-muted)]">
-                      {entryTimestamp}
-                    </span>
-                  </div>
-                  {entryNote && (
-                    <p className="mt-0.5 leading-relaxed text-[var(--color-text-secondary)]">
-                      {entryNote}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
+            {activityLog.slice(0, 4).map((entry) => (
+              <li
+                key={entry.id}
+                className="border-s-2 border-[var(--color-border)] ps-3 text-xs"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-[var(--color-text-primary)]">
+                    {entry.label}
+                  </span>
+                  <span className="shrink-0 text-[11px] text-[var(--color-text-muted)]">
+                    {entry.timestamp}
+                  </span>
+                </div>
+                {entry.note && (
+                  <p className="mt-0.5 leading-relaxed text-[var(--color-text-secondary)]">
+                    {entry.note}
+                  </p>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       )}

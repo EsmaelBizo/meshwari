@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowUpDown, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../../../i18n/formatters';
@@ -8,7 +7,6 @@ import MascotLoader from '../../../../components/shared/mascot-loader/mascot-loa
 import AssistantCardSkeleton from './components/assistant-card-skeleton';
 import AssistantEmptyState from './components/assistant-empty-state';
 import AssistantPagination from './components/assistant-pagination';
-import AssistantProfileModal from './components/assistant-profile-modal';
 import SearchAndChips from './components/search-and-chips';
 
 /**
@@ -37,7 +35,6 @@ export function ResultsSection({
   onViewFullProfile,
 }) {
   const { t, i18n } = useTranslation(['services', 'common']);
-  const [selectedProfile, setSelectedProfile] = useState(null);
 
   const startIndex = totalFilteredCount === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
   const endIndex = Math.min(currentPage * PAGE_SIZE, totalFilteredCount);
@@ -152,7 +149,13 @@ export function ResultsSection({
               <AssistantCard
                 key={assistant.id}
                 assistant={assistant}
-                onViewProfile={setSelectedProfile}
+                onViewProfile={(item) => {
+                  if (onViewFullProfile) {
+                    onViewFullProfile(item);
+                  } else {
+                    onSelectAssistant?.(item);
+                  }
+                }}
               />
             ))}
           </div>
@@ -167,14 +170,6 @@ export function ResultsSection({
           onPageChange={onPageChange}
         />
       )}
-
-      {/* Profile Preview Modal */}
-      <AssistantProfileModal
-        assistant={selectedProfile}
-        onClose={() => setSelectedProfile(null)}
-        onSelectAssistant={onSelectAssistant}
-        onViewFullProfile={onViewFullProfile}
-      />
     </section>
   );
 }

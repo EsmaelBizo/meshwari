@@ -139,9 +139,7 @@ export function RatingsReviewsSection({ assistant }) {
                     : 'bg-[var(--color-background-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-primary-soft-hover)] hover:text-[var(--color-text-primary)]'
                 }`}
               >
-                {t(`assistantProfile.mockData.services.${service.id}.title`, {
-                  defaultValue: service.title,
-                })}
+                {service.title}
               </button>
             ))}
 

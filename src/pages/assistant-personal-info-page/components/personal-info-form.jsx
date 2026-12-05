@@ -23,6 +23,7 @@ export function PersonalInfoForm({
   values,
   errors,
   errorCount,
+  submitError,
   photoPreviewUrl,
   maxBirthDate,
   minBirthDate,
@@ -48,6 +49,16 @@ export function PersonalInfoForm({
       aria-label={t('personalInfo.form.ariaLabel')}
       className="meshwari-rise-in-delayed rounded-[28px] border border-[var(--color-primary-border)]/10 bg-[var(--color-surface)] p-5 shadow-[var(--shadow-md)] sm:rounded-[32px] sm:p-8 lg:p-9"
     >
+      {submitError && (
+        <div
+          role="alert"
+          className="mb-6 flex items-start gap-2.5 rounded-2xl border border-[var(--color-error-border)] bg-[var(--color-error-bg)] px-4 py-3 text-xs font-medium text-[var(--color-error)] sm:text-sm"
+        >
+          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-error)]" aria-hidden="true" />
+          <span>{submitError}</span>
+        </div>
+      )}
+
       {errorCount > 0 && (
         <div
           role="alert"

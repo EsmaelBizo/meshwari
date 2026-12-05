@@ -28,16 +28,41 @@ export class ApiError extends Error {
   }
 }
 
+function extractValidationStrings(value) {
+  if (!value) return [];
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    return trimmed ? [trimmed] : [];
+  }
+  if (Array.isArray(value)) {
+    return value.flatMap(extractValidationStrings);
+  }
+  if (typeof value === 'object') {
+    const collected = [];
+    if (typeof value.message === 'string' && value.message.trim()) {
+      collected.push(value.message.trim());
+    } else if (Array.isArray(value.message)) {
+      collected.push(...extractValidationStrings(value.message));
+    }
+    if (value.constraints && typeof value.constraints === 'object') {
+      collected.push(...extractValidationStrings(Object.values(value.constraints)));
+    }
+    if (Array.isArray(value.children) && value.children.length > 0) {
+      collected.push(...extractValidationStrings(value.children));
+    }
+    return collected;
+  }
+  return [];
+}
+
 function extractSafeServerMessage(data) {
   if (!data || typeof data !== 'object') return '';
-  const { message } = data;
-  if (typeof message === 'string') {
-    return message.trim();
+  const messages = extractValidationStrings(data.message);
+  if (messages.length > 0) {
+    return Array.from(new Set(messages)).join(' · ');
   }
-  if (Array.isArray(message)) {
-    return message
-      .filter((item) => typeof item === 'string' && item.trim().length > 0)
-      .join(' · ');
+  if (typeof data.error === 'string' && data.error.trim()) {
+    return data.error.trim();
   }
   return '';
 }
@@ -63,9 +88,9 @@ export function normalizeApiError(error) {
     response.status ??
     0;
   const serverMessage = extractSafeServerMessage(data);
-  const errors = Array.isArray(data?.errors)
-    ? data.errors.filter((item) => typeof item === 'string' && item.trim())
-    : [];
+  const errors = Array.from(
+    new Set(extractValidationStrings(data?.errors))
+  );
 
   switch (statusCode) {
     case 400:

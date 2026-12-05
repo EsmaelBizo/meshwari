@@ -36,7 +36,7 @@ function normalizeAssistantService(service) {
   };
 }
 
-function mapAssistantFromApi(item) {
+function mapAssistantFromApi(item, fallbackName = '') {
   const user = item?.user || item || {};
   const fullName =
     (typeof item?.fullName === 'string' && item.fullName.trim()) ||
@@ -45,7 +45,7 @@ function mapAssistantFromApi(item) {
       .filter((part) => typeof part === 'string' && part.trim())
       .join(' ') ||
     item?.name ||
-    'Assistant';
+    fallbackName;
   const firstName =
     (typeof user?.firstName === 'string' && user.firstName.trim()) ||
     (typeof item?.firstName === 'string' && item.firstName.trim()) ||
@@ -182,10 +182,12 @@ export function useCreateRequestForm(
   const profileQuery = useMyProfile();
   const createTaskMutation = useCreateTask();
 
-  const availableAssistants = useMemo(
-    () => (assistantsQuery.data?.items || []).map(mapAssistantFromApi),
-    [assistantsQuery.data]
-  );
+  const availableAssistants = useMemo(() => {
+    const fallbackName = t('common:roles.assistant');
+    return (assistantsQuery.data?.items || []).map((item) =>
+      mapAssistantFromApi(item, fallbackName)
+    );
+  }, [assistantsQuery.data, t]);
 
   const categories = useMemo(
     () =>

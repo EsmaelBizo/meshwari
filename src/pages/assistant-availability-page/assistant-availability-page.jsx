@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, X } from 'lucide-react';
+import { AlertCircle, ArrowLeft, X } from 'lucide-react';
 import AvailabilityIntro from './components/availability-intro';
-import HelpModal from './components/help-modal';
 import OnboardingHeader from '../../components/shared/onboarding-header';
 import StepProgressBar from '../../components/shared/onboarding-step-bar';
 import WorkAreaFormCard from './components/work-area-form-card';
@@ -10,6 +9,7 @@ import {
   useSetMyAvailabilitySlots,
   useUpdateMyAssistantProfile,
 } from '../../hooks/assistants/use-assistants';
+import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import { useAuthStore } from '../../store/auth-store';
 import { ONBOARDING_PROGRESS } from './data/availability-options';
 import { useAvailabilityForm } from './hooks/use-availability-form';
@@ -63,7 +63,7 @@ export function AssistantAvailabilityPage({
   const updateProfileMutation = useUpdateMyAssistantProfile();
   const setSlotsMutation = useSetMyAvailabilitySlots();
 
-  const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const [apiError, setApiError] = useState('');
   const [backNoticeVisible, setBackNoticeVisible] = useState(false);
 
   const {
@@ -92,16 +92,19 @@ export function AssistantAvailabilityPage({
     const result = handleSubmit(event);
     if (!result.isValid) return result;
 
+    setApiError('');
+
     if (isAuthenticated) {
       try {
         await updateProfileMutation.mutateAsync({
-          workArea: result.data.workArea,
+          workArea: result.data.workArea.trim(),
         });
         const slots = buildAvailabilitySlots(result.data.scheduleByDay);
         if (slots.length > 0) {
           await setSlotsMutation.mutateAsync(slots);
         }
-      } catch {
+      } catch (error) {
+        setApiError(getLocalizedApiErrorMessage(error, t));
         return { isValid: false };
       }
     }
@@ -114,12 +117,24 @@ export function AssistantAvailabilityPage({
 
   return (
     <div className="min-h-screen bg-[var(--meshwari-paper)] text-[var(--meshwari-pine)] flex flex-col">
-      <OnboardingHeader onOpenHelp={() => setIsHelpOpen(true)} />
+      <OnboardingHeader />
 
       <StepProgressBar
         currentStep={ONBOARDING_PROGRESS.currentStep}
         totalSteps={ONBOARDING_PROGRESS.totalSteps}
       />
+
+      {apiError && (
+        <div
+          role="alert"
+          className="mx-auto mt-4 w-full max-w-[1200px] px-4 sm:px-6 lg:px-8"
+        >
+          <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--color-error-border)] bg-[var(--color-error-bg)] px-4 py-3 text-xs sm:text-sm text-[var(--color-error)] shadow-[var(--shadow-sm)]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{apiError}</span>
+          </div>
+        </div>
+      )}
 
       {backNoticeVisible && (
         <div
@@ -171,8 +186,6 @@ export function AssistantAvailabilityPage({
           />
         </div>
       </main>
-
-      <HelpModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
     </div>
   );
 }

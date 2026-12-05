@@ -1,6 +1,11 @@
 import { getPersonDisplayName } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatDate, formatTime } from '../../../i18n/formatters';
 
+import {
+  normalizeTaskStatus,
+  TASK_STATUS,
+} from '../../../constants/task-status';
+
 function getInitials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return 'U';
@@ -9,24 +14,7 @@ function getInitials(name) {
 }
 
 export function mapTaskStatusToAdminBadge(status) {
-  switch (String(status || '').toUpperCase()) {
-    case 'PENDING':
-      return 'matching';
-    case 'ACCEPTED':
-    case 'ON_THE_WAY':
-    case 'IN_PROGRESS':
-      return 'inProgress';
-    case 'PENDING_CLIENT_REVIEW':
-    case 'AWAITING_PAYMENT':
-      return 'awaitingConfirmation';
-    case 'COMPLETED':
-      return 'completed';
-    case 'CANCELLED':
-    case 'REJECTED':
-      return 'cancelled';
-    default:
-      return 'matching';
-  }
+  return normalizeTaskStatus(status, TASK_STATUS.PENDING);
 }
 
 export function mapAdminRequestRow(task, lang = 'en', labels = {}) {
@@ -36,6 +24,18 @@ export function mapAdminRequestRow(task, lang = 'en', labels = {}) {
     getPersonDisplayName(task.assistant, '') || task.assistantName || null;
   const serviceName =
     task.category?.name || task.serviceName || labels.errand || `#${task.id}`;
+  const hours = Number(task.hours ?? 1);
+  const hourlyCents = Number(task.hourlyRate ?? task.category?.hourlyRate ?? 0);
+  const totalPriceCents = Number(task.totalPrice);
+  const estimatedBudgetCents = Number(task.estimatedBudget);
+  const valueCents =
+    Number.isFinite(totalPriceCents) && totalPriceCents > 0
+      ? totalPriceCents
+      : Number.isFinite(estimatedBudgetCents) && estimatedBudgetCents > 0
+        ? estimatedBudgetCents
+        : Number.isFinite(hourlyCents) && hourlyCents > 0
+          ? hours * hourlyCents
+          : 0;
 
   return {
     id: `MW-${task.id}`,
@@ -50,7 +50,7 @@ export function mapAdminRequestRow(task, lang = 'en', labels = {}) {
     area: task.area || task.address || '',
     captainInitials: assistantName ? getInitials(assistantName) : null,
     captain: assistantName,
-    value: centsToUnits(task.totalPrice ?? task.estimatedBudget ?? 0),
+    value: centsToUnits(valueCents),
     status: mapTaskStatusToAdminBadge(task.status),
     rawStatus: task.status,
     createdAt: task.createdAt

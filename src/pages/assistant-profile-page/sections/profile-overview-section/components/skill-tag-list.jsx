@@ -35,9 +35,7 @@ export function SkillTagList({
                 : 'bg-[var(--color-background-secondary)] text-[var(--color-text-secondary)] hover:bg-[var(--color-primary-soft-hover)] hover:text-[var(--color-text-primary)]'
             }`}
           >
-            {t(`assistantProfile.mockData.skills.${skill.id}`, {
-              defaultValue: skill.label,
-            })}
+            {skill.label}
           </button>
         );
       })}

@@ -1,3 +1,5 @@
+import { TASK_STATUS, TASK_STATUS_BADGE_CLASS } from '../../../constants/task-status';
+
 export const ASSISTANT_NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', href: '#dashboard' },
   { id: 'active-tasks', label: 'Active Tasks', href: '#active-tasks' },
@@ -7,15 +9,23 @@ export const ASSISTANT_NAV_ITEMS = [
 
 export const TASK_STATUS_OPTIONS = [
   {
-    value: 'en_route_pickup',
-    label: 'En route to pickup',
-    badgeClass: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-text)] border-[var(--color-border)]',
-    description: 'Heading to the pickup location to collect the item.',
+    value: TASK_STATUS.ACCEPTED,
+    translationKey: 'accepted',
+    badgeClass: TASK_STATUS_BADGE_CLASS[TASK_STATUS.ACCEPTED],
   },
   {
-    value: 'in_progress',
-    label: 'In progress',
-    badgeClass: 'bg-[var(--color-primary-soft)] text-[var(--color-primary-text)] border-[var(--color-border)]',
-    description: 'Actively carrying out the assigned mission.',
+    value: TASK_STATUS.ON_THE_WAY,
+    translationKey: 'onTheWay',
+    badgeClass: TASK_STATUS_BADGE_CLASS[TASK_STATUS.ON_THE_WAY],
+  },
+  {
+    value: TASK_STATUS.IN_PROGRESS,
+    translationKey: 'inProgress',
+    badgeClass: TASK_STATUS_BADGE_CLASS[TASK_STATUS.IN_PROGRESS],
+  },
+  {
+    value: TASK_STATUS.PENDING_CLIENT_REVIEW,
+    translationKey: 'pendingClientReview',
+    badgeClass: TASK_STATUS_BADGE_CLASS[TASK_STATUS.PENDING_CLIENT_REVIEW],
   },
 ];
