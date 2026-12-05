@@ -259,6 +259,12 @@ export function ActiveTaskPage({
 
     if (shouldFetchLive && liveTaskId) {
       try {
+        if (task.status === TASK_STATUS.ACCEPTED) {
+          await onTheWayMutation.mutateAsync(liveTaskId);
+          await startTaskMutation.mutateAsync(liveTaskId);
+        } else if (task.status === TASK_STATUS.ON_THE_WAY) {
+          await startTaskMutation.mutateAsync(liveTaskId);
+        }
         await updateStepMutation.mutateAsync({ stepId, isDone: nextDone });
         if (allWillBeDone) {
           openCompletion();
@@ -293,9 +299,12 @@ export function ActiveTaskPage({
 
     if (shouldFetchLive && liveTaskId) {
       try {
-        if (status === TASK_STATUS.ON_THE_WAY && task?.status !== TASK_STATUS.ON_THE_WAY) {
+        if (status === TASK_STATUS.ON_THE_WAY && task?.status === TASK_STATUS.ACCEPTED) {
           await onTheWayMutation.mutateAsync(liveTaskId);
         } else if (status === TASK_STATUS.IN_PROGRESS && task?.status !== TASK_STATUS.IN_PROGRESS) {
+          if (task?.status === TASK_STATUS.ACCEPTED) {
+            await onTheWayMutation.mutateAsync(liveTaskId);
+          }
           await startTaskMutation.mutateAsync(liveTaskId);
         }
       } catch (err) {

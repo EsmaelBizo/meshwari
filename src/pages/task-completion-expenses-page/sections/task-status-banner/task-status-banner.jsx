@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, Info } from 'lucide-react';
 import StatusDot from '../../../../components/ui/status-dot';
+import {
+  getTaskStatusTranslationKey,
+  TASK_STATUS,
+} from '../../../../constants/task-status';
 
 /**
  * Full-width task context banner showing task code, status indicator,
@@ -8,13 +12,19 @@ import StatusDot from '../../../../components/ui/status-dot';
  */
 export function TaskStatusBanner({
   taskCode,
+  taskStatus = TASK_STATUS.IN_PROGRESS,
   isSubmitted,
   submittedAt,
 }) {
   const { t } = useTranslation(['dashboard', 'common']);
-  const statusLabel = isSubmitted
-    ? t('taskCompletion.banner.statusPendingReview')
-    : t('taskCompletion.banner.statusInProgress');
+  const statusKey = isSubmitted
+    ? 'pendingClientReview'
+    : getTaskStatusTranslationKey(taskStatus, 'inProgress');
+  const statusLabel = t(`common:status.${statusKey}`, {
+    defaultValue: isSubmitted
+      ? t('taskCompletion.banner.statusPendingReview')
+      : t('taskCompletion.banner.statusInProgress'),
+  });
 
   return (
     <section

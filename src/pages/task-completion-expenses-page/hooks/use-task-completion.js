@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import {
   useAddTaskExpense,
   useCompleteTask,
+  useOnTheWayTask,
+  useStartTask,
   useTaskDetail,
   useTaskExpenses,
   useTasks,
@@ -17,6 +19,7 @@ import {
   TASK_STATUS,
 } from '../../../constants/task-status';
 import { centsToUnits, formatCurrency, formatDate, formatTime } from '../../../i18n/formatters';
+import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
 import {
   NOTES_MAX_LENGTH,
   PROOF_CONSTRAINTS,
@@ -33,6 +36,7 @@ const COMPLETION_STATUS_PRIORITY = [
 /**
  * TaskCompletionExpenses workflow hook connected to:
  * - GET /tasks & GET /tasks/:id
+ * - PATCH /tasks/:id/on-the-way & PATCH /tasks/:id/start
  * - GET /tasks/:id/steps & PATCH /tasks/:id/steps/:stepId
  * - GET /tasks/:id/expenses & POST /tasks/:id/expenses (cents)
  * - POST /tasks/:id/proofs (multipart/form-data)
@@ -47,7 +51,6 @@ export function useTaskCompletion() {
     : null;
 
   const tasksQuery = useTasks({ page: 1, limit: 20 });
-  const explicitTaskQuery = useTaskDetail(requestedTaskId);
 
   const selectedFromList = useMemo(() => {
     const items = tasksQuery.data?.items || [];
@@ -62,11 +65,15 @@ export function useTaskCompletion() {
     return null;
   }, [requestedTaskId, tasksQuery.data]);
 
-  const selectedTask = explicitTaskQuery.data || selectedFromList;
-  const taskId = requestedTaskId || selectedTask?.id || null;
+  const taskId = requestedTaskId || selectedFromList?.id || null;
+  const taskDetailQuery = useTaskDetail(taskId);
+
+  const selectedTask = taskDetailQuery.data || selectedFromList;
 
   const stepsQuery = useTaskSteps(taskId);
   const expensesQuery = useTaskExpenses(taskId);
+  const onTheWayMutation = useOnTheWayTask();
+  const startTaskMutation = useStartTask();
   const updateStepMutation = useUpdateTaskStep(taskId);
   const addExpenseMutation = useAddTaskExpense(taskId);
   const uploadProofsMutation = useUploadTaskProofs(taskId);
@@ -77,10 +84,11 @@ export function useTaskCompletion() {
   const [notes, setNotes] = useState('');
 
   // Expense form draft state
-  const [expenseDescription, setExpenseDescription] = useState('');
-  const [expenseAmount, setExpenseAmount] = useState('');
+  const [expenseDescription, setExpenseDescriptionState] = useState('');
+  const [expenseAmount, setExpenseAmountState] = useState('');
   const [pendingReceipt, setPendingReceipt] = useState(null);
   const [expenseErrorKey, setExpenseErrorKey] = useState('');
+  const [expenseApiError, setExpenseApiError] = useState('');
 
   // Submission review & feedback state
   const [submissionErrorState, setSubmissionErrorState] = useState(null);
@@ -88,6 +96,7 @@ export function useTaskCompletion() {
   const [submittedTaskSummary, setSubmittedTaskSummary] = useState(null);
 
   const createdUrlsRef = useRef([]);
+  const uploadedProofKeyRef = useRef(null);
 
   useEffect(() => {
     const urls = createdUrlsRef.current;
@@ -104,6 +113,18 @@ export function useTaskCompletion() {
     const objectUrl = URL.createObjectURL(file);
     createdUrlsRef.current.push(objectUrl);
     return objectUrl;
+  }, []);
+
+  const setExpenseDescription = useCallback((value) => {
+    setExpenseDescriptionState(value);
+    setExpenseErrorKey('');
+    setExpenseApiError('');
+  }, []);
+
+  const setExpenseAmount = useCallback((value) => {
+    setExpenseAmountState(value);
+    setExpenseErrorKey('');
+    setExpenseApiError('');
   }, []);
 
   const taskSummary = useMemo(() => {
@@ -152,6 +173,18 @@ export function useTaskCompletion() {
     taskStatus === TASK_STATUS.COMPLETED ||
     Boolean(submittedDate);
 
+  const isReadOnly =
+    isSubmitted ||
+    taskStatus === TASK_STATUS.CANCELLED ||
+    taskStatus === TASK_STATUS.REJECTED;
+
+  const existingProofs = useMemo(() => {
+    const list = selectedTask?.proofs ?? selectedTask?.proofImages ?? [];
+    return Array.isArray(list) ? list : [];
+  }, [selectedTask]);
+
+  const hasProofReady = Boolean(proofPhoto) || existingProofs.length > 0;
+
   const steps = useMemo(() => {
     const apiSteps = stepsQuery.data || [];
     return apiSteps.map((s) => ({
@@ -184,22 +217,57 @@ export function useTaskCompletion() {
     [expenses]
   );
 
-  const isReadyToSubmit = Boolean(taskId) && allStepsCompleted && Boolean(proofPhoto);
+  const isReadyToSubmit =
+    Boolean(taskId) && !isReadOnly && allStepsCompleted && hasProofReady;
+
+  /**
+   * Backend requires IN_PROGRESS before managing steps, uploading proofs, or completing.
+   * Automatically advances ACCEPTED -> ON_THE_WAY -> IN_PROGRESS when needed.
+   */
+  const ensureTaskInProgress = useCallback(async () => {
+    if (!taskId) return;
+    let currentStatus = normalizeTaskStatus(
+      taskDetailQuery.data?.status ?? selectedTask?.status,
+      TASK_STATUS.ACCEPTED
+    );
+
+    if (currentStatus === TASK_STATUS.ACCEPTED) {
+      await onTheWayMutation.mutateAsync(taskId);
+      currentStatus = TASK_STATUS.ON_THE_WAY;
+    }
+
+    if (currentStatus === TASK_STATUS.ON_THE_WAY) {
+      await startTaskMutation.mutateAsync(taskId);
+    }
+  }, [
+    onTheWayMutation,
+    selectedTask?.status,
+    startTaskMutation,
+    taskDetailQuery.data?.status,
+    taskId,
+  ]);
 
   const toggleStep = useCallback(
-    (stepId) => {
-      if (isSubmitted || !taskId) return;
+    async (stepId) => {
+      if (isReadOnly || !taskId) return;
       const target = steps.find((s) => s.id === stepId);
       if (!target) return;
-      updateStepMutation.mutate({ stepId, isDone: !target.completed });
       setSubmissionErrorState(null);
+      try {
+        await ensureTaskInProgress();
+        await updateStepMutation.mutateAsync({ stepId, isDone: !target.completed });
+      } catch (err) {
+        setSubmissionErrorState({
+          message: getLocalizedApiErrorMessage(err, t),
+        });
+      }
     },
-    [isSubmitted, steps, taskId, updateStepMutation]
+    [ensureTaskInProgress, isReadOnly, steps, t, taskId, updateStepMutation]
   );
 
   const handleSelectProofFile = useCallback(
     (file) => {
-      if (isSubmitted || !file) return;
+      if (isReadOnly || !file) return;
 
       if (!PROOF_CONSTRAINTS.acceptedTypes.includes(file.type)) {
         setProofErrorKey('errorType');
@@ -212,6 +280,7 @@ export function useTaskCompletion() {
       }
 
       const previewUrl = registerObjectUrl(file);
+      uploadedProofKeyRef.current = null;
       setProofPhoto({
         file,
         name: file.name,
@@ -221,42 +290,45 @@ export function useTaskCompletion() {
       setProofErrorKey('');
       setSubmissionErrorState(null);
     },
-    [isSubmitted, registerObjectUrl]
+    [isReadOnly, registerObjectUrl]
   );
 
   const removeProofPhoto = useCallback(() => {
-    if (isSubmitted) return;
+    if (isReadOnly) return;
+    uploadedProofKeyRef.current = null;
     setProofPhoto(null);
     setProofErrorKey('');
-  }, [isSubmitted]);
+  }, [isReadOnly]);
 
   const updateNotes = useCallback(
     (value) => {
-      if (isSubmitted) return;
+      if (isReadOnly) return;
       setNotes(String(value || '').slice(0, NOTES_MAX_LENGTH));
     },
-    [isSubmitted]
+    [isReadOnly]
   );
 
   const appendQuickNote = useCallback(
     (snippet) => {
-      if (isSubmitted || !snippet) return;
+      if (isReadOnly || !snippet) return;
       setNotes((prev) => {
         const next = prev ? `${prev}\n${snippet}` : snippet;
         return next.slice(0, NOTES_MAX_LENGTH);
       });
     },
-    [isSubmitted]
+    [isReadOnly]
   );
 
   const handleSelectReceiptFile = useCallback(
     (file) => {
-      if (isSubmitted || !file) return;
+      if (isReadOnly || !file) return;
       if (!RECEIPT_CONSTRAINTS.acceptedTypes.includes(file.type)) {
+        setExpenseApiError('');
         setExpenseErrorKey('receiptType');
         return;
       }
       if (file.size > RECEIPT_CONSTRAINTS.maxSizeBytes) {
+        setExpenseApiError('');
         setExpenseErrorKey('receiptSize');
         return;
       }
@@ -268,8 +340,9 @@ export function useTaskCompletion() {
         previewUrl,
       });
       setExpenseErrorKey('');
+      setExpenseApiError('');
     },
-    [isSubmitted, registerObjectUrl]
+    [isReadOnly, registerObjectUrl]
   );
 
   const clearPendingReceipt = useCallback(() => {
@@ -279,35 +352,49 @@ export function useTaskCompletion() {
   const addExpense = useCallback(
     async (event) => {
       if (event) event.preventDefault();
-      if (isSubmitted || !taskId) return;
+      if (isReadOnly || !taskId) return;
 
       const trimmedDesc = expenseDescription.trim();
       const parsedAmount = Number(expenseAmount);
 
       if (!trimmedDesc) {
+        setExpenseApiError('');
         setExpenseErrorKey('descriptionRequired');
         return;
       }
       if (!Number.isFinite(parsedAmount) || parsedAmount <= 0 || parsedAmount > 5000) {
+        setExpenseApiError('');
         setExpenseErrorKey('amountInvalid');
         return;
       }
 
+      setExpenseErrorKey('');
+      setExpenseApiError('');
+
       try {
+        await ensureTaskInProgress();
         await addExpenseMutation.mutateAsync({
           description: trimmedDesc,
           amount: Math.round(parsedAmount * 100),
           receiptUrl: pendingReceipt?.name || undefined,
         });
-        setExpenseDescription('');
-        setExpenseAmount('');
+        setExpenseDescriptionState('');
+        setExpenseAmountState('');
         setPendingReceipt(null);
-        setExpenseErrorKey('');
-      } catch {
-        setExpenseErrorKey('submitFailed');
+      } catch (err) {
+        setExpenseApiError(getLocalizedApiErrorMessage(err, t));
       }
     },
-    [addExpenseMutation, expenseAmount, expenseDescription, isSubmitted, pendingReceipt, taskId]
+    [
+      addExpenseMutation,
+      ensureTaskInProgress,
+      expenseAmount,
+      expenseDescription,
+      isReadOnly,
+      pendingReceipt,
+      t,
+      taskId,
+    ]
   );
 
   const removeExpense = useCallback(() => {
@@ -315,26 +402,59 @@ export function useTaskCompletion() {
   }, []);
 
   const submitCompletion = useCallback(async () => {
-    if (!taskId || !proofPhoto?.file) return;
+    if (!taskId || (!proofPhoto?.file && existingProofs.length === 0)) return;
     try {
-      await uploadProofsMutation.mutateAsync([proofPhoto.file]);
+      await ensureTaskInProgress();
+
+      const currentFileKey = proofPhoto?.file
+        ? `${taskId}:${proofPhoto.file.name}:${proofPhoto.file.size}:${proofPhoto.file.lastModified}`
+        : null;
+
+      if (
+        proofPhoto?.file &&
+        currentFileKey !== uploadedProofKeyRef.current &&
+        existingProofs.length < 5
+      ) {
+        await uploadProofsMutation.mutateAsync([proofPhoto.file]);
+        uploadedProofKeyRef.current = currentFileKey;
+      }
+
       await completeTaskMutation.mutateAsync({
         report: notes.trim() || t('common:status.pendingClientReview'),
       });
-      setSubmittedTaskSummary(selectedTask);
+      setSubmittedTaskSummary({
+        ...selectedTask,
+        status: TASK_STATUS.PENDING_CLIENT_REVIEW,
+      });
       setSubmittedDate(new Date());
       setSubmissionErrorState(null);
-    } catch {
-      setSubmissionErrorState({ key: 'submitFailed', count: 0 });
+    } catch (err) {
+      tasksQuery.refetch();
+      taskDetailQuery.refetch();
+      setSubmissionErrorState({
+        message: getLocalizedApiErrorMessage(err, t),
+      });
     }
-  }, [completeTaskMutation, notes, proofPhoto, selectedTask, t, taskId, uploadProofsMutation]);
+  }, [
+    completeTaskMutation,
+    ensureTaskInProgress,
+    existingProofs.length,
+    notes,
+    proofPhoto,
+    selectedTask,
+    t,
+    taskDetailQuery,
+    taskId,
+    tasksQuery,
+    uploadProofsMutation,
+  ]);
 
   const requestSubmitReview = useCallback(async () => {
-    if (isSubmitted) return;
+    if (isReadOnly) return;
 
     const remaining = steps.length - completedStepsCount;
     const missingSteps = !allStepsCompleted;
-    const missingProof = !proofPhoto;
+    const missingProof = !hasProofReady;
 
     if (missingSteps && missingProof) {
       setSubmissionErrorState({ key: 'missingStepsAndProof', count: remaining });
@@ -354,24 +474,28 @@ export function useTaskCompletion() {
   }, [
     allStepsCompleted,
     completedStepsCount,
-    isSubmitted,
-    proofPhoto,
+    hasProofReady,
+    isReadOnly,
     steps.length,
     submitCompletion,
   ]);
 
   const proofError = proofErrorKey ? t(`taskCompletion.proof.${proofErrorKey}`) : '';
-  const expenseError = expenseErrorKey
-    ? t(`taskCompletion.expenses.errors.${expenseErrorKey}`, {
-        min: formatCurrency(0, { language }),
-        max: formatCurrency(5000, { language }),
-      })
-    : '';
-  const submissionError = submissionErrorState
-    ? t(`taskCompletion.expenses.errors.${submissionErrorState.key}`, {
-        count: submissionErrorState.count,
-      })
-    : '';
+  const expenseError =
+    expenseApiError ||
+    (expenseErrorKey
+      ? t(`taskCompletion.expenses.errors.${expenseErrorKey}`, {
+          min: formatCurrency(0, { language }),
+          max: formatCurrency(5000, { language }),
+        })
+      : '');
+  const submissionError = submissionErrorState?.message
+    ? submissionErrorState.message
+    : submissionErrorState?.key
+      ? t(`taskCompletion.expenses.errors.${submissionErrorState.key}`, {
+          count: submissionErrorState.count,
+        })
+      : '';
   const submittedAt = submittedDate
     ? formatTime(submittedDate, { language, hour: 'numeric', minute: '2-digit' })
     : null;
@@ -379,17 +503,22 @@ export function useTaskCompletion() {
   return {
     isLoading:
       tasksQuery.isLoading ||
-      (Boolean(requestedTaskId) && explicitTaskQuery.isLoading && !explicitTaskQuery.data),
-    error: tasksQuery.error || explicitTaskQuery.error,
+      (Boolean(taskId) && taskDetailQuery.isLoading && !selectedTask),
+    error: tasksQuery.error || taskDetailQuery.error,
     refetch: () => {
       tasksQuery.refetch();
-      if (requestedTaskId) explicitTaskQuery.refetch();
+      if (taskId) taskDetailQuery.refetch();
     },
     taskSummary,
     taskStatus,
     isSubmitted,
+    isReadOnly,
+    hasProofReady,
     isSubmitting:
-      uploadProofsMutation.isPending || completeTaskMutation.isPending,
+      onTheWayMutation.isPending ||
+      startTaskMutation.isPending ||
+      uploadProofsMutation.isPending ||
+      completeTaskMutation.isPending,
     submittedAt,
     steps,
     completedStepsCount,

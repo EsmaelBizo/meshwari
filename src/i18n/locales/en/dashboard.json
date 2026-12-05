@@ -886,8 +886,8 @@
       "taskPrefix": "Task",
       "statusInProgress": "In Progress",
       "statusPendingReview": "Pending Client Review",
-      "submittedDesc": "Local demo preview submitted. In production, the client will review your proof and expenses before final completion.",
-      "submittedDescWithTime": "Local demo preview submitted at {{time}}. In production, the client will review your proof and expenses before final completion.",
+      "submittedDesc": "Your completion proof and expenses have been sent to the client for review before final completion.",
+      "submittedDescWithTime": "Submitted at {{time}}. The client will review your proof and expenses before final completion.",
       "inProgressDesc": "Submitting proof sets the status to Pending Client Review — it is not marked finally complete until reviewed.",
       "editDemo": "Edit (Demo)"
     },
@@ -912,9 +912,9 @@
       "removeAria": "Remove proof of completion photo",
       "dropPrompt": "Drop image to attach",
       "choosePrompt": "Choose completion proof image",
-      "supportedFormats": "PNG, JPG preview supported · Drag & drop or click (up to 10 MB)",
+      "supportedFormats": "PNG, JPG, or WebP supported · Drag & drop or click (up to 5 MB)",
       "errorType": "Please choose a PNG, JPG, or WebP image.",
-      "errorSize": "Image must be 10 MB or smaller."
+      "errorSize": "Image must be 5 MB or smaller."
     },
     "notes": {
       "heading": "3. Completion Notes",
@@ -962,7 +962,8 @@
         "missingStepsOnly_other": "Before submitting, please confirm the remaining {{count}} checklist steps.",
         "missingProofOnly": "Before submitting, please attach a proof of completion photo.",
         "missingStepsAndProof_one": "Before submitting, please confirm the remaining {{count}} checklist step and attach a proof of completion photo.",
-        "missingStepsAndProof_other": "Before submitting, please confirm the remaining {{count}} checklist steps and attach a proof of completion photo."
+        "missingStepsAndProof_other": "Before submitting, please confirm the remaining {{count}} checklist steps and attach a proof of completion photo.",
+        "submitFailed": "Unable to submit right now. Please check the task status and try again."
       },
       "mock": {
         "exp-1": "Fresh Market Groceries",

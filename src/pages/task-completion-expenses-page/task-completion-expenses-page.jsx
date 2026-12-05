@@ -24,7 +24,10 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
     error,
     refetch,
     taskSummary,
+    taskStatus,
     isSubmitted,
+    isReadOnly,
+    hasProofReady,
     submittedAt,
     steps,
     completedStepsCount,
@@ -129,6 +132,7 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
             <Reveal delay={0}>
               <TaskStatusBanner
                 taskCode={taskSummary.taskCode}
+                taskStatus={taskStatus}
                 isSubmitted={isSubmitted}
                 submittedAt={submittedAt}
               />
@@ -143,7 +147,7 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
                     steps={steps}
                     completedCount={completedStepsCount}
                     onToggleStep={toggleStep}
-                    disabled={isSubmitted}
+                    disabled={isReadOnly}
                   />
 
                   <div className="border-t border-[var(--meshwari-mint)] pt-6">
@@ -152,7 +156,7 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
                       error={proofError}
                       onSelectFile={handleSelectProofFile}
                       onRemovePhoto={removeProofPhoto}
-                      disabled={isSubmitted}
+                      disabled={isReadOnly}
                     />
                   </div>
 
@@ -161,7 +165,7 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
                       notes={notes}
                       onChangeNotes={updateNotes}
                       onAppendQuickNote={appendQuickNote}
-                      disabled={isSubmitted}
+                      disabled={isReadOnly}
                     />
                   </div>
                 </div>
@@ -185,8 +189,8 @@ export function TaskCompletionExpensesPage({ showHeader = true, onNavigate }) {
                     onRemoveExpense={removeExpense}
                     completedStepsCount={completedStepsCount}
                     totalStepsCount={steps.length}
-                    hasProofPhoto={Boolean(proofPhoto)}
-                    isSubmitted={isSubmitted}
+                    hasProofPhoto={hasProofReady}
+                    isSubmitted={isReadOnly}
                     isSubmitting={isSubmitting}
                     submissionError={submissionError}
                     onRequestSubmit={requestSubmitReview}

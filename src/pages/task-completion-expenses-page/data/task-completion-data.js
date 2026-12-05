@@ -8,7 +8,7 @@ export const ASSISTANT_NAV_ITEMS = [
 export const PROOF_CONSTRAINTS = {
   acceptedTypes: ['image/png', 'image/jpeg', 'image/webp'],
   acceptedExtensions: '.png,.jpg,.jpeg,.webp',
-  maxSizeBytes: 10 * 1024 * 1024, // 10 MB
+  maxSizeBytes: 5 * 1024 * 1024, // 5 MB
 };
 
 export const RECEIPT_CONSTRAINTS = {
