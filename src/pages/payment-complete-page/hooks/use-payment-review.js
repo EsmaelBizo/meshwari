@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
 import { REVIEW_COMMENT_MAX_LENGTH } from '../data/payment-complete-data';
 
 /**
- * Local state manager for the optional post-payment assistant review flow.
- * Supports pluggable onSubmitReview and onSkipReview callbacks for future API integration.
+ * State manager for the post-payment assistant review flow.
  */
-export function usePaymentReview({ onSubmitReview, onSkipReview } = {}) {
-  const { t, i18n } = useTranslation('dashboard');
+export function usePaymentReview({ existingReview = null, onSubmitReview, onSkipReview } = {}) {
+  const { t, i18n } = useTranslation(['dashboard', 'common']);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
   const [validationError, setValidationError] = useState('');
@@ -25,17 +25,20 @@ export function usePaymentReview({ onSubmitReview, onSkipReview } = {}) {
     setComment(value.slice(0, REVIEW_COMMENT_MAX_LENGTH));
   };
 
-  const formatSubmittedTime = () => {
-    try {
-      const locale = i18n.resolvedLanguage === 'ar' ? 'ar-EG-u-ca-gregory-nu-latn' : 'en-US';
-      return new Intl.DateTimeFormat(locale, {
-        hour: 'numeric',
-        minute: '2-digit',
-      }).format(new Date());
-    } catch {
-      return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    }
-  };
+  const formatSubmittedTime = useCallback(
+    (dateInput = new Date()) => {
+      try {
+        const locale = i18n.resolvedLanguage === 'ar' ? 'ar-EG-u-ca-gregory-nu-latn' : 'en-US';
+        return new Intl.DateTimeFormat(locale, {
+          hour: 'numeric',
+          minute: '2-digit',
+        }).format(new Date(dateInput));
+      } catch {
+        return new Date(dateInput).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      }
+    },
+    [i18n.resolvedLanguage]
+  );
 
   const handleSubmit = async (event) => {
     if (event) {
@@ -68,7 +71,7 @@ export function usePaymentReview({ onSubmitReview, onSkipReview } = {}) {
         return true;
       } catch (err) {
         setValidationError(
-          err?.message || t('paymentComplete.review.errorSubmitFailed')
+          getLocalizedApiErrorMessage(err, t) || t('paymentComplete.review.errorSubmitFailed')
         );
         setReviewStatus('idle');
         return false;
@@ -94,12 +97,25 @@ export function usePaymentReview({ onSubmitReview, onSkipReview } = {}) {
     setReviewStatus('idle');
   };
 
+  const resolvedSubmittedReview =
+    submittedReview ||
+    (existingReview
+      ? {
+          rating: Number(existingReview.rating) || 5,
+          comment: existingReview.comment || '',
+          submittedAt: formatSubmittedTime(existingReview.createdAt || new Date()),
+        }
+      : null);
+
+  const resolvedReviewStatus =
+    reviewStatus === 'submitted' || existingReview ? 'submitted' : reviewStatus;
+
   return {
     rating,
     comment,
     validationError,
-    reviewStatus,
-    submittedReview,
+    reviewStatus: resolvedReviewStatus,
+    submittedReview: resolvedSubmittedReview,
     handleRatingChange,
     handleCommentChange,
     handleSubmit,

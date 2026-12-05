@@ -191,6 +191,8 @@ function mapTaskToBooking(task, steps = [], expenses = [], lang = 'en', t) {
     },
     steps,
     expenses,
+    review: task.review || null,
+    hasReview: Boolean(task.review),
     updates: steps.map((s) => ({
       id: `step-${s.id}`,
       title: s.title,

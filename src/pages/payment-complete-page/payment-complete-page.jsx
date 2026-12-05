@@ -17,6 +17,7 @@ import {
 export function PaymentCompletePage({
   bookingId,
   receipt = null,
+  existingReview = null,
   isLoading = false,
   error = null,
   onRetry,
@@ -37,7 +38,7 @@ export function PaymentCompletePage({
     handleSubmit,
     handleSkip,
     handleReopenForm,
-  } = usePaymentReview({ onSubmitReview, onSkipReview });
+  } = usePaymentReview({ existingReview, onSubmitReview, onSkipReview });
 
   const resolvedReceipt =
     receipt && bookingId

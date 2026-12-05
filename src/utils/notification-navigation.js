@@ -97,19 +97,27 @@ export function resolveNotificationTarget(item, role = 'CLIENT') {
 
   if (taskId) {
     const bookingReference = `MW-${taskId}`;
-    if (
-      rawStatus === TASK_STATUS.AWAITING_PAYMENT ||
-      ((type.includes('pay') || titleText.includes('payment') || titleText.includes('دفع')) &&
-        rawStatus !== TASK_STATUS.COMPLETED)
-    ) {
-      return { to: buildBookingPaymentRoute(bookingReference) };
+    const isPaymentConfirmedText =
+      type.includes('review') ||
+      type.includes('receipt') ||
+      type.includes('approved') ||
+      titleText.includes('approved') ||
+      titleText.includes('confirmed') ||
+      titleText.includes('completed') ||
+      titleText.includes('تأكيد الدفع') ||
+      titleText.includes('اعتماد الدفع') ||
+      titleText.includes('تقييم');
+
+    if (rawStatus === TASK_STATUS.COMPLETED || isPaymentConfirmedText) {
+      return { to: buildPaymentCompleteRoute(bookingReference) };
     }
     if (
-      rawStatus === TASK_STATUS.COMPLETED ||
-      type.includes('review') ||
-      type.includes('receipt')
+      rawStatus === TASK_STATUS.AWAITING_PAYMENT ||
+      type.includes('pay') ||
+      titleText.includes('payment') ||
+      titleText.includes('دفع')
     ) {
-      return { to: buildPaymentCompleteRoute(bookingReference) };
+      return { to: buildBookingPaymentRoute(bookingReference) };
     }
     return { to: buildBookingTrackingRoute(bookingReference) };
   }

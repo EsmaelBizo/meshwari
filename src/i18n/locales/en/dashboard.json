@@ -49,6 +49,17 @@
         "signOutPreview": "Sign out (connected on integration)"
       }
     },
+    "actionBanner": {
+      "rateTitle": "Payment confirmed for {{ref}} — rate your assistant",
+      "rateSubtitle": "Your booking is complete. View your receipt and leave a star rating for {{assistant}}.",
+      "rateCta": "Rate assistant",
+      "payTitle": "Payment required for {{ref}}",
+      "paySubtitle": "You approved completion. Upload your Sham Cash transfer proof to finish.",
+      "payCta": "Proceed to payment",
+      "approveTitle": "{{ref}} is ready for your review",
+      "approveSubtitle": "{{assistant}} marked this task complete. Review any expenses and approve.",
+      "approveCta": "Review task"
+    },
     "hero": {
       "titlePrefix": "Your Personal Assistant,",
       "titleHighlight": "On Demand.",
@@ -270,6 +281,9 @@
       "heading": "Expenses & booking actions",
       "approveCompletion": "Approve completion",
       "proceedToPayment": "Proceed to payment",
+      "rateAssistantAndReceipt": "Rate assistant & view receipt",
+      "viewReceiptAndReview": "View receipt & review",
+      "completedReviewHint": "Payment confirmed! Open the receipt page to rate your assistant.",
       "defaultCancelReason": "Cancelled by customer",
       "cancelBooking": "Cancel request",
       "reviewExpensesFirst": "Please approve or reject all pending expenses before approving task completion."
@@ -1262,7 +1276,7 @@
       "submitted": {
         "title": "Thank you for your feedback",
         "localPreviewBadge": "Local preview",
-        "body": "Your rating for {{name}} has been captured locally at {{time}}.",
+        "body": "Your rating for {{name}} has been submitted at {{time}}.",
         "noComment": "Star rating submitted without a written comment.",
         "backToBookings": "Back to My Bookings",
         "editReview": "Edit review"

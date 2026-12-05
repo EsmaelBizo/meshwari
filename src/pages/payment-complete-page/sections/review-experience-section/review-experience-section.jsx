@@ -128,14 +128,6 @@ export function ReviewExperienceSection({
                 >
                   {t('dashboard:paymentComplete.review.submitted.backToBookings')}
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={onReopenForm}
-                  className="w-full sm:w-auto text-[var(--color-primary-text)]"
-                >
-                  {t('dashboard:paymentComplete.review.submitted.editReview')}
-                </Button>
               </div>
             </div>
           </div>

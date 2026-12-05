@@ -5,6 +5,7 @@ import {
   ClipboardList,
   CreditCard,
   Receipt,
+  Star,
   XCircle,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -17,8 +18,10 @@ import Button from '../../components/ui/button';
 import {
   buildBookingPaymentRoute,
   buildBookingTrackingRoute,
+  buildPaymentCompleteRoute,
   ROUTES,
 } from '../../constants/route-name';
+import { TASK_STATUS } from '../../constants/task-status';
 import { centsToUnits, formatCurrency } from '../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../services/api/error-handler';
 import AssistantProfileModal from './components/assistant-profile-modal';
@@ -68,9 +71,11 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
 
   const expenses = booking?.expenses || [];
   const hasPendingExpenses = expenses.some((exp) => exp.status === 'PENDING');
-  const canApproveCompletion = booking?.status === 'PENDING_CLIENT_REVIEW';
-  const canPay = booking?.status === 'AWAITING_PAYMENT';
-  const canCancel = booking?.status === 'PENDING' || booking?.status === 'ACCEPTED';
+  const canApproveCompletion = booking?.status === TASK_STATUS.PENDING_CLIENT_REVIEW;
+  const canPay = booking?.status === TASK_STATUS.AWAITING_PAYMENT;
+  const isCompleted = booking?.status === TASK_STATUS.COMPLETED;
+  const canCancel =
+    booking?.status === TASK_STATUS.PENDING || booking?.status === TASK_STATUS.ACCEPTED;
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-text-primary)]">
@@ -187,7 +192,7 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                 </Reveal>
 
                 {/* Live Customer Actions & Expenses Review */}
-                {(expenses.length > 0 || canApproveCompletion || canPay || canCancel) && (
+                {(expenses.length > 0 || canApproveCompletion || canPay || canCancel || isCompleted) && (
                   <Reveal delay={0}>
                     <section className="rounded-2xl border border-[var(--color-divider)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-xs)] sm:p-6">
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -227,6 +232,19 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                               })}
                             </Button>
                           )}
+                          {isCompleted && (
+                            <Button
+                              type="button"
+                              variant="primary"
+                              size="sm"
+                              onClick={() => navigate(buildPaymentCompleteRoute(booking.reference))}
+                            >
+                              <Star className="h-4 w-4" aria-hidden="true" />
+                              {booking.hasReview
+                                ? t('bookingTracking.actions.viewReceiptAndReview')
+                                : t('bookingTracking.actions.rateAssistantAndReceipt')}
+                            </Button>
+                          )}
                           {canCancel && (
                             <Button
                               type="button"
@@ -249,6 +267,12 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                           )}
                         </div>
                       </div>
+
+                      {isCompleted && !booking.hasReview && (
+                        <p className="mt-2 text-xs text-[var(--color-primary-text)] font-medium">
+                          {t('bookingTracking.actions.completedReviewHint')}
+                        </p>
+                      )}
 
                       {canApproveCompletion && hasPendingExpenses && (
                         <p className="mt-2 text-xs text-[var(--color-warning)]">

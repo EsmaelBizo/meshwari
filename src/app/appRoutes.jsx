@@ -353,6 +353,9 @@ function CustomerDashboardRoute() {
         navigate(ROUTES.CREATE_REQUEST, { state: draft })
       }
       onBrowseAssistants={() => navigate(ROUTES.FIND_ASSISTANTS)}
+      onOpenRoute={(route) => {
+        if (route) navigate(route);
+      }}
     />
   );
 }
@@ -579,7 +582,18 @@ function PaymentCompleteRoute() {
   const numericTaskId = /^\d+$/.test(cleanedTaskId) ? Number(cleanedTaskId) : null;
 
   const taskQuery = useTaskDetail(numericTaskId);
+  const assistantReviewsQuery = useAssistantReviews(
+    taskQuery.data?.assistantId,
+    { page: 1, limit: 50 },
+    { enabled: Boolean(taskQuery.data?.assistantId) && !taskQuery.data?.review }
+  );
   const createReviewMutation = useCreateReview();
+
+  const existingReview = useMemo(() => {
+    if (taskQuery.data?.review) return taskQuery.data.review;
+    const items = assistantReviewsQuery.data?.items || [];
+    return items.find((item) => Number(item.taskId) === numericTaskId) || null;
+  }, [assistantReviewsQuery.data, numericTaskId, taskQuery.data?.review]);
 
   const receipt = useMemo(() => {
     const task = taskQuery.data;
@@ -652,6 +666,7 @@ function PaymentCompleteRoute() {
     <PaymentCompletePage
       bookingId={bookingId}
       receipt={receipt}
+      existingReview={existingReview}
       isLoading={taskQuery.isLoading}
       error={taskQuery.error}
       onRetry={() => taskQuery.refetch()}

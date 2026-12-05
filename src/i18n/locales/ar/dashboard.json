@@ -49,6 +49,17 @@
         "signOutPreview": "تسجيل الخروج (يُربط عند التكامل)"
       }
     },
+    "actionBanner": {
+      "rateTitle": "تم تأكيد الدفع للحجز {{ref}} — قيّم المساعد الآن",
+      "rateSubtitle": "اكتملت مهمتك بنجاح. اعرض الفاتورة وقدّم تقييمك لتجربتك مع {{assistant}}.",
+      "rateCta": "تقييم المساعد",
+      "payTitle": "بانتظار الدفع للحجز {{ref}}",
+      "paySubtitle": "تم اعتماد إنجاز المهمة. ارفع إثبات التحويل عبر شام كاش لإتمام الحجز.",
+      "payCta": "المتابعة إلى الدفع",
+      "approveTitle": "الحجز {{ref}} جاهز لمراجعتك",
+      "approveSubtitle": "أنهى {{assistant}} المهمة. راجع أي مصاريف مسجلة واعتمد الإنجاز.",
+      "approveCta": "مراجعة المهمة"
+    },
     "hero": {
       "titlePrefix": "مساعدك الشخصي،",
       "titleHighlight": "عند الطلب.",
@@ -270,6 +281,9 @@
       "heading": "المصاريف وإجراءات الحجز",
       "approveCompletion": "اعتماد الإنجاز",
       "proceedToPayment": "المتابعة إلى الدفع",
+      "rateAssistantAndReceipt": "تقييم المساعد وعرض الفاتورة",
+      "viewReceiptAndReview": "عرض الفاتورة والتقييم",
+      "completedReviewHint": "تم تأكيد الدفع بنجاح! انتقل إلى صفحة الفاتورة لتقييم المساعد.",
       "defaultCancelReason": "أُلغي من قِبل العميل",
       "cancelBooking": "إلغاء الطلب",
       "reviewExpensesFirst": "يرجى قبول أو رفض جميع المصاريف المعلقة قبل اعتماد إنجاز المهمة."
@@ -1262,7 +1276,7 @@
       "submitted": {
         "title": "شكراً لمشاركتنا رأيك",
         "localPreviewBadge": "معاينة محلية",
-        "body": "تم تسجيل تقييمك لـ {{name}} محلياً في {{time}}.",
+        "body": "تم إرسال تقييمك لـ {{name}} بنجاح في {{time}}.",
         "noComment": "تم إرسال تقييم النجوم بدون تعليق مكتوب.",
         "backToBookings": "العودة إلى حجوزاتي",
         "editReview": "تعديل التقييم"
