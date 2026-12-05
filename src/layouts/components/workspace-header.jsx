@@ -161,8 +161,10 @@ export function WorkspaceHeader({
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           {/* Desktop Language & Theme Controls */}
-          <LanguageSwitcher size="sm" className="hidden sm:inline-flex" />
-          <ThemeToggle size="sm" className="hidden sm:inline-flex" />
+          <div className="hidden items-center gap-1.5 sm:flex">
+            <LanguageSwitcher size="sm" />
+            <ThemeToggle size="sm" />
+          </div>
 
           {/* Notifications */}
           <div ref={notifRef} className="relative">

@@ -49,7 +49,7 @@ export function Navbar({ isScrolled = false }) {
       <div className="msw-container flex h-full items-center justify-between gap-3 lg:gap-4">
         <BrandLogo to={ROUTES.LANDING} />
 
-        <nav aria-label={t('nav.mainLabel')} className="hidden md:flex items-center gap-5 lg:gap-7">
+        <nav aria-label={t('nav.mainLabel')} className="hidden lg:flex items-center gap-5 lg:gap-7">
           {NAV_LINKS.map((item) => {
             const label = t(item.labelKey);
             const isActive = isLanding && activeSection === item.id;
@@ -89,32 +89,31 @@ export function Navbar({ isScrolled = false }) {
         </nav>
 
         <div className="flex items-center gap-2 lg:gap-2.5">
-          <LanguageSwitcher size="sm" className="hidden md:inline-flex" />
-          <ThemeToggle size="sm" className="hidden md:inline-flex" />
-
-          <Link
-            to={ROUTES.LOGIN}
-            className="hidden md:inline-block whitespace-nowrap text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-background)] rounded"
-          >
-            {t('nav.logIn')}
-          </Link>
-
-          <Button
-            to={ROUTES.SIGNUP}
-            variant="primary"
-            size="sm"
-            className="hidden md:inline-flex whitespace-nowrap px-4 lg:px-5"
-          >
-            {t('nav.getStarted')}
-          </Button>
-
+          <div className="hidden items-center gap-2 lg:flex lg:gap-2.5">
+            <LanguageSwitcher size="sm" />
+            <ThemeToggle size="sm" />
+            <Link
+              to={ROUTES.LOGIN}
+              className="whitespace-nowrap rounded text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--color-primary-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-background)]"
+            >
+              {t('nav.logIn')}
+            </Link>
+            <Button
+              to={ROUTES.SIGNUP}
+              variant="primary"
+              size="sm"
+              className="whitespace-nowrap px-4 lg:px-5"
+            >
+              {t('nav.getStarted')}
+            </Button>
+          </div>
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-site-nav"
-            className="inline-flex md:hidden items-center justify-center rounded-lg p-2 text-[var(--color-primary-text)] hover:bg-[var(--color-primary-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
+            className="inline-flex lg:hidden items-center justify-center rounded-lg p-2 text-[var(--color-primary-text)] hover:bg-[var(--color-primary-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]"
           >
             {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -124,7 +123,7 @@ export function Navbar({ isScrolled = false }) {
       {/* Mobile navigation drawer */}
       <div
         id="mobile-site-nav"
-        className={`md:hidden absolute inset-x-4 top-[72px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-3 shadow-[var(--shadow-lg)] backdrop-blur-md transition-all duration-200 ${
+        className={`lg:hidden absolute inset-x-4 top-[72px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-3 shadow-[var(--shadow-lg)] backdrop-blur-md transition-all duration-200 ${
           isMobileMenuOpen
             ? 'pointer-events-auto translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-2 opacity-0'
@@ -179,7 +178,7 @@ export function Navbar({ isScrolled = false }) {
             <span className="text-xs font-semibold text-[var(--color-text-muted)]">
               {t('theme.label')}
             </span>
-            <ThemeToggle showLabels size="sm" />
+            <ThemeToggle size="sm" />
           </div>
 
           <div className="mt-2 flex items-center gap-2.5 border-t border-[var(--color-divider)] pt-3">
