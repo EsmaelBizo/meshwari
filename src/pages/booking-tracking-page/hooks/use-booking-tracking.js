@@ -11,10 +11,21 @@ import {
   useTasks,
   useTaskSteps,
 } from '../../../hooks/tasks/use-tasks';
+import { useAssistantReviews } from '../../../hooks/reviews/use-reviews';
 import { getPersonDisplayName, getUserInitials } from '../../../components/auth/auth-navigation';
 import { centsToUnits, formatDate, formatTime } from '../../../i18n/formatters';
 import { getLocalizedApiErrorMessage } from '../../../services/api/error-handler';
 import { getTaskStatusTranslationKey, TASK_STATUS } from '../../../constants/task-status';
+import {
+  markTaskAsReviewed,
+  useReviewedTaskIds,
+} from '../../../utils/reviewed-tasks';
+
+const TERMINAL_STATUSES = new Set([
+  TASK_STATUS.COMPLETED,
+  TASK_STATUS.CANCELLED,
+  TASK_STATUS.REJECTED,
+]);
 
 function parseTaskId(bookingId) {
   if (!bookingId) return null;
@@ -218,13 +229,42 @@ export function useBookingTracking(initialBooking = null) {
   const explicitTaskId = parseTaskId(bookingId);
   const tasksListQuery = useTasks({ page: 1, limit: 20 });
   const [selectedTaskId, setSelectedTaskId] = useState(null);
+  const reviewedTaskIds = useReviewedTaskIds();
 
-  const resolvedTaskId =
-    explicitTaskId || selectedTaskId || tasksListQuery.data?.items?.[0]?.id || null;
+  const defaultTaskId = useMemo(() => {
+    const items = tasksListQuery.data?.items || [];
+    if (items.length === 0) return null;
+    const firstActive = items.find(
+      (item) => !TERMINAL_STATUSES.has(String(item.status || '').toUpperCase())
+    );
+    if (firstActive) return firstActive.id;
+    const firstUnreviewedCompleted = items.find(
+      (item) =>
+        String(item.status || '').toUpperCase() === TASK_STATUS.COMPLETED &&
+        !item.review &&
+        !reviewedTaskIds.has(Number(item.id))
+    );
+    return firstUnreviewedCompleted?.id || items[0].id;
+  }, [reviewedTaskIds, tasksListQuery.data]);
+
+  const resolvedTaskId = explicitTaskId || selectedTaskId || defaultTaskId;
 
   const taskDetailQuery = useTaskDetail(resolvedTaskId);
   const stepsQuery = useTaskSteps(resolvedTaskId);
   const expensesQuery = useTaskExpenses(resolvedTaskId);
+  const assistantId = taskDetailQuery.data?.assistantId;
+  const assistantReviewsQuery = useAssistantReviews(
+    assistantId,
+    { page: 1, limit: 50 },
+    {
+      enabled:
+        Boolean(assistantId) &&
+        String(taskDetailQuery.data?.status || '').toUpperCase() ===
+          TASK_STATUS.COMPLETED &&
+        !taskDetailQuery.data?.review &&
+        !reviewedTaskIds.has(Number(resolvedTaskId)),
+    }
+  );
 
   const approveExpenseMutation = useApproveTaskExpense(resolvedTaskId);
   const rejectExpenseMutation = useRejectTaskExpense(resolvedTaskId);
@@ -246,6 +286,19 @@ export function useBookingTracking(initialBooking = null) {
     };
   }, []);
 
+  const serverReviewForTask = useMemo(() => {
+    if (!resolvedTaskId) return null;
+    if (taskDetailQuery.data?.review) return taskDetailQuery.data.review;
+    const items = assistantReviewsQuery.data?.items || [];
+    return items.find((item) => Number(item.taskId) === Number(resolvedTaskId)) || null;
+  }, [assistantReviewsQuery.data, resolvedTaskId, taskDetailQuery.data?.review]);
+
+  useEffect(() => {
+    if (serverReviewForTask && resolvedTaskId) {
+      markTaskAsReviewed(resolvedTaskId);
+    }
+  }, [resolvedTaskId, serverReviewForTask]);
+
   const booking = useMemo(() => {
     if (taskDetailQuery.data) {
       const mapped = mapTaskToBooking(
@@ -255,8 +308,16 @@ export function useBookingTracking(initialBooking = null) {
         lang,
         t
       );
-      if (customNote && mapped) {
-        return { ...mapped, notes: customNote, hasCustomNotes: true };
+      if (mapped) {
+        const hasReview = Boolean(
+          serverReviewForTask || reviewedTaskIds.has(Number(mapped.id))
+        );
+        return {
+          ...mapped,
+          review: serverReviewForTask || mapped.review,
+          hasReview,
+          ...(customNote ? { notes: customNote, hasCustomNotes: true } : {}),
+        };
       }
       return mapped;
     }
@@ -266,6 +327,8 @@ export function useBookingTracking(initialBooking = null) {
     expensesQuery.data,
     initialBooking,
     lang,
+    reviewedTaskIds,
+    serverReviewForTask,
     stepsQuery.data,
     t,
     taskDetailQuery.data,

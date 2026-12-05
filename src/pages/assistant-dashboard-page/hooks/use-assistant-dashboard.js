@@ -83,7 +83,7 @@ export function useAssistantDashboard() {
   const profileQuery = useMyProfile();
   const walletQuery = useMyWallet();
   const pendingQuery = useTasks({ status: 'PENDING', page: 1, limit: 20 });
-  const inProgressQuery = useTasks({ status: 'IN_PROGRESS', page: 1, limit: 20 });
+  const allTasksQuery = useTasks({ page: 1, limit: 50 });
   const completedQuery = useTasks({ status: 'COMPLETED', page: 1, limit: 20 });
 
   const availabilityMutation = useSetMyAvailabilityStatus();
@@ -186,7 +186,12 @@ export function useAssistantDashboard() {
     isLoadingOffers: pendingQuery.isLoading,
     metrics: {
       newOffersCount: offers.length,
-      activeTasksCount: inProgressQuery.data?.total ?? inProgressQuery.data?.items?.length ?? 0,
+      activeTasksCount: (allTasksQuery.data?.items || []).filter(
+        (item) =>
+          item.status === 'ACCEPTED' ||
+          item.status === 'ON_THE_WAY' ||
+          item.status === 'IN_PROGRESS'
+      ).length,
       totalEarnings: walletBalance,
       pendingPayout: centsToUnits(walletQuery.data?.pendingSettlements ?? 0),
       completedCount: completedQuery.data?.total ?? completedQuery.data?.items?.length ?? 0,

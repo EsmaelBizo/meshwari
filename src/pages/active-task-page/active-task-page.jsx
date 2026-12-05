@@ -144,7 +144,9 @@ export function ActiveTaskPage({
     const items = tasksQuery.data?.items || [];
     if (requestedTaskId) {
       const explicit = items.find((item) => Number(item.id) === requestedTaskId);
-      if (explicit) return explicit;
+      if (explicit && ACTIVE_TASK_STATUSES.includes(explicit.status)) {
+        return explicit;
+      }
     }
     for (const status of ACTIVE_TASK_STATUSES) {
       const found = items.find((item) => item.status === status);
@@ -153,7 +155,7 @@ export function ActiveTaskPage({
     return null;
   }, [requestedTaskId, tasksQuery.data]);
 
-  const liveTaskId = requestedTaskId || activeApiTaskSummary?.id || null;
+  const liveTaskId = activeApiTaskSummary?.id || null;
   const taskDetailQuery = useTaskDetail(shouldFetchLive ? liveTaskId : null);
 
   const onTheWayMutation = useOnTheWayTask();
@@ -178,6 +180,9 @@ export function ActiveTaskPage({
   const baseTask = useMemo(() => {
     if (initialTask) return initialTask;
     const raw = taskDetailQuery.data || activeApiTaskSummary;
+    if (!raw || !ACTIVE_TASK_STATUSES.includes(normalizeTaskStatus(raw.status, ''))) {
+      return null;
+    }
     return mapTaskFromApi(raw, language, t);
   }, [initialTask, taskDetailQuery.data, activeApiTaskSummary, language, t]);
 

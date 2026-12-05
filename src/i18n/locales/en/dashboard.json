@@ -273,7 +273,9 @@
     "page": {
       "title": "Your assistant is working on your task",
       "subtitle": "Your assistant has started working on your request. You can follow the latest updates here.",
-      "selectBooking": "Active booking",
+      "selectBooking": "Select booking",
+      "activeBookingsGroup": "Active bookings",
+      "completedBookingsGroup": "Completed & past bookings",
       "emptyTitle": "No bookings yet",
       "emptySubtitle": "When you create a task request, live progress tracking will appear here."
     },

@@ -98,13 +98,13 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
           </div>
 
           {tasksList.length > 1 && booking && (
-            <div className="w-full sm:w-64">
+            <div className="w-full sm:w-72">
               <label
                 htmlFor="booking-switcher"
                 className="mb-1 block text-xs font-semibold text-[var(--color-text-muted)]"
               >
                 {t('bookingTracking.page.selectBooking', {
-                  defaultValue: 'Active booking',
+                  defaultValue: 'Select booking',
                 })}
               </label>
               <select
@@ -117,11 +117,50 @@ export function BookingTrackingPage({ showHeader = true, initialBooking = null }
                 }}
                 className="block h-10 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-sm font-medium text-[var(--color-text-primary)] focus:border-[var(--color-primary-border)] focus:outline-none focus:ring-2 focus:ring-[var(--color-focus-ring)]/20"
               >
-                {tasksList.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    MW-{item.id} · {item.category?.name || item.description || `#${item.id}`}
-                  </option>
-                ))}
+                {(() => {
+                  const activeGroup = tasksList.filter(
+                    (item) =>
+                      item.status !== TASK_STATUS.COMPLETED &&
+                      item.status !== TASK_STATUS.CANCELLED &&
+                      item.status !== TASK_STATUS.REJECTED
+                  );
+                  const pastGroup = tasksList.filter(
+                    (item) =>
+                      item.status === TASK_STATUS.COMPLETED ||
+                      item.status === TASK_STATUS.CANCELLED ||
+                      item.status === TASK_STATUS.REJECTED
+                  );
+                  return (
+                    <>
+                      {activeGroup.length > 0 && (
+                        <optgroup
+                          label={t('bookingTracking.page.activeBookingsGroup', {
+                            defaultValue: 'Active bookings',
+                          })}
+                        >
+                          {activeGroup.map((item) => (
+                            <option key={item.id} value={item.id}>
+                              MW-{item.id} · {item.category?.name || item.description || `#${item.id}`}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
+                      {pastGroup.length > 0 && (
+                        <optgroup
+                          label={t('bookingTracking.page.completedBookingsGroup', {
+                            defaultValue: 'Completed & past bookings',
+                          })}
+                        >
+                          {pastGroup.map((item) => (
+                            <option key={item.id} value={item.id}>
+                              MW-{item.id} · {item.category?.name || item.description || `#${item.id}`}
+                            </option>
+                          ))}
+                        </optgroup>
+                      )}
+                    </>
+                  );
+                })()}
               </select>
             </div>
           )}

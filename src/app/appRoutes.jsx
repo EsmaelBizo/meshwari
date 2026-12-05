@@ -1,4 +1,4 @@
-import { Suspense, lazy, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Navigate,
@@ -32,6 +32,7 @@ import { useActiveCategories } from '../hooks/categories/use-categories';
 import { useCreateReview, useAssistantReviews } from '../hooks/reviews/use-reviews';
 import { useTaskDetail } from '../hooks/tasks/use-tasks';
 import { centsToUnits, formatDate } from '../i18n/formatters';
+import { markTaskAsReviewed } from '../utils/reviewed-tasks';
 
 // Public & Auth Pages (lazy-loaded per route)
 const LandingPage = lazy(() => import('../pages/landing-page/landing-page'));
@@ -594,6 +595,12 @@ function PaymentCompleteRoute() {
     const items = assistantReviewsQuery.data?.items || [];
     return items.find((item) => Number(item.taskId) === numericTaskId) || null;
   }, [assistantReviewsQuery.data, numericTaskId, taskQuery.data?.review]);
+
+  useEffect(() => {
+    if (existingReview && numericTaskId) {
+      markTaskAsReviewed(numericTaskId);
+    }
+  }, [existingReview, numericTaskId]);
 
   const receipt = useMemo(() => {
     const task = taskQuery.data;

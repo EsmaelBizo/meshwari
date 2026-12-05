@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, CreditCard, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getPersonDisplayName, getUserInitials } from '../../components/auth/auth-navigation';
@@ -10,11 +10,16 @@ import {
 } from '../../constants/route-name';
 import { TASK_STATUS } from '../../constants/task-status';
 import { useBrowseAssistants } from '../../hooks/assistants/use-assistants';
+import { useAssistantReviews } from '../../hooks/reviews/use-reviews';
 import { useTasks } from '../../hooks/tasks/use-tasks';
 import { useMyProfile } from '../../hooks/users/use-my-profile';
 import { useScrollProgress } from '../../hooks/use-scroll-progress';
 import { centsToUnits } from '../../i18n/formatters';
 import { useAuthStore } from '../../store/auth-store';
+import {
+  markTaskAsReviewed,
+  useReviewedTaskIds,
+} from '../../utils/reviewed-tasks';
 import {
   DURATION_OPTIONS,
   ERRAND_PRESETS,
@@ -85,6 +90,7 @@ export function CustomerDashboardPage({
   const profileQuery = useMyProfile({ enabled: showHeader });
   const assistantsQuery = useBrowseAssistants({ availableOnly: true, limit: 10 });
   const tasksQuery = useTasks({ page: 1, limit: 10 });
+  const reviewedTaskIds = useReviewedTaskIds();
 
   const assistants = useMemo(() => {
     const liveItems = assistantsQuery.data?.items || [];
@@ -92,16 +98,49 @@ export function CustomerDashboardPage({
     return liveItems.map((item) => mapDashboardAssistant(item, fallbackName));
   }, [assistantsQuery.data, t]);
 
+  const completedCandidate = useMemo(() => {
+    const items = tasksQuery.data?.items || [];
+    return (
+      items.find(
+        (item) =>
+          item.status === TASK_STATUS.COMPLETED &&
+          !item.review &&
+          !reviewedTaskIds.has(Number(item.id))
+      ) || null
+    );
+  }, [reviewedTaskIds, tasksQuery.data]);
+
+  const candidateReviewsQuery = useAssistantReviews(
+    completedCandidate?.assistantId,
+    { page: 1, limit: 50 },
+    { enabled: Boolean(completedCandidate?.assistantId) }
+  );
+
+  const isCandidateAlreadyReviewedOnServer = useMemo(() => {
+    if (!completedCandidate) return false;
+    const reviews = candidateReviewsQuery.data?.items || [];
+    return reviews.some(
+      (review) => Number(review.taskId) === Number(completedCandidate.id)
+    );
+  }, [candidateReviewsQuery.data, completedCandidate]);
+
+  useEffect(() => {
+    if (completedCandidate && isCandidateAlreadyReviewedOnServer) {
+      markTaskAsReviewed(completedCandidate.id);
+    }
+  }, [completedCandidate, isCandidateAlreadyReviewedOnServer]);
+
   const pendingAction = useMemo(() => {
     const items = tasksQuery.data?.items || [];
-    const unreviewedCompleted = items.find(
-      (item) => item.status === TASK_STATUS.COMPLETED && !item.review
-    );
-    if (unreviewedCompleted) {
+    if (
+      completedCandidate &&
+      !candidateReviewsQuery.isLoading &&
+      !isCandidateAlreadyReviewedOnServer
+    ) {
       return {
         kind: 'rate',
-        task: unreviewedCompleted,
-        route: buildPaymentCompleteRoute(`MW-${unreviewedCompleted.id}`),
+        task: completedCandidate,
+        route: buildPaymentCompleteRoute(`MW-${completedCandidate.id}`),
       };
     }
     const awaitingPayment = items.find(
@@ -125,7 +164,12 @@ export function CustomerDashboardPage({
       };
     }
     return null;
-  }, [tasksQuery.data]);
+  }, [
+    candidateReviewsQuery.isLoading,
+    completedCandidate,
+    isCandidateAlreadyReviewedOnServer,
+    tasksQuery.data,
+  ]);
 
   const resolvedProfile = useMemo(() => {
     const source = profileQuery.data || user || {};
