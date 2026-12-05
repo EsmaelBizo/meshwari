@@ -1,19 +1,89 @@
-# React + Vite
+# مشواري (Meshwari)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+مشواري منصة تساعد العملاء على استعراض الخدمات المتاحة واختيار مساعد لتنفيذ المهام اليومية. يضم هذا المستودع تطبيق الواجهة الأمامية، بما فيه مساحات العميل والمساعد والإدارة، ويتصل بواجهة API لإدارة الحسابات والخدمات والطلبات والدفع.
 
-Currently, two official plugins are available:
+## الديمو
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[افتح نسخة الديمو](https://mehwari.netlify.app)
 
-## React Compiler
+## ما الذي يقدمه التطبيق؟
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### للعميل
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- استعراض الخدمات والمساعدين والبحث والتصفية حسب الخدمة والتوفر والمنطقة والتقييم.
+- فتح ملف المساعد وإنشاء طلب يتضمن تفاصيل المهمة والوقت والميزانية.
+- متابعة الطلب ومراحل تنفيذه، ومراجعة المصاريف وإتمام الدفع.
+- إرسال إثبات تحويل شام كاش، ومتابعة حالة الموافقة، ثم عرض الإيصال وتقييم المساعد.
+- تلقي إشعارات ومتابعة الحجوزات السابقة.
 
-## Expanding the ESLint configuration
+### للمساعد
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- التسجيل وإكمال معلومات الحساب والتحقق من الهوية.
+- إعداد الخدمات ومناطق العمل والتوفر.
+- مراجعة الطلبات المقبولة وتنفيذ خطوات المهمة وتسجيل المصاريف.
+- إرسال المهمة للمراجعة ومتابعة الأرباح والتسويات.
+
+### للإدارة
+
+- مساحة إدارية لإدارة الطلبات والمستخدمين والمساعدين وفئات الخدمات والدعم.
+- مراجعة المدفوعات وجودة الخدمة والعمليات المالية.
+
+> خريطة تتبع المساعد في الديمو محاكاة توضيحية وليست تحديد موقع حقيقيًا عبر GPS. تستخدم Leaflet وخرائط OpenStreetMap.
+
+## التقنيات
+
+- React 19 وVite 8.
+- React Router للتنقل وحماية المسارات حسب الدور.
+- TanStack Query وAxios للتواصل مع API وإدارة بيانات الخادم.
+- Zustand لحالة المصادقة والجلسة.
+- Tailwind CSS 4 لتنسيق الواجهات.
+- i18next وReact i18next للغتين العربية والإنجليزية، مع دعم RTL.
+- Leaflet وReact Leaflet لخريطة التتبع التجريبية.
+
+## المتطلبات والتشغيل المحلي
+
+تأكد من تثبيت Node.js وnpm، ثم نفّذ:
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+يعمل خادم التطوير على `http://localhost:3000`. يمكن تعديل عنوان API في ملف `.env`:
+
+```dotenv
+VITE_API_BASE_URL=https://mushari-production.up.railway.app
+```
+
+إذا لم تُضبط قيمة `VITE_API_BASE_URL`، يستخدم التطبيق عنوان API الافتراضي نفسه.
+
+## أوامر المشروع
+
+```bash
+npm run dev      # تشغيل خادم التطوير
+npm run lint     # فحص ESLint
+npm run build    # إنشاء نسخة الإنتاج داخل dist/
+npm run preview  # معاينة نسخة الإنتاج محليًا
+```
+
+## بنية المصدر
+
+```text
+src/
+├── app/          # التطبيق والتوجيه بين الصفحات
+├── apps/admin/   # مساحة الإدارة
+├── components/   # مكونات واجهة مشتركة
+├── constants/    # المسارات والحالات والثوابت
+├── hooks/        # Hooks للبيانات وسلوك الواجهة
+├── i18n/         # إعداد اللغات وملفات الترجمة
+├── layouts/      # تخطيطات العميل والمساعد والصفحات العامة
+├── pages/        # صفحات العميل والمساعد والتسجيل والحجز
+├── services/api/ # عميل HTTP ونقاط API
+├── store/        # حالة المصادقة والجلسة
+└── utils/        # أدوات مساعدة مشتركة
+```
+
+## تدفق المهمة والدفع
+
+ينشئ العميل طلبًا ويختار الخدمة والمساعد، ثم يراجع المساعد الطلب ويقبله أو يرفضه. بعد التنفيذ، يراجع العميل إتمام المهمة والمصاريف المسجلة. عند اعتماد الإنجاز، يرسل العميل إثبات الدفع، وتبقى العملية بانتظار الموافقة قبل إكمال الحجز وإتاحة الإيصال والتقييم. تفاصيل الحالة النهائية مصدرها API.
